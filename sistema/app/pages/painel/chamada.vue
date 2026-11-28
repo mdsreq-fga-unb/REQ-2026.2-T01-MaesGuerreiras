@@ -25,6 +25,8 @@ const enviando = ref(false)
 const erro = ref('')
 const sucesso = ref('')
 
+const erroModal = ref('')
+
 type Marcacoes = Record<string, boolean | null>
 
 const envio = useEnvio()
@@ -170,6 +172,7 @@ function abrirCorrecao(inscrito: InscritoChamada) {
   participanteModal.value = inscrito
   novaPresenca.value = !inscrito.presente
   motivoCorrecao.value = ''
+  erroModal.value = ''
 }
 
 async function salvarCorrecao() {
@@ -191,10 +194,10 @@ async function salvarCorrecao() {
   catch (falha) {
     const campo = campoDoErro(falha)
     if (campo === 'motivoCorrecao') {
-      erro.value = 'A Coordenação deve informar o motivo da correção (CA-RF30-04).'
+      erroModal.value = 'A Coordenação deve informar o motivo da correção (CA-RF30-04).'
     }
     else {
-      erro.value = mensagemErro(falha)
+      erroModal.value = mensagemErro(falha)
     }
   }
   finally {
@@ -390,6 +393,14 @@ async function salvarCorrecao() {
       <div class="modal-cartao">
         <h3>{{ modoModal === 'corrigir' ? 'Corrigir frequência' : 'Justificar falta' }}</h3>
         <p><strong>Participante:</strong> {{ participanteModal.nome }}</p>
+
+        <div
+          v-if="erroModal"
+          class="aviso aviso--erro"
+          role="alert"
+        >
+          {{ erroModal }}
+        </div>
 
         <div
           v-if="modoModal === 'corrigir'"

@@ -282,6 +282,7 @@ export type FrequenciaHistoricoItemResposta = {
   dataEncontro: string
   presente: boolean
   justificada: boolean
+  motivoCorrecao: string | null
   motivoJustificativa: string | null
   registradoEm: string
   atualizadoEm: string

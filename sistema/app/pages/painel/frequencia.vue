@@ -167,6 +167,7 @@ const totalFaltasNaoJustificadas = computed(() => historico.value.filter(h => !h
               <th>Turma / Atividade</th>
               <th>Situação vigente</th>
               <th>Justificativa</th>
+              <th>Motivo da correção</th>
             </tr>
           </thead>
           <tbody>
@@ -196,6 +197,17 @@ const totalFaltasNaoJustificadas = computed(() => historico.value.filter(h => !h
                   v-else
                   class="texto-apagado"
                 >—</span>
+              </td>
+              <td>
+                <span v-if="h.motivoCorrecao">
+                  {{ h.motivoCorrecao }}
+                </span>
+                <span
+                  v-else
+                  class="texto-apagado"
+                >
+                  —
+                </span>
               </td>
             </tr>
           </tbody>

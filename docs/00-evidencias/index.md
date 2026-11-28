@@ -51,7 +51,7 @@ Registro das verificações locais realizadas em 31/10/2026. As informações ab
     - `sistema/supabase/migrations/20261031130000_restringir_saida_sintetica.sql`
 - Testes automatizados: `sistema/test/acesso.test.ts`, `consentimentos.test.ts` e `doacoes.test.ts` — 29 testes passaram localmente em 31/10/2026.
 - Verificações locais em 31/10/2026: `npm run typecheck`, `npm run lint`, `npm run build`, migrations aplicadas ao Supabase local e `supabase db lint --local` sem erros.
-- Essas verificações locais, isoladamente, não comprovam deploy em homologação, execução do CI, validação com a coordenação nem teste HTTP/RLS ponta a ponta.
+- Essas verificações locais, isoladamente, não comprovam deploy em homologação, execução do CI, validação com Makio nem teste HTTP/RLS ponta a ponta.
 - RNF03 — laboratório: o teste `RNF03 consulta de saldo` calcula 50 categorias com entradas e saídas em menos de 3 segundos no runner do Vitest. A consulta HTTP envia `Server-Timing`.
 - RNF03 — conexão móvel: o protocolo de medição está no `sistema/README.md`. Este registro local não apresenta uma medição de atendimento integral ao RNF03 em conexão 3G/4G.
 
@@ -59,7 +59,7 @@ Registro das verificações locais realizadas em 31/10/2026. As informações ab
 
 ### Pendências e referências de preparação da Sprint 6
 
-O registro original remete à [aplicação da DoR](../13-dor-dod/index.md#136-aplicacao-da-dor-aos-requisitos-da-sprint-6), que documenta a confirmação dos perfis pela coordenação, a validação dos protótipos e dos comportamentos detalhados e a definição dos campos de cadastro de usuário, com as atualizações e pendências ali identificadas.
+O registro original remete à [aplicação da DoR](../13-dor-dod/index.md#136-aplicacao-da-dor-aos-requisitos-da-sprint-6), que documenta a confirmação dos perfis por Makio, a validação dos protótipos e dos comportamentos detalhados e a definição dos campos de cadastro de usuário, com as atualizações e pendências ali identificadas.
 
 ### Impedimentos e limites de escopo do registro original
 

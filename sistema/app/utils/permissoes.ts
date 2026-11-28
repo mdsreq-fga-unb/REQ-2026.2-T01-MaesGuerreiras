@@ -17,6 +17,9 @@ export type Operacao
     | 'consultar_participante'
     | 'cadastrar_turma'
     | 'inscrever_participante'
+    | 'cancelar_inscricao'
+    | 'registrar_lista_espera'
+    | 'consultar_inscritos'
     | 'registrar_destinacao'
     | 'abrir_chamada'
     | 'registrar_frequencia'
@@ -38,6 +41,9 @@ export function pode(operacao: Operacao, perfil: Perfil | null | undefined): boo
     case 'vincular_participante':
     case 'consultar_participante':
     case 'inscrever_participante':
+    case 'cancelar_inscricao':
+    case 'registrar_lista_espera':
+    case 'consultar_inscritos':
     case 'registrar_destinacao':
     case 'abrir_chamada':
     case 'registrar_frequencia':

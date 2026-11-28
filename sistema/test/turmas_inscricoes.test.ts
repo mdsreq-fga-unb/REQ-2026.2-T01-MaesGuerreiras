@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { pode } from '../app/utils/permissoes'
-import { validarInscricao, validarTurma } from '../app/utils/turmas'
+import {
+  avisoDaListaDeEspera,
+  falhaDoBanco,
+  MOTIVOS_CANCELAMENTO,
+  rotuloDoMotivo,
+  vagasLivres,
+  validarCancelamento,
+  validarInscricao,
+  validarTurma,
+} from '../app/utils/turmas'
 
 describe('RF20 cadastro de turmas', () => {
   it('apenas Coordenação pode cadastrar turma (CA-RF20-04)', () => {
@@ -113,5 +122,83 @@ describe('RF23 inscrição de participantes em turmas', () => {
     )
     expect(recusa?.campo).toBe('turmaId')
     expect(recusa?.mensagem).toContain('cheia')
+  })
+})
+
+describe('RF25 lista de espera na inscrição', () => {
+  const ativo = { situacao: 'ativo' }
+  const turma = { vagas: 2 }
+  const entrada = { turmaId: 't-1', participanteId: 'p-1' }
+
+  it('turma cheia oferece a lista de espera (CA-RF25-05)', () => {
+    expect(validarInscricao(entrada, ativo, turma, 2)?.mensagem).toContain('lista de espera')
+  })
+
+  it('com fila, o voluntário não preenche a vaga (CA-RF25-04 / RN14)', () => {
+    const recusa = validarInscricao(entrada, ativo, turma, 1, { primeiro: 'p-1', podeConfirmar: false })
+    expect(recusa?.mensagem).toContain('Coordenação confirma')
+  })
+
+  it('a Coordenação confirma só o primeiro da fila (CA-RF25-04)', () => {
+    expect(validarInscricao(entrada, ativo, turma, 1, { primeiro: 'p-9', podeConfirmar: true })?.mensagem).toContain('primeiro')
+    expect(validarInscricao(entrada, ativo, turma, 1, { primeiro: 'p-1', podeConfirmar: true })).toBeNull()
+  })
+
+  it('sem fila, a inscrição segue a RN12', () => {
+    expect(validarInscricao(entrada, ativo, turma, 1, { primeiro: null, podeConfirmar: false })).toBeNull()
+  })
+
+  it('avisa a Coordenação só quando há vaga livre e alguém aguardando (CA-RF25-03)', () => {
+    expect(avisoDaListaDeEspera({ vagas: 2, totalInscritos: 1, aguardando: 3 })).toBe('1 vaga livre e 3 participantes aguardando na lista de espera. Confirme a inscrição pela ordem da fila.')
+    expect(avisoDaListaDeEspera({ vagas: 2, totalInscritos: 2, aguardando: 3 })).toBeNull()
+    expect(avisoDaListaDeEspera({ vagas: 4, totalInscritos: 1, aguardando: 0 })).toBeNull()
+    expect(vagasLivres({ vagas: 2, totalInscritos: 5 })).toBe(0)
+  })
+
+  it('traduz as recusas do banco para mensagens da tela', () => {
+    expect(falhaDoBanco({ message: 'lista de espera: a vaga é do primeiro da fila' })?.mensagem).toContain('primeiro')
+    expect(falhaDoBanco({ message: 'duplicate key value violates unique constraint "lista_espera_aguardando_unica"' })?.mensagem).toContain('já está na lista de espera')
+    expect(falhaDoBanco({ message: 'outra coisa' })).toBeNull()
+    expect(falhaDoBanco(null)).toBeNull()
+  })
+
+  it('Voluntário e Coordenação registram na fila e consultam inscritos (CA-RF25-06 / CA-RF26-05)', () => {
+    for (const perfil of ['voluntario', 'coordenacao'] as const) {
+      expect(pode('registrar_lista_espera', perfil)).toBe(true)
+      expect(pode('consultar_inscritos', perfil)).toBe(true)
+    }
+    expect(pode('registrar_lista_espera', null)).toBe(false)
+    expect(pode('consultar_inscritos', null)).toBe(false)
+  })
+})
+
+describe('RF24 cancelamento de inscrição', () => {
+  it('oferece os cinco motivos da RN13 (CA-RF24-02)', () => {
+    expect(MOTIVOS_CANCELAMENTO.map(m => m.rotulo)).toEqual([
+      'Desistência',
+      'Mudança de endereço',
+      'Conflito de horário',
+      'Desligamento da associação',
+      'Outro',
+    ])
+    expect(rotuloDoMotivo('desligamento')).toBe('Desligamento da associação')
+  })
+
+  it('recusa sem motivo ou com motivo fora da lista (CA-RF24-03)', () => {
+    expect(validarCancelamento({})?.campo).toBe('motivo')
+    expect(validarCancelamento(null)?.campo).toBe('motivo')
+    expect(validarCancelamento({ motivo: 'mudou' })?.campo).toBe('motivo')
+  })
+
+  it('exige explicação só para "outro" (CA-RF24-03)', () => {
+    expect(validarCancelamento({ motivo: 'outro', detalhe: '  ' })?.campo).toBe('detalhe')
+    expect(validarCancelamento({ motivo: 'outro', detalhe: 'Vai cuidar da mãe' })).toBeNull()
+    expect(validarCancelamento({ motivo: 'desistencia' })).toBeNull()
+  })
+
+  it('Voluntário e Coordenação cancelam; sem login, não (CA-RF24-01 / CA-RF24-06)', () => {
+    expect(pode('cancelar_inscricao', 'voluntario')).toBe(true)
+    expect(pode('cancelar_inscricao', 'coordenacao')).toBe(true)
+    expect(pode('cancelar_inscricao', null)).toBe(false)
   })
 })

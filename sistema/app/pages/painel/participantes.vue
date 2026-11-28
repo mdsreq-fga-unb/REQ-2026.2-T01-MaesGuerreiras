@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ConsentimentoResposta, FamiliaResposta, ParticipanteResposta, TurmaResposta } from '~/types/contratos'
+import { novaChaveDeEnvio } from '~/utils/envio'
 import { campoDoErro, mensagemErro } from '~/utils/http'
 import { calcularIdade } from '~/utils/familias'
 
@@ -34,6 +35,45 @@ const erroCampo = ref('')
 const aviso = ref('')
 const sucesso = ref('')
 
+type RascunhoParticipante = {
+  nome: string
+  dataNascimento: string
+  telefone: string
+  observacoes: string
+  titularConsentimentoId: string
+}
+
+const envio = useEnvio()
+const rascunho = envio.rascunho<RascunhoParticipante>('participante')
+
+function camposDoCadastro(): RascunhoParticipante {
+  return {
+    nome: nome.value,
+    dataNascimento: dataNascimento.value,
+    telefone: telefone.value,
+    observacoes: observacoes.value,
+    titularConsentimentoId: titularConsentimentoId.value,
+  }
+}
+
+onMounted(() => {
+  const salvo = rascunho.ler()
+  if (!salvo) return
+  nome.value = salvo.nome
+  dataNascimento.value = salvo.dataNascimento
+  telefone.value = salvo.telefone
+  observacoes.value = salvo.observacoes
+  titularConsentimentoId.value = salvo.titularConsentimentoId
+  modo.value = 'novo'
+  sucesso.value = 'O cadastro que estava sendo preenchido foi recuperado.'
+})
+
+watch(camposDoCadastro, (campos) => {
+  if (modo.value === 'novo') rascunho.gravar(campos)
+}, { deep: true })
+
+watch(envio.enviados, () => refresh())
+
 function abrirNovo() {
   modo.value = 'novo'
   sucesso.value = ''
@@ -63,26 +103,35 @@ function cancelar() {
   motivoAusenciaResponsavel.value = ''
   erroCampo.value = ''
   aviso.value = ''
+  rascunho.apagar()
 }
 
 async function cadastrar() {
   erroCampo.value = ''
   aviso.value = ''
   enviando.value = true
+  const chave = novaChaveDeEnvio()
+  const nomeInformado = nome.value.trim()
   try {
-    await $fetch('/api/participantes', {
-      method: 'POST',
-      body: {
+    const resultado = await envio.enviarOuGuardar({
+      chave,
+      tipo: 'participante',
+      url: '/api/participantes',
+      rotulo: `Participante ${nomeInformado}`,
+      corpo: {
         nome: nome.value,
         dataNascimento: dataNascimento.value,
         telefone: telefone.value || null,
         observacoes: observacoes.value || null,
         titularConsentimentoId: titularConsentimentoId.value,
+        chaveEnvio: chave,
       },
     })
-    sucesso.value = `Participante "${nome.value.trim()}" cadastrado com sucesso.`
+    sucesso.value = resultado.guardado
+      ? `Sem conexão: o participante "${nomeInformado}" ficou guardado neste aparelho e será enviado quando a conexão voltar.`
+      : `Participante "${nomeInformado}" cadastrado com sucesso.`
     cancelar()
-    await refresh()
+    if (!resultado.guardado) await refresh()
   }
   catch (falha) {
     const campo = campoDoErro(falha)

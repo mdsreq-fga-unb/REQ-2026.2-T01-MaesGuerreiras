@@ -40,5 +40,6 @@ export default defineEventHandler(async (event): Promise<TurmaResposta> => {
     horario: data.horario,
     vagas: data.vagas,
     totalInscritos: 0,
+    aguardando: 0,
   }
 })

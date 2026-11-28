@@ -325,9 +325,17 @@ marcada em 27/11, com um comentário que aponta essa evidência.
 
 | Situação | RFs |
 | :--- | :--- |
-| Concluídos pela DoD | RF10, RF18, RF20, RF23, RF29 e RF30 |
+| Concluídos pela DoD | RF10, RF18, RF20 e RF23 |
+| Em andamento: defeito na validação de 28/11 | RF29 e RF30 |
 | Em andamento: falta o RNF16 | RF14, RF16, RF27 e RF28 |
 | Em andamento: falta medir o RNF03 | RF19 e RF31 |
+
+**Atualização de 28/11/2026.** O RF29 e o RF30, que tinham sido concluídos só pelos testes
+automatizados, foram validados com Makio ([ata de 28/11](../00-atas/index.md#ata-de-28112026)) e
+voltaram para "em andamento" pelos defeitos encontrados ([MUD-092](../14-historico/index.md#mud-092)).
+A evidência de cada RF das Sprints 6 e 7 (versão avaliada, testes, validação e defeitos) fica na
+própria ficha do [catálogo](../08-requisitos/index.md), na linha *Evidência obtida*, ao lado da
+evidência prevista ([MUD-093](../14-historico/index.md#mud-093)).
 
 Os RFs em andamento voltam a concluídos quando a evidência for registrada na issue #65 e a caixa for
 marcada de novo. A partir da Sprint 8, a issue de DoD da sprint traz, antes de qualquer caixa

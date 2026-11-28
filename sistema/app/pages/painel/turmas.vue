@@ -444,7 +444,7 @@ async function retirarDaFila(e: ListaEsperaResposta) {
               :key="p.id"
               :value="p.id"
             >
-              {{ p.nome }}{{ p.situacao === 'ativo' ? '' : ' (inativo)' }}
+              {{ p.nome }}
             </option>
           </select>
         </div>

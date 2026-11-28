@@ -28,6 +28,8 @@ export const CONTRATOS_SERVICO: ContratoServico[] = [
   { metodo: 'POST', caminho: '/api/familias', operacao: 'cadastrar_familia' },
   { metodo: 'GET', caminho: '/api/participantes', operacao: 'consultar_participante' },
   { metodo: 'POST', caminho: '/api/participantes', operacao: 'cadastrar_participante' },
+  { metodo: 'PATCH', caminho: '/api/participantes/:id', operacao: 'atualizar_participante' },
+  { metodo: 'POST', caminho: '/api/participantes/:id/inativar', operacao: 'inativar_participante' },
   { metodo: 'POST', caminho: '/api/participantes/:id/vinculo-familiar', operacao: 'vincular_participante' },
   { metodo: 'GET', caminho: '/api/turmas', operacao: 'consultar_participante' },
   { metodo: 'POST', caminho: '/api/turmas', operacao: 'cadastrar_turma' },

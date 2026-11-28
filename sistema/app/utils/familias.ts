@@ -13,6 +13,24 @@ export function ehSituacaoParticipante(valor: unknown): valor is SituacaoPartici
   return valor === 'ativo' || valor === 'inativo'
 }
 
+export type FiltroSituacao = SituacaoParticipante | 'todos'
+
+export function filtroDeSituacao(valor: unknown): FiltroSituacao | null {
+  if (valor === undefined || valor === null || valor === '') return 'ativo'
+  if (valor === 'todos' || ehSituacaoParticipante(valor)) return valor
+  return null
+}
+
+const FALHAS_DO_PARTICIPANTE: Array<[string, FalhaValidacao & { status: number }]> = [
+  ['participante inativo não pode ser alterado', { status: 400, campo: 'situacao', mensagem: 'O participante está inativo e o cadastro não pode mais ser alterado.' }],
+  ['só a coordenação inativa participantes', { status: 403, campo: 'situacao', mensagem: 'Só a Coordenação pode inativar participantes (RN06).' }],
+]
+
+export function falhaDoParticipante(erro: { message?: string } | null | undefined): (FalhaValidacao & { status: number }) | null {
+  const texto = erro?.message ?? ''
+  return FALHAS_DO_PARTICIPANTE.find(([trecho]) => texto.includes(trecho))?.[1] ?? null
+}
+
 export type FamiliaEntrada = {
   nomeResponsavel?: string
   telefone?: string

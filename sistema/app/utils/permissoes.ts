@@ -16,6 +16,8 @@ export type Operacao
     | 'cadastrar_participante'
     | 'vincular_participante'
     | 'consultar_participante'
+    | 'atualizar_participante'
+    | 'inativar_participante'
     | 'cadastrar_turma'
     | 'inscrever_participante'
     | 'cancelar_inscricao'
@@ -41,6 +43,7 @@ export function pode(operacao: Operacao, perfil: Perfil | null | undefined): boo
     case 'cadastrar_participante':
     case 'vincular_participante':
     case 'consultar_participante':
+    case 'atualizar_participante':
     case 'inscrever_participante':
     case 'cancelar_inscricao':
     case 'registrar_lista_espera':
@@ -59,7 +62,7 @@ export function pode(operacao: Operacao, perfil: Perfil | null | undefined): boo
     case 'registrar_saida_sintetica':
     case 'cadastrar_turma':
     case 'publicar_conteudo_institucional':
-
+    case 'inativar_participante':
       return ehCoordenacao(perfil)
   }
 }

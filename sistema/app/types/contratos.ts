@@ -148,6 +148,21 @@ export type ParticipanteCorpo = {
   chaveEnvio?: string | null
 }
 
+export type ParticipanteAtualizacaoCorpo = {
+  nome: string
+  dataNascimento: string
+  telefone?: string | null
+  observacoes?: string | null
+}
+
+export type InativacaoParticipanteResposta = {
+  id: string
+  situacao: 'inativo'
+  inativadoEm: string
+  turmasCanceladas: Array<{ id: string, atividade: string }>
+  filasRetiradas: number
+}
+
 export type VinculoFamiliarCorpo = {
   familiaId: string
   responsavelLegal?: string | null

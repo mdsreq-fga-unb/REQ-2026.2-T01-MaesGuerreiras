@@ -357,6 +357,8 @@ export type Database = {
           data_nascimento: string
           familia_id: string | null
           id: string
+          inativado_em: string | null
+          inativado_por: string | null
           motivo_ausencia_responsavel: string | null
           nome: string
           observacoes: string | null
@@ -374,6 +376,8 @@ export type Database = {
           data_nascimento: string
           familia_id?: string | null
           id?: string
+          inativado_em?: string | null
+          inativado_por?: string | null
           motivo_ausencia_responsavel?: string | null
           nome: string
           observacoes?: string | null
@@ -391,6 +395,8 @@ export type Database = {
           data_nascimento?: string
           familia_id?: string | null
           id?: string
+          inativado_em?: string | null
+          inativado_por?: string | null
           motivo_ausencia_responsavel?: string | null
           nome?: string
           observacoes?: string | null
@@ -398,6 +404,36 @@ export type Database = {
           situacao?: string
           telefone?: string | null
           titular_consentimento_id?: string | null
+        }
+        Relationships: []
+      }
+      participantes_alteracoes: {
+        Row: {
+          alterado_em: string
+          autor_id: string
+          campo: string
+          id: string
+          participante_id: string
+          valor_anterior: string | null
+          valor_novo: string | null
+        }
+        Insert: {
+          alterado_em?: string
+          autor_id: string
+          campo: string
+          id?: string
+          participante_id: string
+          valor_anterior?: string | null
+          valor_novo?: string | null
+        }
+        Update: {
+          alterado_em?: string
+          autor_id?: string
+          campo?: string
+          id?: string
+          participante_id?: string
+          valor_anterior?: string | null
+          valor_novo?: string | null
         }
         Relationships: []
       }

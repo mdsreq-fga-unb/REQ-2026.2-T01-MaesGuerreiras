@@ -61,7 +61,7 @@ O sistema deve apresentar disponibilidade mensal de 99% no intervalo de 8h às 1
 Os dados pessoais das famílias e dos participantes devem trafegar cifrados, ser acessíveis somente conforme o perfil do usuário e ter as credenciais armazenadas de forma irreversível. O sistema deve manter trilha dos acessos a dados pessoais. Classificação: Sommerville – requisito de produto (segurança).
 
 - **Escopo:** Específico (ver fichas no catálogo)
-- **No MVP:** Obrigatório para o MVP. Protege os dados de famílias e participantes (RF14, RF16, RF18 e RF19), os dados de doadores pessoa física (RF08 e RF09) e os consentimentos (RF42).
+- **No MVP:** Obrigatório para o MVP. Protege os dados de famílias e participantes (RF14, RF16, RF18 e RF19), os dados de doadores pessoa física (RF08 e RF09) e os consentimentos (RF42). Os perfis de acesso definidos no campo *Agentes* das fichas foram confirmados pela coordenação (Daiane).
 
 ### RNF08 · Suportabilidade (Supportability) {#rnf08}
 
@@ -103,7 +103,7 @@ O projeto é conduzido sem orçamento e a associação não pode assumir custo d
 O tratamento de dados pessoais deve estar em conformidade com a Lei nº 13.709/2018, com registro de consentimento por titular, finalidade declarada para cada dado coletado e atendimento às solicitações de exclusão no prazo definido pela associação.
 
 - **Escopo:** Específico (ver fichas no catálogo)
-- **No MVP:** Obrigatório para o MVP. O MVP cadastra famílias e participantes (RF14, RF16 e RF18) e registra consentimentos (RF42). Como o RF43 ficou fora do MVP, as solicitações de exclusão seguem um procedimento provisório, a validar com a associação antes de qualquer uso de dados reais: a Coordenação recebe o pedido, registra a data e acompanha as etapas (recebida, em análise, atendida ou negada com justificativa), responde ao titular em até 15 dias e, quando o pedido é atendido, pede à equipe de desenvolvimento a exclusão dos dados do titular no sistema.
+- **No MVP:** Obrigatório para o MVP. O MVP cadastra famílias e participantes (RF14, RF16 e RF18) e registra consentimentos (RF42). Como o RF43 ficou fora do MVP, as solicitações de exclusão seguem um procedimento provisório, acompanhado pela Coordenação e sujeito a registro formal antes do uso com dados reais ([seção 6.4](../01-visao-produto/index.md#64-portao-de-liberacao-para-uso-real)): a Coordenação recebe o pedido, registra a data e o motivo, acompanha as etapas (recebida, em análise, atendida ou negada com justificativa), responde ao titular em até 15 dias e, quando o pedido é atendido, solicita à equipe de desenvolvimento a exclusão dos dados do titular no banco, verificando o resultado após a execução.
 
 ### RNF14 · Requisito Externo Legislativo (Direito de Imagem) {#rnf14}
 

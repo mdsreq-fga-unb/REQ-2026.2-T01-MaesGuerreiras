@@ -8,8 +8,7 @@ commit.
 ## 12.1 Personas e objetivos
 
 As personas foram definidas a partir das conversas com Makio, do questionário respondido pela coordenação e da validação de 28/09/2026.
-**Hipóteses a confirmar com a coordenação, por meio de Makio,** na revisão da Sprint 6: quem registra as doações no dia a
-dia e quem faz a chamada.
+**Decisão confirmada (sobre as hipóteses anteriores):** tanto os **Voluntários** quanto os **Coordenadores** do projeto podem registrar doações e fazer chamadas.
 
 | Persona | Perfil no sistema ([8.3](../08-requisitos/glossario.md)) | Quem é | Objetivos |
 |---|---|---|---|
@@ -26,9 +25,9 @@ conjuntos que permitem concluir um objetivo da persona de ponta a ponta.
 
 Legenda das releases:
 
-- **R1 – A doação chega à família:** a coordenadora e a voluntária registram uma doação e a entregam a uma família cadastrada com consentimento. Para que a destinação (RF10) só entregue o que está disponível, a R1 inclui o **cálculo de saldo do RF12 no back-end**, antecipado na Sprint 6. A tela de consulta de saldo, planejada para a R3, também foi entregue na Sprint 6 (01/11), e o RF12 foi concluído pela DoD em 16/11 ([MUD-063](../14-historico/index.md#mud-063)).
-- **R2 – A educadora faz a chamada:** uma educadora faz a chamada de uma turma e as faltas ficam registradas e justificadas.
-- **R3 – Completar os fluxos e manter os cadastros em dia:** consulta de saldo, lista de espera, consulta de inscritos, atualizações, inativações e cancelamentos, sem perder histórico.
+- **R1 – A doação chega à família:** a coordenadora e a voluntária registram uma doação e a entregam a uma família cadastrada com consentimento (cenário de destinação à família do RF10, usando RF14). Tanto o cálculo de saldo no back-end quanto a **tela completa de consulta de saldo do RF12** foram antecipados e entregues integralmente na Sprint 6 (testados por Makio em homologação na ata de 02/11 e concluídos pela DoD em 16/11, [MUD-063](../14-historico/index.md#mud-063)).
+- **R2 – A educadora faz a chamada:** uma educadora (ou coordenadora) faz a chamada de uma turma e as faltas ficam registradas e justificadas; com as turmas do RF20 disponíveis nesta release, habilita-se também o cenário condicional do RF10 de destinar itens para uso interno de uma turma.
+- **R3 – Completar os fluxos e manter os cadastros em dia:** lista de espera, consulta de inscritos, atualizações, inativações e cancelamentos, sem perder histórico (a consulta de saldo do RF12, originalmente planejada para a R3, já foi entregue integralmente na Sprint 6).
 - **R4 – Prestar contas e proteger dados:** relatórios, painel e LGPD avançada.
 - **Trilha paralela (CP1):** portal institucional, que não depende dos outros módulos.
 

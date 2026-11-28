@@ -12,6 +12,9 @@ type TurmaConsulta = {
     id: string
     situacao: string
   }>
+  lista_espera: Array<{
+    situacao: string
+  }>
 }
 
 export default defineEventHandler(async (event): Promise<TurmaResposta[]> => {
@@ -30,6 +33,9 @@ export default defineEventHandler(async (event): Promise<TurmaResposta[]> => {
       vagas,
       inscricoes (
         id,
+        situacao
+      ),
+      lista_espera (
         situacao
       )
     `)
@@ -52,6 +58,7 @@ export default defineEventHandler(async (event): Promise<TurmaResposta[]> => {
       horario: t.horario,
       vagas: t.vagas,
       totalInscritos: ativas,
+      aguardando: (t.lista_espera || []).filter(e => e.situacao === 'aguardando').length,
     }
   })
 })

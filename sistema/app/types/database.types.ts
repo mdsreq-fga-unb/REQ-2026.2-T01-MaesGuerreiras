@@ -412,32 +412,75 @@ export type Database = {
       }
       inscricoes: {
         Row: {
+          cancelada_em: string | null
+          cancelada_por: string | null
           criado_em: string
           criado_por: string
           data_inscricao: string
           id: string
           motivo_cancelamento: string | null
+          motivo_detalhe: string | null
           participante_id: string
           situacao: string
           turma_id: string
         }
         Insert: {
+          cancelada_em?: string | null
+          cancelada_por?: string | null
           criado_em?: string
           criado_por: string
           data_inscricao?: string
           id?: string
           motivo_cancelamento?: string | null
+          motivo_detalhe?: string | null
           participante_id: string
           situacao?: string
           turma_id: string
         }
         Update: {
+          cancelada_em?: string | null
+          cancelada_por?: string | null
           criado_em?: string
           criado_por?: string
           data_inscricao?: string
           id?: string
           motivo_cancelamento?: string | null
+          motivo_detalhe?: string | null
           participante_id?: string
+          situacao?: string
+          turma_id?: string
+        }
+        Relationships: []
+      }
+      lista_espera: {
+        Row: {
+          encerrado_em: string | null
+          encerrado_por: string | null
+          id: string
+          ordem: number
+          participante_id: string
+          registrado_em: string
+          registrado_por: string
+          situacao: string
+          turma_id: string
+        }
+        Insert: {
+          encerrado_em?: string | null
+          encerrado_por?: string | null
+          id?: string
+          participante_id: string
+          registrado_em?: string
+          registrado_por: string
+          situacao?: string
+          turma_id: string
+        }
+        Update: {
+          encerrado_em?: string | null
+          encerrado_por?: string | null
+          id?: string
+          participante_id?: string
+          registrado_em?: string
+          registrado_por?: string
           situacao?: string
           turma_id?: string
         }

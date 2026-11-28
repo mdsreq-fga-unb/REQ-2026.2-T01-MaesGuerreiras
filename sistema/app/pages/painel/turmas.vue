@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import type { InscricaoResposta, ParticipanteResposta, TurmaResposta } from '~/types/contratos'
+import type { CancelamentoResposta, InscricaoResposta, ListaEsperaResposta, ParticipanteResposta, TurmaResposta } from '~/types/contratos'
 import { campoDoErro, mensagemErro } from '~/utils/http'
+import { avisoDaListaDeEspera, MOTIVOS_CANCELAMENTO, validarCancelamento } from '~/utils/turmas'
 
 const { data: turmas, error, refresh } = await useFetch<TurmaResposta[]>('/api/turmas')
 const { data: participantes } = await useFetch<ParticipanteResposta[]>('/api/participantes')
 
-// Perfil da sessão para permitir criação apenas para coordenação (CA-RF20-04)
 const { data: sessao } = await useFetch<{ perfil: string }>('/api/acesso/sessao')
 const ehCoord = computed(() => sessao.value?.perfil === 'coordenacao')
 
 const modo = ref<'lista' | 'nova_turma' | 'inscrever'>('lista')
-const turmaSelecionada = ref<TurmaResposta | null>(null)
+const turmaId = ref<string | null>(null)
 const inscritosDaTurma = ref<InscricaoResposta[]>([])
+const listaEspera = ref<ListaEsperaResposta[]>([])
 const enviando = ref(false)
 
-// Cadastro de turma (RF20)
 const atividade = ref('')
 const dataInicio = ref('')
 const dataTermino = ref('')
@@ -22,36 +22,76 @@ const diasSemana = ref<string[]>(['segunda', 'quarta'])
 const horario = ref('14:00 - 16:00')
 const vagas = ref<number>(15)
 
-// Inscrição (RF23)
 const participanteIdSelecionado = ref('')
+
+const cancelandoId = ref<string | null>(null)
+const motivo = ref('')
+const detalhe = ref('')
 
 const erroCampo = ref('')
 const aviso = ref('')
 const sucesso = ref('')
 
-function abrirNovaTurma() {
-  modo.value = 'nova_turma'
+const turmaSelecionada = computed(() => turmas.value?.find(t => t.id === turmaId.value) ?? null)
+const turmaCheia = computed(() => !!turmaSelecionada.value && inscritosDaTurma.value.length >= turmaSelecionada.value.vagas)
+const vaiParaFila = computed(() => turmaCheia.value || listaEspera.value.length > 0)
+const avisoDaTurma = computed(() => {
+  const t = turmaSelecionada.value
+  if (!ehCoord.value || !t) return null
+  return avisoDaListaDeEspera({ vagas: t.vagas, totalInscritos: inscritosDaTurma.value.length, aguardando: listaEspera.value.length })
+})
+const turmasComAviso = computed(() => ehCoord.value
+  ? (turmas.value ?? []).map(t => ({ turma: t, texto: avisoDaListaDeEspera(t) })).filter(a => a.texto)
+  : [])
+
+const participantesDisponiveis = computed(() => {
+  const ocupados = new Set([
+    ...inscritosDaTurma.value.map(i => i.participanteId),
+    ...listaEspera.value.map(e => e.participanteId),
+  ])
+  return (participantes.value ?? []).filter(p => !ocupados.has(p.id))
+})
+
+function limparMensagens() {
   sucesso.value = ''
   aviso.value = ''
+  erroCampo.value = ''
+}
+
+function mostrarFalha(falha: unknown) {
+  if (campoDoErro(falha)) erroCampo.value = mensagemErro(falha)
+  else aviso.value = mensagemErro(falha)
+}
+
+function abrirNovaTurma() {
+  modo.value = 'nova_turma'
+  limparMensagens()
 }
 
 async function abrirInscricao(t: TurmaResposta) {
-  turmaSelecionada.value = t
+  turmaId.value = t.id
   modo.value = 'inscrever'
-  sucesso.value = ''
-  aviso.value = ''
+  limparMensagens()
   participanteIdSelecionado.value = ''
-  await carregarInscritos(t.id)
+  fecharCancelamento()
+  await carregarTurma(t.id)
 }
 
-async function carregarInscritos(turmaId: string) {
-  try {
-    const dados = await $fetch<InscricaoResposta[]>(`/api/turmas/${turmaId}/inscricoes`)
-    inscritosDaTurma.value = dados
+async function carregarTurma(id: string) {
+  const [inscritos, espera] = await Promise.allSettled([
+    $fetch<InscricaoResposta[]>(`/api/turmas/${id}/inscricoes`),
+    $fetch<ListaEsperaResposta[]>(`/api/turmas/${id}/lista-espera`),
+  ])
+  inscritosDaTurma.value = inscritos.status === 'fulfilled' ? inscritos.value : []
+  listaEspera.value = espera.status === 'fulfilled' ? espera.value : []
+  if (inscritos.status === 'rejected' || espera.status === 'rejected') {
+    aviso.value = 'Não foi possível carregar todos os dados da turma.'
   }
-  catch {
-    inscritosDaTurma.value = []
-  }
+}
+
+async function recarregar() {
+  if (turmaId.value) await carregarTurma(turmaId.value)
+  await refresh()
 }
 
 function cancelar() {
@@ -62,8 +102,9 @@ function cancelar() {
   diasSemana.value = ['segunda', 'quarta']
   horario.value = '14:00 - 16:00'
   vagas.value = 15
-  turmaSelecionada.value = null
+  turmaId.value = null
   participanteIdSelecionado.value = ''
+  fecharCancelamento()
   erroCampo.value = ''
   aviso.value = ''
 }
@@ -89,44 +130,110 @@ async function cadastrarTurma() {
     await refresh()
   }
   catch (falha) {
-    const campo = campoDoErro(falha)
-    if (campo) {
-      erroCampo.value = mensagemErro(falha)
-    }
-    else {
-      aviso.value = mensagemErro(falha)
-    }
+    mostrarFalha(falha)
   }
   finally {
     enviando.value = false
   }
 }
 
-async function inscreverParticipante() {
-  if (!turmaSelecionada.value || !participanteIdSelecionado.value) return
-  erroCampo.value = ''
-  aviso.value = ''
+async function inscrever(participanteId: string, texto: string) {
+  if (!turmaId.value) return
+  limparMensagens()
   enviando.value = true
   try {
-    await $fetch(`/api/turmas/${turmaSelecionada.value.id}/inscricoes`, {
-      method: 'POST',
-      body: {
-        participanteId: participanteIdSelecionado.value,
-      },
-    })
-    sucesso.value = 'Participante inscrito com sucesso!'
+    await $fetch(`/api/turmas/${turmaId.value}/inscricoes`, { method: 'POST', body: { participanteId } })
+    sucesso.value = texto
     participanteIdSelecionado.value = ''
-    await carregarInscritos(turmaSelecionada.value.id)
-    await refresh()
+    await recarregar()
   }
   catch (falha) {
-    const campo = campoDoErro(falha)
-    if (campo) {
-      erroCampo.value = mensagemErro(falha)
+    mostrarFalha(falha)
+  }
+  finally {
+    enviando.value = false
+  }
+}
+
+async function registrarNaFila() {
+  if (!turmaId.value || !participanteIdSelecionado.value) return
+  limparMensagens()
+  enviando.value = true
+  try {
+    const registro = await $fetch<ListaEsperaResposta>(`/api/turmas/${turmaId.value}/lista-espera`, {
+      method: 'POST',
+      body: { participanteId: participanteIdSelecionado.value },
+    })
+    sucesso.value = `${registro.participante?.nome ?? 'Participante'} registrado na lista de espera, na posição ${registro.posicao}.`
+    participanteIdSelecionado.value = ''
+    await recarregar()
+  }
+  catch (falha) {
+    mostrarFalha(falha)
+  }
+  finally {
+    enviando.value = false
+  }
+}
+
+function enviarFormulario() {
+  if (!participanteIdSelecionado.value) return
+  if (vaiParaFila.value) registrarNaFila()
+  else inscrever(participanteIdSelecionado.value, 'Participante inscrito com sucesso!')
+}
+
+function abrirCancelamento(i: InscricaoResposta) {
+  limparMensagens()
+  cancelandoId.value = i.id
+  motivo.value = ''
+  detalhe.value = ''
+}
+
+function fecharCancelamento() {
+  cancelandoId.value = null
+  motivo.value = ''
+  detalhe.value = ''
+}
+
+async function confirmarCancelamento(i: InscricaoResposta) {
+  limparMensagens()
+  const falha = validarCancelamento({ motivo: motivo.value, detalhe: detalhe.value })
+  if (falha) {
+    erroCampo.value = falha.mensagem
+    return
+  }
+  enviando.value = true
+  try {
+    const resposta = await $fetch<CancelamentoResposta>(`/api/inscricoes/${i.id}/cancelar`, {
+      method: 'POST',
+      body: { motivo: motivo.value, detalhe: detalhe.value },
+    })
+    sucesso.value = `Inscrição de ${i.participante?.nome ?? 'participante'} cancelada. A vaga foi liberada.`
+    if (resposta.aguardando && !ehCoord.value) {
+      sucesso.value += ' Há participantes na lista de espera; a Coordenação confirma quem entra.'
     }
-    else {
-      aviso.value = mensagemErro(falha)
-    }
+    fecharCancelamento()
+    await recarregar()
+  }
+  catch (falha) {
+    mostrarFalha(falha)
+  }
+  finally {
+    enviando.value = false
+  }
+}
+
+async function retirarDaFila(e: ListaEsperaResposta) {
+  if (!window.confirm(`Retirar ${e.participante?.nome ?? 'o participante'} da lista de espera?`)) return
+  limparMensagens()
+  enviando.value = true
+  try {
+    await $fetch(`/api/lista-espera/${e.id}/retirar`, { method: 'POST' })
+    sucesso.value = `${e.participante?.nome ?? 'Participante'} retirado da lista de espera.`
+    await recarregar()
+  }
+  catch (falha) {
+    mostrarFalha(falha)
   }
   finally {
     enviando.value = false
@@ -145,7 +252,7 @@ async function inscreverParticipante() {
     <CabecalhoPagina
       v-else
       titulo="Turmas de atividades"
-      descricao="Cadastro de turmas e inscrição de participantes (RF20, RF23)"
+      descricao="Cadastro de turmas, inscrições e lista de espera (RF20, RF23 a RF26)"
     >
       <template
         v-if="ehCoord"
@@ -176,7 +283,6 @@ async function inscreverParticipante() {
       {{ aviso }}
     </div>
 
-    <!-- Cadastro de turma (RF20 / CA-RF20-04) -->
     <div
       v-if="modo === 'nova_turma'"
       class="cartao"
@@ -301,7 +407,6 @@ async function inscreverParticipante() {
       </form>
     </div>
 
-    <!-- Inscrição de participante na turma (RF23) -->
     <div
       v-else-if="modo === 'inscrever' && turmaSelecionada"
       class="cartao"
@@ -312,12 +417,20 @@ async function inscreverParticipante() {
         <p><strong>Ocupação de vagas:</strong> {{ inscritosDaTurma.length }} de {{ turmaSelecionada.vagas }} preenchidas</p>
       </div>
 
+      <div
+        v-if="avisoDaTurma"
+        class="aviso aviso--atencao"
+        role="status"
+      >
+        {{ avisoDaTurma }}
+      </div>
+
       <form
         class="formulario formulario--inline"
-        @submit.prevent="inscreverParticipante"
+        @submit.prevent="enviarFormulario"
       >
         <div class="campo">
-          <label for="ins-part">Inscrever participante ativo:</label>
+          <label for="ins-part">{{ vaiParaFila ? 'Registrar na lista de espera:' : 'Inscrever participante ativo:' }}</label>
           <select
             id="ins-part"
             v-model="participanteIdSelecionado"
@@ -327,11 +440,11 @@ async function inscreverParticipante() {
               Selecione o participante...
             </option>
             <option
-              v-for="p in participantes"
+              v-for="p in participantesDisponiveis"
               :key="p.id"
               :value="p.id"
             >
-              {{ p.nome }} ({{ p.situacao }})
+              {{ p.nome }}{{ p.situacao === 'ativo' ? '' : ' (inativo)' }}
             </option>
           </select>
         </div>
@@ -339,27 +452,44 @@ async function inscreverParticipante() {
         <button
           type="submit"
           class="botao botao--primario"
-          :disabled="enviando || inscritosDaTurma.length >= turmaSelecionada.vagas"
+          :disabled="enviando"
         >
-          {{ enviando ? 'Inscrevendo...' : 'Inscrever na turma' }}
+          <template v-if="enviando">
+            Enviando...
+          </template>
+          <template v-else>
+            {{ vaiParaFila ? 'Registrar na lista de espera' : 'Inscrever na turma' }}
+          </template>
         </button>
       </form>
+      <p
+        v-if="turmaCheia"
+        class="campo__dica"
+      >
+        A turma está cheia. O participante entra no fim da lista de espera, sem ser inscrito.
+      </p>
+      <p
+        v-else-if="vaiParaFila"
+        class="campo__dica"
+      >
+        Há participantes aguardando. Novos interessados entram no fim da fila; a Coordenação confirma a inscrição pela ordem.
+      </p>
 
       <p
-        v-if="erroCampo"
+        v-if="erroCampo && !cancelandoId"
         class="campo__erro"
       >
         {{ erroCampo }}
       </p>
 
-      <h3 style="margin-top: 1.5rem;">
+      <h3 class="secao-titulo">
         Participantes inscritos ({{ inscritosDaTurma.length }})
       </h3>
       <div
         v-if="inscritosDaTurma.length === 0"
         class="vazio"
       >
-        Nenhum participante inscrito nesta turma ainda.
+        Nenhum participante inscrito nesta turma.
       </div>
       <ul
         v-else
@@ -369,68 +499,203 @@ async function inscreverParticipante() {
           v-for="i in inscritosDaTurma"
           :key="i.id"
         >
-          <span><strong>{{ i.participante?.nome ?? 'Participante' }}</strong></span>
-          <span class="texto-apagado">Inscrito em {{ i.dataInscricao }}</span>
+          <div class="linha">
+            <span><strong>{{ i.participante?.nome ?? 'Participante' }}</strong></span>
+            <span class="linha__acoes">
+              <span class="texto-apagado">Inscrito em {{ i.dataInscricao }}</span>
+              <button
+                v-if="cancelandoId !== i.id"
+                type="button"
+                class="botao botao--pequeno botao--perigo"
+                @click="abrirCancelamento(i)"
+              >
+                Cancelar inscrição
+              </button>
+            </span>
+          </div>
+          <form
+            v-if="cancelandoId === i.id"
+            class="cancelamento"
+            @submit.prevent="confirmarCancelamento(i)"
+          >
+            <div class="campo">
+              <label :for="`motivo-${i.id}`">Motivo do cancelamento *</label>
+              <select
+                :id="`motivo-${i.id}`"
+                v-model="motivo"
+                required
+              >
+                <option value="">
+                  Selecione o motivo...
+                </option>
+                <option
+                  v-for="m in MOTIVOS_CANCELAMENTO"
+                  :key="m.valor"
+                  :value="m.valor"
+                >
+                  {{ m.rotulo }}
+                </option>
+              </select>
+            </div>
+            <div
+              v-if="motivo === 'outro'"
+              class="campo"
+            >
+              <label :for="`detalhe-${i.id}`">Explique o motivo *</label>
+              <input
+                :id="`detalhe-${i.id}`"
+                v-model="detalhe"
+                type="text"
+                required
+                maxlength="300"
+              >
+            </div>
+            <p
+              v-if="erroCampo"
+              class="campo__erro"
+            >
+              {{ erroCampo }}
+            </p>
+            <div class="formulario__acoes">
+              <button
+                type="button"
+                class="botao botao--secundario"
+                @click="fecharCancelamento"
+              >
+                Voltar
+              </button>
+              <button
+                type="submit"
+                class="botao botao--perigo"
+                :disabled="enviando"
+              >
+                Confirmar cancelamento
+              </button>
+            </div>
+          </form>
         </li>
       </ul>
-    </div>
 
-    <!-- Lista de turmas -->
-    <div
-      v-else
-      class="cartao"
-    >
+      <h3 class="secao-titulo">
+        Lista de espera ({{ listaEspera.length }})
+      </h3>
       <div
-        v-if="error"
-        class="aviso aviso--erro"
-      >
-        Não foi possível carregar as turmas.
-      </div>
-      <div
-        v-else-if="turmas?.length === 0"
+        v-if="listaEspera.length === 0"
         class="vazio"
       >
-        Nenhuma turma cadastrada.
+        Ninguém aguardando vaga nesta turma.
       </div>
-      <table
+      <ol
         v-else
-        class="tabela"
+        class="lista-inscritos"
       >
-        <thead>
-          <tr>
-            <th>Atividade</th>
-            <th>Período</th>
-            <th>Dias / Horário</th>
-            <th>Vagas</th>
-            <th>Ações</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="t in turmas"
-            :key="t.id"
-          >
-            <td><strong>{{ t.atividade }}</strong></td>
-            <td>{{ t.dataInicio }} a {{ t.dataTermino }}</td>
-            <td>{{ t.diasSemana.join(', ') }} — {{ t.horario }}</td>
-            <td>
-              <span :class="t.totalInscritos >= t.vagas ? 'etiqueta etiqueta--vermelha' : 'etiqueta'">
-                {{ t.totalInscritos }} / {{ t.vagas }}
-              </span>
-            </td>
-            <td>
+        <li
+          v-for="e in listaEspera"
+          :key="e.id"
+        >
+          <div class="linha">
+            <span><strong>{{ e.posicao }}º · {{ e.participante?.nome ?? 'Participante' }}</strong></span>
+            <span class="linha__acoes">
+              <span class="texto-apagado">Na fila desde {{ new Date(e.registradoEm).toLocaleDateString('pt-BR') }}</span>
+              <button
+                v-if="ehCoord && e.posicao === 1 && !turmaCheia"
+                type="button"
+                class="botao botao--pequeno botao--primario"
+                :disabled="enviando"
+                @click="inscrever(e.participanteId, `${e.participante?.nome ?? 'Participante'} inscrito a partir da lista de espera.`)"
+              >
+                Confirmar inscrição
+              </button>
               <button
                 type="button"
                 class="botao botao--pequeno botao--secundario"
-                @click="abrirInscricao(t)"
+                :disabled="enviando"
+                @click="retirarDaFila(e)"
               >
-                Inscrições
+                Retirar
               </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </span>
+          </div>
+        </li>
+      </ol>
     </div>
+
+    <template v-else>
+      <div
+        v-for="a in turmasComAviso"
+        :key="a.turma.id"
+        class="aviso aviso--atencao"
+        role="status"
+      >
+        <strong>{{ a.turma.atividade }}:</strong> {{ a.texto }}
+        <button
+          type="button"
+          class="botao botao--pequeno botao--secundario"
+          @click="abrirInscricao(a.turma)"
+        >
+          Ver lista de espera
+        </button>
+      </div>
+
+      <div class="cartao">
+        <div
+          v-if="error"
+          class="aviso aviso--erro"
+        >
+          Não foi possível carregar as turmas.
+        </div>
+        <div
+          v-else-if="turmas?.length === 0"
+          class="vazio"
+        >
+          Nenhuma turma cadastrada.
+        </div>
+        <table
+          v-else
+          class="tabela"
+        >
+          <thead>
+            <tr>
+              <th>Atividade</th>
+              <th>Período</th>
+              <th>Dias / Horário</th>
+              <th>Vagas</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="t in turmas"
+              :key="t.id"
+            >
+              <td><strong>{{ t.atividade }}</strong></td>
+              <td>{{ t.dataInicio }} a {{ t.dataTermino }}</td>
+              <td>{{ t.diasSemana.join(', ') }} — {{ t.horario }}</td>
+              <td>
+                <span :class="t.totalInscritos >= t.vagas ? 'etiqueta etiqueta--vermelha' : 'etiqueta'">
+                  {{ t.totalInscritos }} / {{ t.vagas }}
+                </span>
+                <span
+                  v-if="t.aguardando"
+                  class="etiqueta"
+                >
+                  {{ t.aguardando }} na espera
+                </span>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="botao botao--pequeno botao--secundario"
+                  @click="abrirInscricao(t)"
+                >
+                  Inscrições
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </template>
   </div>
 </template>
 
@@ -459,6 +724,10 @@ async function inscreverParticipante() {
   display: flex;
   gap: 1rem;
   align-items: flex-end;
+  flex-wrap: wrap;
+}
+.secao-titulo {
+  margin-top: 1.5rem;
 }
 .lista-inscritos {
   list-style: none;
@@ -466,10 +735,37 @@ async function inscreverParticipante() {
   margin-top: 0.5rem;
 }
 .lista-inscritos li {
-  display: flex;
-  justify-content: space-between;
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--cor-borda-suave, #eee);
+}
+.linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.linha__acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.cancelamento {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.aviso--atencao {
+  border-color: #e8c46a;
+  background: #fff6dc;
+  color: #6b4e00;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
 }
 .etiqueta--vermelha {
   background: var(--cor-erro-fundo, #fce8e6);

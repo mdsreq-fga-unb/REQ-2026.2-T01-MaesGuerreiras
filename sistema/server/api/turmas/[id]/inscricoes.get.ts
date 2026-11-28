@@ -13,7 +13,7 @@ type InscricaoConsulta = {
 }
 
 export default defineEventHandler(async (event): Promise<InscricaoResposta[]> => {
-  await exigirOperacao(event, 'consultar_participante')
+  await exigirOperacao(event, 'consultar_inscritos')
   const turmaId = getRouterParam(event, 'id')
   if (!turmaId) {
     throw createError({ statusCode: 400, statusMessage: 'ID da turma obrigatório.' })

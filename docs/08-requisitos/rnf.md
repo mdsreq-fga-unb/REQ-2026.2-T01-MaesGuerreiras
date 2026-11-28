@@ -21,7 +21,7 @@ A solução deve ser operável por voluntárias e voluntários sem formação t�
 
 ### RNF02 · Usabilidade (Usability) {#rnf02}
 
-A solução deve ser acompanhada de guia de uso em linguagem simples, cobrindo as rotinas de doação, cadastro, inscrição e chamada, validado pela coordenação da associação antes da entrega final.
+A solução deve ser acompanhada de guia de uso em linguagem simples, cobrindo as rotinas de doação, cadastro, inscrição e chamada, validado por Makio, em nome da associação, antes da entrega final.
 
 - **Escopo:** Geral (todos os RFs)
 - **No MVP:** Obrigatório para o MVP. O guia de uso cobre doação, cadastro, inscrição e chamada, rotinas incluídas no MVP.

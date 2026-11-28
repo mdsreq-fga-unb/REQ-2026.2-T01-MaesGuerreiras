@@ -18,11 +18,13 @@ Os requisitos ficam no [catálogo integrado](../08-requisitos/index.md).
 
 - **Nome:** Associação Mães Guerreiras da Cidade Estrutural 
 - **Tipo:** Associação comunitária sem fins lucrativos, mantida integralmente por trabalho voluntário.
-- **Representante:** Daiane, coordenadora da associação.
-- **Contato da equipe:** Makio Augusto Cândido, voluntário. É o único contato direto da equipe com a
-  associação: ele trabalha lá toda semana, mostra o andamento à coordenação e traz o retorno dela para a
-  equipe. Dúvidas para a Daiane ou as demais coordenadoras também vão por ele.
-- **Outros contatos:** Maria Guerra (presidente) e as coordenadoras Luzia, Liz e Cleide. O papel de
+- **Representante:** Makio Augusto Cândido, voluntário. É o único contato direto da equipe com a
+  associação e valida em nome dela tudo o que a equipe entrega: escopo, prioridades, perfis de acesso,
+  regras de negócio, uso de dados pessoais e cada funcionalidade.
+- **Coordenação:** Daiane (coordenadora), Maria Guerra (presidente) e as coordenadoras Luzia, Liz e
+  Cleide. Makio trabalha na associação uma vez por semana e repassa à coordenação tudo o que valida. Se
+  a coordenação encontra algum defeito, avisa o Makio, e ele traz o retorno para a equipe. Só a
+  autorização para usar dados reais fica com a coordenação, também por meio do Makio. O papel de
   cada pessoa no projeto está no [mapa de stakeholders](#16-mapa-de-stakeholders).
 - **Forma de contato:** Telefone, WhatsApp e Instagram institucional
   (@maesguerreiras_df).
@@ -142,8 +144,8 @@ Para diferenciar o poder de decisão de cada stakeholder dos efeitos que a impla
 
 | Stakeholder | Relação com a solução | Interesse principal | Poder de decisão | Impacto sofrido | Participação esperada na Engenharia de Requisitos |
 | --- | --- | --- | --- | --- | --- |
-| Daiane (coordenação) | Representante do cliente | Garantir que a solução represente a associação e apoie a captação de parcerias | Alto | Alto | Não fala diretamente com a equipe: recebe as entregas por meio de Makio e devolve por ele as necessidades e o retorno. **Confirma** os perfis de acesso, as regras de negócio e o uso de dados pessoais |
-| Makio Augusto Cândido | Voluntário principal que faz a ponte de comunicação entre a equipe e a associação | Validar o escopo, as prioridades e as entregas do projeto | Alto | Médio | Único contato direto da equipe: participa das reuniões, mostra as entregas à coordenação e repassa o retorno. **Aprova** o escopo (inclusive o MVP), a ordem de prioridade e cada entrega |
+| Daiane (coordenação) | Coordenadora da associação | Garantir que a solução represente a associação e apoie a captação de parcerias | Alto | Alto | Não fala diretamente com a equipe: recebe de Makio o que ele validou e, se encontra algum defeito, avisa a ele, que traz o retorno para a equipe |
+| Makio Augusto Cândido | Representante do cliente e ponte de comunicação entre a equipe e a associação | Validar o escopo, as prioridades e as entregas do projeto | Alto | Médio | Único contato direto da equipe: participa das reuniões, trabalha na associação uma vez por semana e repassa à coordenação o que valida. **Valida**, em nome da associação, o escopo (inclusive o MVP), a ordem de prioridade, os perfis de acesso, as regras de negócio, o uso de dados pessoais e cada entrega. A autorização para usar dados reais fica com a coordenação ([6.4](#64-portao-de-liberacao-para-uso-real)) |
 | Demais coordenadoras (Luzia, Liz e Cleide) | Usuárias diretas do painel administrativo | Registrar doações, cadastros e presença de forma rápida, com acesso conforme suas responsabilidades | Médio | Alto | Avaliam as funcionalidades das suas atividades quando Makio as apresenta na associação; regras e processos chegam à equipe pelo relato dele |
 | Voluntárias e voluntários | Usuários diretos do painel administrativo e apoiadores das atividades | Saber onde ajudar e registrar as atividades que conduzem | Baixo | Médio | Podem testar as funcionalidades que operam, como a chamada feita por uma educadora voluntária (Sprint 7), quando Makio organiza o teste na associação; as demais necessidades chegam pelas coordenadoras, por meio dele |
 | Famílias beneficiárias | Pessoas impactadas pela solução e usuárias do portal público | Saber o que está ativo, como participar e ser atendidas com organização | Baixo | Alto | Não participarão diretamente das atividades de Engenharia de Requisitos. A coordenação as representa e leva a elas o que as afeta (cadastro, consentimento, uso de imagem), trazendo o retorno antes de o registro se tornar obrigatório |
@@ -151,12 +153,17 @@ Para diferenciar o poder de decisão de cada stakeholder dos efeitos que a impla
 | Parceiros institucionais — CEASA-DF, ASFA, UDF, Computadores para Inclusão e Programando o Futuro | Apoiadores institucionais e consumidores de relatórios | Acompanhar o impacto do apoio concedido | Baixo | Médio | Não participarão das atividades de Engenharia de Requisitos; suas necessidades de relatórios e prestação de contas serão apresentadas pela coordenação |
 | Equipe de desenvolvimento | Responsável pela construção do produto | Entregar uma solução viável, simples de usar e de qualidade | Médio, restrito às decisões técnicas | Alto | Elicitará, analisará, documentará, verificará e atualizará os requisitos, além de implementar a solução |
 
-**Quem decide o quê.** Makio aprova sozinho o escopo, a ordem de prioridade e as entregas; por isso
-"MVP validado" quer dizer escopo do MVP aprovado por ele (validação de 28/09/2026 e revisões
-seguintes). Perfis de acesso, regras de negócio e uso de dados pessoais precisam da confirmação da
-Daiane, mesmo depois da aprovação do Makio. Como a equipe não fala diretamente com ela, Makio leva a
-pergunta e traz a resposta, que a equipe registra em ata. Na DoR, isso aparece como o item D3 (perfil
-confirmado pela Daiane) e, antes de qualquer dado real, no [portão de liberação](#64-portao-de-liberacao-para-uso-real).
+**Quem decide o quê.** Makio valida sozinho, em nome da associação, o escopo, a ordem de prioridade,
+os perfis de acesso, as regras de negócio, o uso de dados pessoais e as entregas; por isso "MVP
+validado" quer dizer escopo do MVP aprovado por ele (validação de 28/09/2026 e revisões seguintes).
+Não há uma segunda confirmação da coordenação: Makio repassa a ela o que validou e, se a coordenação
+encontra algum defeito, avisa o Makio, que traz o retorno. A equipe registra esse retorno em ata e o
+trata como qualquer achado da validação ([7.3](#73-processo-de-validacao)). Na DoR, a validação de
+Makio atende o item D3 (perfil confirmado) e o D9 (comportamento confirmado).
+
+A única decisão que fica com a coordenação é a autorização para usar dados reais de doadores, famílias
+e participantes, no [portão de liberação](#64-portao-de-liberacao-para-uso-real). Como a equipe não
+fala diretamente com ela, Makio leva o pedido e traz a resposta, que a equipe registra em ata.
 
 ### 1.7 Segmentação de "Clientes" (usuários da plataforma)
 
@@ -325,7 +332,7 @@ Metas verificáveis:
 | Meta | Como é medida | Quando | Situação |
 | :--- | :--- | :--- | :--- |
 | Registrar uma doação em **até 2 minutos** | Na associação, Makio pede a uma coordenadora que registre uma doação fictícia em homologação, sem ajuda, do Início até a confirmação. Ele cronometra e repassa o tempo, que é anotado na ata, junto com a contagem de passos do [RNF01](../08-requisitos/rnf.md#rnf01) (CA-RF09-03). | Revisão da Sprint 7 (até 16/11/2026) | Proposta da equipe; confirmada pelo Makio na revisão |
-| Reduzir em **pelo menos 80%** as doações sem registro | Comparação com uma linha de base: quantas doações chegam e quantas ficam anotadas no caderno, antes da implantação | Antes do uso real ([6.4](#64-portao-de-liberacao-para-uso-real)) | Preliminar; a linha de base ainda precisa ser levantada com a Daiane |
+| Reduzir em **pelo menos 80%** as doações sem registro | Comparação com uma linha de base: quantas doações chegam e quantas ficam anotadas no caderno, antes da implantação | Antes do uso real ([6.4](#64-portao-de-liberacao-para-uso-real)) | Preliminar; a linha de base ainda precisa ser levantada com a coordenação, por meio de Makio |
 
 ## 3. Intervenção Social
 
@@ -614,8 +621,8 @@ na conferência automática do catálogo.
 | Tipo | Verificação | Validação |
 | :--- | :--- | :--- |
 | Requisito funcional | A ficha tem agente, campos obrigatórios, exceções nos critérios e dependências (DoR, itens D1, D3, D6 e D7). | Makio confirma o comportamento (D9), vê o protótipo (D4) e testa em homologação. |
-| Requisito não funcional | Cada RNF traz a própria medida, e a DoD exige medir de fato (por exemplo, até 3 segundos em 95% das consultas, [RNF03](../08-requisitos/rnf.md#rnf03)). | A coordenação confirma se o nível pedido faz sentido para a rotina e para o custo zero ([RNF12](../08-requisitos/rnf.md#rnf12)). |
-| Regra de negócio | Cada regra tem origem registrada e fica separada do texto do RF ([8.2](../08-requisitos/regras.md); DoR, item D2). | A coordenação confirma, por meio de Makio, se a regra ainda vale (por exemplo, as 3 faltas sem justificativa). |
+| Requisito não funcional | Cada RNF traz a própria medida, e a DoD exige medir de fato (por exemplo, até 3 segundos em 95% das consultas, [RNF03](../08-requisitos/rnf.md#rnf03)). | Makio confirma se o nível pedido faz sentido para a rotina e para o custo zero ([RNF12](../08-requisitos/rnf.md#rnf12)). |
+| Regra de negócio | Cada regra tem origem registrada e fica separada do texto do RF ([8.2](../08-requisitos/regras.md); DoR, item D2). | Makio confirma se a regra ainda vale (por exemplo, as 3 faltas sem justificativa). |
 
 A validação com o cliente não substitui a DoD: um requisito validado em homologação só é concluído
 quando passa em todos os itens da DoD.

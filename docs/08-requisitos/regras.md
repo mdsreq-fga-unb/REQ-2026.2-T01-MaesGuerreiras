@@ -127,6 +127,6 @@ A primeira conta de Coordenação é criada pela equipe na implantação; as dem
 
 ### RN21 {#rn21}
 
-No cadastro de doador, são obrigatórios o nome e pelo menos um meio de contato (telefone ou e-mail). Para organizações, o nome da organização substitui o nome da pessoa. Doações anônimas podem ser registradas sem cadastro de doador, a confirmar com a coordenação.
+No cadastro de doador, são obrigatórios o nome e pelo menos um meio de contato (telefone ou e-mail). Para organizações, o nome da organização substitui o nome da pessoa. Doações anônimas podem ser registradas sem cadastro de doador, a confirmar com Makio.
 
 *Origem:* [RF08](index.md#rf08)

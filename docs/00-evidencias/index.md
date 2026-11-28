@@ -164,6 +164,219 @@ de usabilidade baseado em tarefas. Resumo na [ata de 15/11](../00-atas/index.md#
 
 <iframe width="100%" height="480" src="https://www.youtube.com/embed/xxa7t4qYJCY" title="Validação da Sprint 7 com Makio, 15/11/2026" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
+## Validação do RF29 e do RF30 com Makio - 28/11/2026
+
+Capturas das tarefas feitas por Makio em homologação, com dados fictícios, e da conversa em que a
+equipe enviou o roteiro e Makio respondeu com os resultados e a rotina da associação. Resumo na
+[ata de 28/11](../00-atas/index.md#ata-de-28112026).
+
+<p><small>Clique em uma imagem para ampliar.</small></p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-1-educadora-corrige.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-1-educadora-corrige.jpg"
+        alt="Tarefa 1: Educadora corrige a própria chamada"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 1</strong><br>
+      Educadora corrige a própria chamada
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-2-outra-educadora-recusada.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-2-outra-educadora-recusada.jpg"
+        alt="Tarefa 2: Outra educadora é recusada (RN17)"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 2</strong><br>
+      Outra educadora é recusada (RN17)
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-3-coordenacao-sem-motivo.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-3-coordenacao-sem-motivo.jpg"
+        alt="Tarefa 3: Coordenação sem motivo é recusada"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 3</strong><br>
+      Coordenação sem motivo é recusada
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-3-continua-presente.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-3-continua-presente.jpg"
+        alt="Tarefa 3: Depois de Cancelar, continua Presente"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 3</strong><br>
+      Depois de Cancelar, continua Presente
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-4-coordenacao-com-motivo.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-4-coordenacao-com-motivo.jpg"
+        alt="Tarefa 4: Coordenação corrige com motivo"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 4</strong><br>
+      Coordenação corrige com motivo
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-4-frequencia.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-4-frequencia.jpg"
+        alt="Tarefa 4: Frequência mostra Ausente em 28/11"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 4</strong><br>
+      Frequência mostra Ausente em 28/11
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-5-coordenacao-erro-dois-campos.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-5-coordenacao-erro-dois-campos.jpg"
+        alt="Tarefa 5: Coordenação: erro com os dois campos"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 5</strong><br>
+      Coordenação: erro com os dois campos
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-5-coordenacao-erro-um-campo.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-5-coordenacao-erro-um-campo.jpg"
+        alt="Tarefa 5: Coordenação: erro só com o motivo da falta"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 5</strong><br>
+      Coordenação: erro só com o motivo da falta
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-5-educadora-justifica.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-5-educadora-justifica.jpg"
+        alt="Tarefa 5: Educadora justifica a falta"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 5</strong><br>
+      Educadora justifica a falta
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-5-frequencia.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/tarefa-5-frequencia.jpg"
+        alt="Tarefa 5: Frequência mostra a falta justificada"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 5</strong><br>
+      Frequência mostra a falta justificada
+    </figcaption>
+  </figure>
+
+</div>
+
+### Roteiro e resposta pelo WhatsApp
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/whatsapp-01.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/whatsapp-01.jpg"
+        alt="WhatsApp 1: Roteiro enviado pela equipe"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>WhatsApp 1</strong><br>
+      Roteiro enviado pela equipe
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/whatsapp-02.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/whatsapp-02.jpg"
+        alt="WhatsApp 2: Roteiro, tarefas 2 a 6"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>WhatsApp 2</strong><br>
+      Roteiro, tarefas 2 a 6
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/whatsapp-03.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/whatsapp-03.jpg"
+        alt="WhatsApp 3: Fim do roteiro e início da resposta"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>WhatsApp 3</strong><br>
+      Fim do roteiro e início da resposta
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/whatsapp-04.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/whatsapp-04.jpg"
+        alt="WhatsApp 4: Resposta: tarefas 3 a 5"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>WhatsApp 4</strong><br>
+      Resposta: tarefas 3 a 5
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf29-rf30-2026-11-28/whatsapp-05.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf29-rf30-2026-11-28/whatsapp-05.jpg"
+        alt="WhatsApp 5: Respostas sobre a rotina e resumo"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>WhatsApp 5</strong><br>
+      Respostas sobre a rotina e resumo
+    </figcaption>
+  </figure>
+
+</div>
+
 ## Retrospectiva da Sprint 6 - 10/11/2026
 
 Gravação da retrospectiva da Sprint 6, feita pela equipe.

@@ -97,9 +97,9 @@ A chamada só é aberta na data do encontro e lista apenas os inscritos na turma
 
 ### RN16 {#rn16}
 
-Falta com motivo informado vira falta justificada e não conta para o limite.
+Falta com motivo informado vira falta justificada e não conta para o limite. A justificativa pode ser registrada pelo Voluntário ou pela Coordenação em qualquer dia, não só no dia do encontro. Normalmente quem recebe o atestado e justifica é a educadora voluntária.
 
-*Origem:* [RF29](index.md#rf29)
+*Origem:* [RF29](index.md#rf29); validação 28/11
 
 ### RN17 {#rn17}
 

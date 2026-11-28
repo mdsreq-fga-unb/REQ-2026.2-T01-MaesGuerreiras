@@ -3,7 +3,7 @@
 
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(20);
+select plan(25);
 
 insert into auth.users (id, aud, role, email) values
   ('cccccccc-0000-0000-0000-000000000001', 'authenticated', 'authenticated', 'coord7@teste.local'),
@@ -145,6 +145,60 @@ select throws_ok(
     values ('cccccccc-7777-0000-0000-000000000001', 'cccccccc-5555-0000-0000-000000000099', true, 'cccccccc-0000-0000-0000-000000000002')$$,
   'P0001', null,
   'recusa frequência de participante não inscrito na turma (CA-RF28-03)'
+);
+
+-- Issue #135 (RF29, RN16): justificar não é corrigir. A falta acima foi registrada pela Voluntária
+-- S7; aqui ela passa a ser de dois dias atrás, e quem justifica é outra pessoa.
+reset role;
+insert into auth.users (id, aud, role, email) values
+  ('cccccccc-0000-0000-0000-000000000004', 'authenticated', 'authenticated', 'vol7b@teste.local');
+insert into public.perfis (id, nome, perfil) values
+  ('cccccccc-0000-0000-0000-000000000004', 'Outra Voluntária S7', 'voluntario');
+alter table public.frequencias disable trigger frequencias_registrar_alteracao;
+update public.frequencias
+  set presente = false, justificada = false, motivo_justificativa = null,
+      registrado_em = now() - interval '2 days'
+  where id = 'cccccccc-8888-0000-0000-000000000001';
+alter table public.frequencias enable trigger frequencias_registrar_alteracao;
+set local role authenticated;
+
+set local request.jwt.claims = '{"sub":"cccccccc-0000-0000-0000-000000000001","role":"authenticated"}';
+select lives_ok(
+  $$update public.frequencias set presente = false, justificada = true, motivo_justificativa = 'Atestado médico'
+    where id = 'cccccccc-8888-0000-0000-000000000001'$$,
+  'Coordenação justifica falta de outro dia sem motivo de correção (CA-RF29-01, RN16, #135)'
+);
+select is(
+  (select count(*) from public.frequencias_alteracoes
+    where frequencia_id = 'cccccccc-8888-0000-0000-000000000001'
+      and campo = 'justificada' and autor_id = 'cccccccc-0000-0000-0000-000000000001'),
+  1::bigint,
+  'a justificativa da Coordenação fica no histórico de alterações (RNF19)'
+);
+
+reset role;
+alter table public.frequencias disable trigger frequencias_registrar_alteracao;
+update public.frequencias set justificada = false, motivo_justificativa = null
+  where id = 'cccccccc-8888-0000-0000-000000000001';
+alter table public.frequencias enable trigger frequencias_registrar_alteracao;
+set local role authenticated;
+
+set local request.jwt.claims = '{"sub":"cccccccc-0000-0000-0000-000000000004","role":"authenticated"}';
+select lives_ok(
+  $$update public.frequencias set presente = false, justificada = true, motivo_justificativa = 'Atestado médico'
+    where id = 'cccccccc-8888-0000-0000-000000000001'$$,
+  'outra Voluntária justifica falta de outro dia que ela não registrou (CA-RF29-01, RN16, #135)'
+);
+select is(
+  (select justificada from public.frequencias where id = 'cccccccc-8888-0000-0000-000000000001'),
+  true,
+  'a falta passa a justificada sem virar presença (CA-RF29-02)'
+);
+select throws_ok(
+  $$update public.frequencias set presente = true, justificada = false, motivo_justificativa = null
+    where id = 'cccccccc-8888-0000-0000-000000000001'$$,
+  '42501', 'voluntário só corrige frequência registrada por ele mesmo',
+  'correção por outra Voluntária continua recusada (RN17)'
 );
 
 select * from finish();

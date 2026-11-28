@@ -1,5 +1,5 @@
 import type { JustificarFaltaCorpo } from '~/types/contratos'
-import { validarJustificativaFalta } from '~/utils/frequencias'
+import { validarFaltaParaJustificar, validarJustificativaFalta } from '~/utils/frequencias'
 
 export default defineEventHandler(async (event) => {
   await exigirOperacao(event, 'justificar_falta')
@@ -24,6 +24,11 @@ export default defineEventHandler(async (event) => {
 
   if (erroBusca || !freqAtual) {
     throw createError({ statusCode: 404, statusMessage: 'Registro de frequência não encontrado.' })
+  }
+
+  const naoJustificavel = validarFaltaParaJustificar(freqAtual)
+  if (naoJustificavel) {
+    throw falhaValidacao(naoJustificavel.campo, naoJustificavel.mensagem)
   }
 
   // RN16: Falta com motivo informado vira falta justificada sem ser convertida em presença (presente = false)

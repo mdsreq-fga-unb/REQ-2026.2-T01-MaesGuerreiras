@@ -153,7 +153,17 @@ Para diferenciar o poder de decisão de cada stakeholder dos efeitos que a impla
 | Parceiros institucionais — CEASA-DF, ASFA, UDF, Computadores para Inclusão e Programando o Futuro | Apoiadores institucionais e consumidores de relatórios | Acompanhar o impacto do apoio concedido | Baixo | Médio | Não participarão das atividades de Engenharia de Requisitos; suas necessidades de relatórios e prestação de contas serão apresentadas pela coordenação |
 | Equipe de desenvolvimento | Responsável pela construção do produto | Entregar uma solução viável, simples de usar e de qualidade | Médio, restrito às decisões técnicas | Alto | Elicitará, analisará, documentará, verificará e atualizará os requisitos, além de implementar a solução |
 
-**Quem decide o quê.** Makio é o ponto focal de comunicação e **valida**, em nome da associação, os fluxos operacionais, protótipos, usabilidade, prioridades do backlog e entregas do dia a dia nas reuniões com a equipe. Já a **Coordenação (Daiane)** toma e confirma as decisões de maior impacto institucional e de negócio — como **regras e prazos de chamadas**, **definição de quem acessa ou altera os dados** (perfis do campo *Agentes* e RNF07, já confirmados), **procedimentos provisórios** de alteração/exclusão e a **autorização para uso de dados reais** no [portão de liberação](#64-portao-de-liberacao-para-uso-real). Como a equipe não fala diretamente com Daiane, Makio leva as questões de maior impacto para a coordenação e traz o retorno formal, que a equipe registra em ata e no histórico. Na DoR, a confirmação dos perfis pela coordenação atende o item D3, e a validação operacional por Makio atende o item D9.
+**Quem decide o quê.** Makio valida sozinho, em nome da associação, o escopo, a ordem de prioridade,
+os perfis de acesso, as regras de negócio, o uso de dados pessoais e as entregas; por isso "MVP
+validado" quer dizer escopo do MVP aprovado por ele (validação de 28/09/2026 e revisões seguintes).
+Não há uma segunda confirmação da coordenação: Makio repassa a ela o que validou e, se a coordenação
+encontra algum defeito, avisa o Makio, que traz o retorno. A equipe registra esse retorno em ata e o
+trata como qualquer achado da validação ([7.3](#73-processo-de-validacao)). Na DoR, a validação de
+Makio atende o item D3 (perfil confirmado) e o D9 (comportamento confirmado).
+
+A única decisão que fica com a coordenação é a autorização para usar dados reais de doadores, famílias
+e participantes, no [portão de liberação](#64-portao-de-liberacao-para-uso-real). Como a equipe não
+fala diretamente com ela, Makio leva o pedido e traz a resposta, que a equipe registra em ata.
 
 ### 1.7 Segmentação de "Clientes" (usuários da plataforma)
 

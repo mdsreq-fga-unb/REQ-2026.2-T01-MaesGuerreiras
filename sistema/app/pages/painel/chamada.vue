@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ChamadaResposta, TurmaResposta } from '~/types/contratos'
+import { novaChaveDeEnvio } from '~/utils/envio'
 import { campoDoErro, mensagemErro } from '~/utils/http'
 
 const { data: turmas } = await useFetch<TurmaResposta[]>('/api/turmas')
@@ -24,6 +25,47 @@ const enviando = ref(false)
 const erro = ref('')
 const sucesso = ref('')
 
+type Marcacoes = Record<string, boolean | null>
+
+const envio = useEnvio()
+const doServidor = ref<Marcacoes>({})
+
+function rascunhoDa(chamadaId: string) {
+  return envio.rascunho<Marcacoes>(`chamada:${chamadaId}`)
+}
+
+function marcacoesAtuais(): Marcacoes {
+  return Object.fromEntries((chamadaAtiva.value?.inscritos ?? []).map(i => [i.participanteId, i.presente]))
+}
+
+function aplicarRascunho(dados: ChamadaResposta) {
+  doServidor.value = Object.fromEntries(dados.inscritos.map(i => [i.participanteId, i.presente]))
+  const salvo = rascunhoDa(dados.id).ler()
+  if (!salvo) return false
+  let recuperou = false
+  for (const inscrito of dados.inscritos) {
+    const marcado = salvo[inscrito.participanteId]
+    if (marcado !== undefined && marcado !== inscrito.presente) {
+      inscrito.presente = marcado
+      recuperou = true
+    }
+  }
+  if (!recuperou) rascunhoDa(dados.id).apagar()
+  return recuperou
+}
+
+watch(marcacoesAtuais, (atuais) => {
+  if (!chamadaAtiva.value) return
+  const rascunho = rascunhoDa(chamadaAtiva.value.id)
+  const alteradas = Object.fromEntries(Object.entries(atuais).filter(([id, presente]) => doServidor.value[id] !== presente))
+  if (Object.keys(alteradas).length) rascunho.gravar(alteradas)
+  else rascunho.apagar()
+}, { deep: true })
+
+watch(envio.enviados, () => {
+  if (chamadaAtiva.value) abrirOuBuscarChamada()
+})
+
 async function abrirOuBuscarChamada() {
   if (!turmaId.value) return
   erro.value = ''
@@ -38,7 +80,9 @@ async function abrirOuBuscarChamada() {
         dataEncontro: dataHoje,
       },
     })
+    const recuperou = aplicarRascunho(dados)
     chamadaAtiva.value = dados
+    if (recuperou) sucesso.value = 'As marcações que ainda não tinham sido salvas foram recuperadas.'
   }
   catch (falha) {
     erro.value = mensagemErro(falha)
@@ -69,12 +113,21 @@ async function salvarFrequencias() {
         presente: Boolean(i.presente),
       }))
 
-    await $fetch(`/api/chamadas/${chamadaAtiva.value.id}/frequencias`, {
-      method: 'POST',
-      body: { registros },
+    const chamada = chamadaAtiva.value
+    const resultado = await envio.enviarOuGuardar({
+      chave: novaChaveDeEnvio(),
+      tipo: 'frequencias',
+      url: `/api/chamadas/${chamada.id}/frequencias`,
+      rotulo: `Chamada de ${chamada.turma?.atividade ?? 'turma'} em ${chamada.dataEncontro}`,
+      corpo: { registros },
     })
 
+    if (resultado.guardado) {
+      sucesso.value = 'Sem conexão: a chamada ficou guardada neste aparelho e será enviada quando a conexão voltar.'
+      return
+    }
     sucesso.value = 'Frequência registrada com sucesso (RNF01 concluído).'
+    rascunhoDa(chamada.id).apagar()
     await abrirOuBuscarChamada()
   }
   catch (falha) {

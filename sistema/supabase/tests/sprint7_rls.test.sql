@@ -3,7 +3,7 @@
 
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(25);
+select plan(26);
 
 insert into auth.users (id, aud, role, email) values
   ('cccccccc-0000-0000-0000-000000000001', 'authenticated', 'authenticated', 'coord7@teste.local'),
@@ -81,14 +81,22 @@ select lives_ok(
 insert into public.participantes (id, nome, data_nascimento, criado_por)
 values ('cccccccc-5555-0000-0000-000000000002', 'Segunda Participante', '2014-03-10', 'cccccccc-0000-0000-0000-000000000002');
 
-insert into public.inscricoes (id, turma_id, participante_id, situacao, criado_por)
-values ('cccccccc-6666-0000-0000-000000000002', 'cccccccc-3333-0000-0000-000000000001', 'cccccccc-5555-0000-0000-000000000002', 'cancelada', 'cccccccc-0000-0000-0000-000000000002');
+insert into public.inscricoes (id, turma_id, participante_id, situacao, motivo_cancelamento, cancelada_por, cancelada_em, criado_por)
+values ('cccccccc-6666-0000-0000-000000000002', 'cccccccc-3333-0000-0000-000000000001', 'cccccccc-5555-0000-0000-000000000002', 'cancelada',
+        'desistencia', 'cccccccc-0000-0000-0000-000000000002', now(), 'cccccccc-0000-0000-0000-000000000002');
 
 select throws_ok(
-  $$update public.inscricoes set situacao = 'ativa'
+  $$update public.inscricoes set situacao = 'ativa', motivo_cancelamento = null, cancelada_por = null, cancelada_em = null
     where id = 'cccccccc-6666-0000-0000-000000000002'$$,
+  'P0001', 'inscrição cancelada não pode ser alterada',
+  'inscrição cancelada não é reativada (RF24)'
+);
+
+select throws_ok(
+  $$insert into public.inscricoes (turma_id, participante_id, criado_por)
+    values ('cccccccc-3333-0000-0000-000000000001', 'cccccccc-5555-0000-0000-000000000002', 'cccccccc-0000-0000-0000-000000000002')$$,
   'P0001', 'turma cheia',
-  'reativação em turma cheia é recusada pelo banco'
+  'nova inscrição em turma cheia é recusada pelo banco (RN12)'
 );
 
 -- Voluntário abre chamada na data de hoje (RF27)

@@ -121,7 +121,15 @@ O acesso à área restrita deve exigir senha de pelo menos 8 caracteres, encerra
 
 ### RNF16 · Confiabilidade (conexão instável) {#rnf16}
 
-Se a conexão cair durante um cadastro ou uma chamada, os dados já preenchidos devem permanecer disponíveis durante pelo menos 5 minutos sem conexão e ser enviados após a reconexão, sem perda nem duplicidade. A verificação deve ser executada separadamente para cadastro e chamada, registrando RF, dispositivo, navegador, versão/commit, dados preenchidos antes da queda, duração da interrupção, estado após a reconexão e contagem final de registros no banco. O teste só passa se todos os dados preenchidos forem recuperados e houver exatamente um registro por operação. **Situação em 27/11/2026: não implementado e não verificado**; a reconciliação da DoD registra que o sistema ainda não preserva os dados nem os reenvia após a reconexão ([seção 13.8](../13-dor-dod/index.md#138-reconciliacao-da-dod-27112026)).
+Se a conexão cair durante um cadastro ou uma chamada, os dados já preenchidos devem permanecer disponíveis durante pelo menos 5 minutos sem conexão e ser enviados após a reconexão, sem perda nem duplicidade. A verificação deve ser executada separadamente para cadastro e chamada, registrando RF, dispositivo, navegador, versão/commit, dados preenchidos antes da queda, duração da interrupção, estado após a reconexão e contagem final de registros no banco. O teste só passa se todos os dados preenchidos forem recuperados e houver exatamente um registro por operação. **Situação em 28/11/2026: implementado, ainda não verificado.** A verificação acima continua pendente, e RF14, RF16, RF27 e RF28 seguem em andamento até ela ser registrada ([seção 13.8](../13-dor-dod/index.md#138-reconciliacao-da-dod-27112026)).
+
+Decisões de implementação:
+
+- **Dados preservados:** o formulário de cadastro e as marcações da chamada ficam guardados no navegador do aparelho enquanto são preenchidos e voltam se a página recarregar. Se a conexão falhar ao salvar, o registro entra numa fila no aparelho, é reenviado quando a conexão volta (e a cada 30 segundos) e aparece num aviso no topo do painel até ser enviado.
+- **Envio repetido:** cada envio leva uma chave gerada no aparelho e repetida no reenvio. Nos cadastros, a chave é única no banco (`chave_envio`): se a primeira tentativa chegou e só a resposta se perdeu, o reenvio devolve o registro já gravado. Na chamada, o registro é único por chamada e participante, e o reenvio grava sobre o mesmo par.
+- **Conflito:** se o servidor recusar o reenvio (por exemplo, a chamada de outro dia, pela RN17, ou um consentimento revogado), o registro continua guardado no aparelho, com o motivo, até a pessoa ver o aviso e descartá-lo. Nada é apagado sem ela ver.
+- **Proteção dos dados no aparelho:** a fila e os rascunhos são separados por usuário, porque o envio grava quem registrou; ficam no aparelho só até serem enviados; e são apagados ao sair, com aviso se ainda houver registro não enviado. Em aparelho compartilhado, cada pessoa precisa sair ao terminar.
+- **Fora do alcance:** abrir uma página ou uma chamada nova sem conexão. O RNF16 trata a queda durante um cadastro ou uma chamada já aberta.
 
 - **Escopo:** Específico (ver fichas no catálogo)
 - **No MVP:** Associado a RFs do MVP. Aplica-se aos cadastros RF14/RF16 e à chamada RF27/RF28; portanto, entra no MVP.

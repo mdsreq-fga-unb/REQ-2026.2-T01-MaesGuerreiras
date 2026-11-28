@@ -121,6 +121,7 @@ export type FamiliaCorpo = {
   numeroMoradores?: number | null
   observacoes?: string | null
   titularConsentimentoId?: string | null
+  chaveEnvio?: string | null
 }
 
 export type FamiliaResposta = {
@@ -144,6 +145,7 @@ export type ParticipanteCorpo = {
   telefone?: string | null
   observacoes?: string | null
   titularConsentimentoId?: string | null
+  chaveEnvio?: string | null
 }
 
 export type VinculoFamiliarCorpo = {
@@ -187,6 +189,7 @@ export type TurmaResposta = {
   horario: string
   vagas: number
   totalInscritos: number
+  aguardando: number
 }
 
 export type InscricaoCorpo = {
@@ -199,6 +202,34 @@ export type InscricaoResposta = {
   participanteId: string
   dataInscricao: string
   situacao: string
+  participante?: { id: string, nome: string }
+}
+
+export type CancelamentoCorpo = {
+  motivo: string
+  detalhe?: string | null
+}
+
+export type CancelamentoResposta = {
+  id: string
+  turmaId: string
+  participanteId: string
+  motivo: string
+  detalhe: string | null
+  canceladaEm: string
+  aguardando: number
+}
+
+export type ListaEsperaCorpo = {
+  participanteId: string
+}
+
+export type ListaEsperaResposta = {
+  id: string
+  turmaId: string
+  participanteId: string
+  posicao: number
+  registradoEm: string
   participante?: { id: string, nome: string }
 }
 

@@ -266,6 +266,7 @@ export type Database = {
       familias: {
         Row: {
           atualizado_em: string
+          chave_envio: string | null
           cidade: string
           complemento: string | null
           criado_em: string
@@ -282,6 +283,7 @@ export type Database = {
         }
         Insert: {
           atualizado_em?: string
+          chave_envio?: string | null
           cidade: string
           complemento?: string | null
           criado_em?: string
@@ -298,6 +300,7 @@ export type Database = {
         }
         Update: {
           atualizado_em?: string
+          chave_envio?: string | null
           cidade?: string
           complemento?: string | null
           criado_em?: string
@@ -317,6 +320,7 @@ export type Database = {
       participantes: {
         Row: {
           atualizado_em: string
+          chave_envio: string | null
           criado_em: string
           criado_por: string
           data_cadastro: string
@@ -333,6 +337,7 @@ export type Database = {
         }
         Insert: {
           atualizado_em?: string
+          chave_envio?: string | null
           criado_em?: string
           criado_por: string
           data_cadastro?: string
@@ -349,6 +354,7 @@ export type Database = {
         }
         Update: {
           atualizado_em?: string
+          chave_envio?: string | null
           criado_em?: string
           criado_por?: string
           data_cadastro?: string

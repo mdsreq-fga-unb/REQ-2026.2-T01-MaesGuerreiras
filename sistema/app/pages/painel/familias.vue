@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ConsentimentoResposta, FamiliaResposta } from '~/types/contratos'
+import { novaChaveDeEnvio } from '~/utils/envio'
 import { campoDoErro, mensagemErro } from '~/utils/http'
 
 const { data: familias, error, refresh } = await useFetch<FamiliaResposta[]>('/api/familias')
@@ -22,6 +23,54 @@ const erroCampo = ref('')
 const aviso = ref('')
 const sucesso = ref('')
 
+type RascunhoFamilia = {
+  nomeResponsavel: string
+  telefone: string
+  logradouro: string
+  complemento: string
+  cidade: string
+  numeroMoradores?: number
+  observacoes: string
+  titularConsentimentoId: string
+}
+
+const envio = useEnvio()
+const rascunho = envio.rascunho<RascunhoFamilia>('familia')
+
+function camposDoFormulario(): RascunhoFamilia {
+  return {
+    nomeResponsavel: nomeResponsavel.value,
+    telefone: telefone.value,
+    logradouro: logradouro.value,
+    complemento: complemento.value,
+    cidade: cidade.value,
+    numeroMoradores: numeroMoradores.value,
+    observacoes: observacoes.value,
+    titularConsentimentoId: titularConsentimentoId.value,
+  }
+}
+
+onMounted(() => {
+  const salvo = rascunho.ler()
+  if (!salvo) return
+  nomeResponsavel.value = salvo.nomeResponsavel
+  telefone.value = salvo.telefone
+  logradouro.value = salvo.logradouro
+  complemento.value = salvo.complemento
+  cidade.value = salvo.cidade
+  numeroMoradores.value = salvo.numeroMoradores
+  observacoes.value = salvo.observacoes
+  titularConsentimentoId.value = salvo.titularConsentimentoId
+  criando.value = true
+  sucesso.value = 'O cadastro que estava sendo preenchido foi recuperado.'
+})
+
+watch(camposDoFormulario, (campos) => {
+  if (criando.value) rascunho.gravar(campos)
+}, { deep: true })
+
+watch(envio.enviados, () => refresh())
+
 function abrirNova() {
   criando.value = true
   sucesso.value = ''
@@ -39,16 +88,22 @@ function cancelar() {
   titularConsentimentoId.value = ''
   erroCampo.value = ''
   aviso.value = ''
+  rascunho.apagar()
 }
 
 async function cadastrar() {
   erroCampo.value = ''
   aviso.value = ''
   enviando.value = true
+  const chave = novaChaveDeEnvio()
+  const nome = nomeResponsavel.value.trim()
   try {
-    await $fetch('/api/familias', {
-      method: 'POST',
-      body: {
+    const resultado = await envio.enviarOuGuardar({
+      chave,
+      tipo: 'familia',
+      url: '/api/familias',
+      rotulo: `Família de ${nome}`,
+      corpo: {
         nomeResponsavel: nomeResponsavel.value,
         telefone: telefone.value,
         logradouro: logradouro.value,
@@ -57,11 +112,14 @@ async function cadastrar() {
         numeroMoradores: numeroMoradores.value,
         observacoes: observacoes.value || null,
         titularConsentimentoId: titularConsentimentoId.value,
+        chaveEnvio: chave,
       },
     })
-    sucesso.value = `Família de "${nomeResponsavel.value.trim()}" cadastrada com sucesso.`
+    sucesso.value = resultado.guardado
+      ? `Sem conexão: a família de "${nome}" ficou guardada neste aparelho e será enviada quando a conexão voltar.`
+      : `Família de "${nome}" cadastrada com sucesso.`
     cancelar()
-    await refresh()
+    if (!resultado.guardado) await refresh()
   }
   catch (falha) {
     const campo = campoDoErro(falha)

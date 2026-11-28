@@ -121,6 +121,7 @@ export type FamiliaCorpo = {
   numeroMoradores?: number | null
   observacoes?: string | null
   titularConsentimentoId?: string | null
+  chaveEnvio?: string | null
 }
 
 export type FamiliaResposta = {
@@ -144,6 +145,7 @@ export type ParticipanteCorpo = {
   telefone?: string | null
   observacoes?: string | null
   titularConsentimentoId?: string | null
+  chaveEnvio?: string | null
 }
 
 export type VinculoFamiliarCorpo = {

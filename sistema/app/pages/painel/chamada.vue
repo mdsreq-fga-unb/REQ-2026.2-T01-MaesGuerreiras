@@ -13,6 +13,8 @@ type InscritoChamada = ChamadaResposta['inscritos'][number]
 
 // Estados para justificativa e correção
 const participanteModal = ref<InscritoChamada | null>(null)
+// Justificar (RF29, RN16) e corrigir (RF30, RN17) são ações diferentes na mesma janela.
+const modoModal = ref<'justificar' | 'corrigir'>('justificar')
 const motivoJustificativa = ref('')
 const motivoCorrecao = ref('')
 const novaPresenca = ref(true)
@@ -84,6 +86,7 @@ async function salvarFrequencias() {
 }
 
 function abrirJustificativa(inscrito: InscritoChamada) {
+  modoModal.value = 'justificar'
   participanteModal.value = inscrito
   motivoJustificativa.value = inscrito.motivoJustificativa || ''
 }
@@ -110,6 +113,7 @@ async function salvarJustificativa() {
 }
 
 function abrirCorrecao(inscrito: InscritoChamada) {
+  modoModal.value = 'corrigir'
   participanteModal.value = inscrito
   novaPresenca.value = !inscrito.presente
   motivoCorrecao.value = ''
@@ -331,11 +335,11 @@ async function salvarCorrecao() {
       class="modal-fundo"
     >
       <div class="modal-cartao">
-        <h3>{{ motivoCorrecao !== undefined && sessao?.perfil === 'coordenacao' ? 'Corrigir frequência' : 'Justificar falta' }}</h3>
+        <h3>{{ modoModal === 'corrigir' ? 'Corrigir frequência' : 'Justificar falta' }}</h3>
         <p><strong>Participante:</strong> {{ participanteModal.nome }}</p>
 
         <div
-          v-if="participanteModal.presente !== false"
+          v-if="modoModal === 'corrigir'"
           class="campo"
         >
           <label>Nova situação:</label>
@@ -350,7 +354,7 @@ async function salvarCorrecao() {
         </div>
 
         <div
-          v-if="!participanteModal.justificada && participanteModal.presente === false"
+          v-if="modoModal === 'justificar'"
           class="campo"
         >
           <label for="m-just">Motivo da justificativa de falta (RN16) *:</label>
@@ -363,7 +367,7 @@ async function salvarCorrecao() {
         </div>
 
         <div
-          v-if="sessao?.perfil === 'coordenacao'"
+          v-if="modoModal === 'corrigir' && sessao?.perfil === 'coordenacao'"
           class="campo"
         >
           <label for="m-corr">Motivo da correção pela Coordenação (RN17 / CA-RF30-04) *:</label>
@@ -384,7 +388,7 @@ async function salvarCorrecao() {
             Cancelar
           </button>
           <button
-            v-if="participanteModal.presente === false && !participanteModal.justificada"
+            v-if="modoModal === 'justificar'"
             type="button"
             class="botao botao--primario"
             :disabled="enviando || !motivoJustificativa.trim()"

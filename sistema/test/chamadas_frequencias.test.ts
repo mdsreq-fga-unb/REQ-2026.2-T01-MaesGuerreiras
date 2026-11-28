@@ -3,6 +3,7 @@ import { pode } from '../app/utils/permissoes'
 import {
   validarAberturaChamada,
   validarCorrecaoFrequencia,
+  validarFaltaParaJustificar,
   validarJustificativaFalta,
   validarRegistroFrequencia,
 } from '../app/utils/frequencias'
@@ -79,6 +80,16 @@ describe('RF29 justificativa de falta', () => {
     expect(validarJustificativaFalta(null)?.campo).toBe('motivo')
     expect(validarJustificativaFalta({ motivo: '' })?.campo).toBe('motivo')
     expect(validarJustificativaFalta({ motivo: '   ' })?.campo).toBe('motivo')
+  })
+
+  it('aceita justificar uma falta ainda não justificada (RN16, #135)', () => {
+    expect(validarFaltaParaJustificar({ presente: false, justificada: false })).toBeNull()
+  })
+
+  it('recusa justificar presença ou falta já justificada, sem virar presença (CA-RF29-02)', () => {
+    expect(validarFaltaParaJustificar({ presente: true, justificada: false })?.campo).toBe('frequencia')
+    expect(validarFaltaParaJustificar({ presente: false, justificada: true })?.campo).toBe('frequencia')
+    expect(validarFaltaParaJustificar(null)?.campo).toBe('frequencia')
   })
 })
 

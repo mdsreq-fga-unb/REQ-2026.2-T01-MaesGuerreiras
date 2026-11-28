@@ -100,6 +100,20 @@ export function validarJustificativaFalta(entrada: JustificativaEntrada | null |
   return null
 }
 
+// RN16: só uma falta ainda não justificada pode ser justificada. A justificativa não é uma correção
+// (RN17): Voluntário ou Coordenação justificam em qualquer dia, sem ter registrado a chamada.
+export function validarFaltaParaJustificar(
+  frequencia: { presente: boolean, justificada: boolean } | null | undefined,
+): FalhaValidacao | null {
+  if (!frequencia || frequencia.presente) {
+    return { campo: 'frequencia', mensagem: 'Só é possível justificar uma falta (RN16).' }
+  }
+  if (frequencia.justificada) {
+    return { campo: 'frequencia', mensagem: 'Esta falta já está justificada.' }
+  }
+  return null
+}
+
 export function validarCorrecaoFrequencia(
   perfil: Perfil,
   usuarioId: string,

@@ -16,23 +16,33 @@ export default defineEventHandler(async (event): Promise<ChamadaResposta> => {
   const sessao = await exigirOperacao(event, 'abrir_chamada')
   const corpo = await readBody<AbrirChamadaCorpo>(event)
 
-  const hojeIso = new Date().toISOString().slice(0, 10)
-  const falha = validarAberturaChamada(corpo, hojeIso)
-  if (falha) {
-    throw falhaValidacao(falha.campo, falha.mensagem)
-  }
-
   const cliente = await dbUsuario(event)
 
-  // 1. Verifica se turma existe
+  const hojeIso = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+
+  const falhaInicial = validarAberturaChamada(corpo, hojeIso)
+  if (falhaInicial) {
+    throw falhaValidacao(falhaInicial.campo, falhaInicial.mensagem)
+  }
+
   const { data: turma, error: erroTurma } = await cliente
     .from('turmas')
-    .select('id, atividade')
+    .select('id, atividade, dias_semana')
     .eq('id', corpo.turmaId)
     .single()
 
   if (erroTurma || !turma) {
     throw falhaValidacao('turmaId', 'Turma não encontrada.')
+  }
+
+  const falhaDia = validarAberturaChamada(corpo, hojeIso, turma.dias_semana)
+  if (falhaDia) {
+    throw falhaValidacao(falhaDia.campo, falhaDia.mensagem)
   }
 
   // 2. Tenta recuperar chamada existente ou cria nova

@@ -1,72 +1,13 @@
 import type { Json } from '~/types/database.types'
-
-interface ContatoInstitucional {
-  tipo: string
-  informacao: string
-}
-
-interface ConteudoInstitucionalCorpo {
-  historico: string
-  missao: string
-  endereco: string
-  contatos: ContatoInstitucional[]
-}
+import { prepararConteudoInstitucional } from '~/utils/conteudo-institucional'
 
 const ID_CONTEUDO_INSTITUCIONAL = '00000000-0000-4000-8000-000000000001'
 
 export default defineEventHandler(async (event) => {
   const sessao = await exigirOperacao(event, 'publicar_conteudo_institucional')
-  const corpo = await readBody<ConteudoInstitucionalCorpo>(event)
-
-  if (
-    typeof corpo?.historico !== 'string'
-    || !corpo.historico.trim()
-  ) {
-    throw falhaValidacao('historico', 'Informe o histórico da associação.')
-  }
-
-  if (
-    typeof corpo?.missao !== 'string'
-    || !corpo.missao.trim()
-  ) {
-    throw falhaValidacao('missao', 'Informe a missão da associação.')
-  }
-
-  if (
-    typeof corpo?.endereco !== 'string'
-    || !corpo.endereco.trim()
-  ) {
-    throw falhaValidacao('endereco', 'Informe o endereço da associação.')
-  }
-
-  if (!Array.isArray(corpo?.contatos) || corpo.contatos.length === 0) {
-    throw falhaValidacao('contatos', 'Informe pelo menos um contato.')
-  }
-
-  for (const contato of corpo.contatos) {
-    if (
-      typeof contato?.tipo !== 'string'
-      || !contato.tipo.trim()
-      || typeof contato?.informacao !== 'string'
-      || !contato.informacao.trim()
-    ) {
-      throw falhaValidacao('contatos', 'Preencha o tipo e a informação de todos os contatos.')
-    }
-  }
+  const corpo: unknown = await readBody(event)
 
   const cliente = await dbUsuario(event)
-
-  const dados = {
-    historico: corpo.historico.trim(),
-    missao: corpo.missao.trim(),
-    endereco: corpo.endereco.trim(),
-    contatos: corpo.contatos.map(contato => ({
-      tipo: contato.tipo.trim(),
-      informacao: contato.informacao.trim(),
-    })) as NonNullable<Json>,
-    atualizado_em: new Date().toISOString(),
-    atualizado_por: sessao.id,
-  }
 
   const { data: existente, error: erroBusca } = await cliente
     .from('conteudo_institucional')
@@ -80,10 +21,39 @@ export default defineEventHandler(async (event) => {
     })
   }
 
+  const validacao = prepararConteudoInstitucional(corpo, !!existente)
+
+  if (validacao.erro) {
+    throw falhaValidacao(
+      validacao.erro.campo,
+      validacao.erro.mensagem,
+    )
+  }
+
+  const contatosJson: Json | undefined = validacao.dados?.contatos?.map(contato => ({
+    tipo: contato.tipo,
+    informacao: contato.informacao,
+  }))
+
+  const dadosAtualizacao = {
+    ...(validacao.dados?.historico !== undefined
+      ? { historico: validacao.dados.historico }
+      : {}),
+    ...(validacao.dados?.missao !== undefined
+      ? { missao: validacao.dados.missao }
+      : {}),
+    ...(validacao.dados?.endereco !== undefined
+      ? { endereco: validacao.dados.endereco }
+      : {}),
+    ...(contatosJson !== undefined ? { contatos: contatosJson } : {}),
+    atualizado_em: new Date().toISOString(),
+    atualizado_por: sessao.id,
+  }
+
   const consulta = existente
     ? await cliente
         .from('conteudo_institucional')
-        .update(dados)
+        .update(dadosAtualizacao)
         .eq('id', existente.id)
         .select('historico, missao, endereco, contatos, atualizado_em')
         .single()
@@ -91,7 +61,12 @@ export default defineEventHandler(async (event) => {
         .from('conteudo_institucional')
         .insert({
           id: ID_CONTEUDO_INSTITUCIONAL,
-          ...dados,
+          historico: validacao.dados!.historico!,
+          missao: validacao.dados!.missao!,
+          endereco: validacao.dados!.endereco!,
+          contatos: contatosJson!,
+          atualizado_em: dadosAtualizacao.atualizado_em,
+          atualizado_por: sessao.id,
         })
         .select('historico, missao, endereco, contatos, atualizado_em')
         .single()

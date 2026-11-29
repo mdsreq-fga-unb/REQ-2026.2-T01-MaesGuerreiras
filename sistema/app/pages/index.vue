@@ -35,6 +35,9 @@ const { data: itensNecessarios, error: erroItens } = await useFetch<ItemNecessar
       <NuxtLink to="/login">
         Entrar na área restrita
       </NuxtLink>
+      <NuxtLink to="/agenda">
+        Consultar agenda de atividades
+      </NuxtLink>
     </header>
 
     <section class="conteudo">

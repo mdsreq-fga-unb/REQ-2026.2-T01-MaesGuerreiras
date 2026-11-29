@@ -125,6 +125,15 @@ describe('acesso direto aos serviços', () => {
     expect(statusAcessoDireto('cadastrar_turma', 'voluntario')).toBe(403) // RF20 / CA-RF20-04
     expect(statusAcessoDireto('cadastrar_atividade', 'voluntario')).toBe(403) // RF03
     expect(statusAcessoDireto('cadastrar_atividade', 'coordenacao')).toBe(200) // RF03
+    expect(statusAcessoDireto('consultar_atividades', 'voluntario')).toBe(403)
+    expect(statusAcessoDireto('atualizar_atividade', 'voluntario')).toBe(403)
+    expect(statusAcessoDireto('cancelar_atividade', 'voluntario')).toBe(403)
+    expect(statusAcessoDireto('consultar_atividades', 'visitante')).toBe(403)
+    expect(statusAcessoDireto('atualizar_atividade', 'visitante')).toBe(403)
+    expect(statusAcessoDireto('cancelar_atividade', 'visitante')).toBe(403)
+    expect(statusAcessoDireto('consultar_atividades', 'coordenacao')).toBe(200)
+    expect(statusAcessoDireto('atualizar_atividade', 'coordenacao')).toBe(200)
+    expect(statusAcessoDireto('cancelar_atividade', 'coordenacao')).toBe(200)
     expect(statusAcessoDireto('atualizar_turma', 'voluntario')).toBe(403) // RF21 / CA-RF21-06
     expect(statusAcessoDireto('encerrar_turma', 'voluntario')).toBe(403) // RF22 / CA-RF22-05
     expect(statusAcessoDireto('gerar_relatorio', 'voluntario')).toBe(403) // RF33, RF35

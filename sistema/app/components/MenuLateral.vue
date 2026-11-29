@@ -43,6 +43,12 @@ const secoes = computed<Secao[]>(() => {
       ],
     },
     {
+      titulo: 'Institucional',
+      itens: [
+        { rotulo: 'Conteúdo institucional', para: '/painel/conteudo-institucional', soCoord: true },
+      ],
+    },
+    {
       titulo: 'Proteção de dados',
       itens: [
         { rotulo: 'Consentimentos', para: '/painel/consentimentos', soCoord: false },

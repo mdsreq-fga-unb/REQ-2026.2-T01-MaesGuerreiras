@@ -118,6 +118,8 @@ describe('acesso direto aos serviços', () => {
   it('recusa o Voluntário nas operações exclusivas da Coordenação', () => {
     expect(statusAcessoDireto('cadastrar_usuario', 'voluntario')).toBe(403)
     expect(statusAcessoDireto('atribuir_perfil', 'voluntario')).toBe(403)
+    expect(statusAcessoDireto('publicar_conteudo_institucional', 'voluntario')).toBe(403)
+    expect(statusAcessoDireto('publicar_conteudo_institucional', 'coordenacao')).toBe(200)
     expect(statusAcessoDireto('cadastrar_categoria', 'voluntario')).toBe(403)
     expect(statusAcessoDireto('registrar_saida_sintetica', 'voluntario')).toBe(403)
     expect(statusAcessoDireto('cadastrar_turma', 'voluntario')).toBe(403) // RF20 / CA-RF20-04

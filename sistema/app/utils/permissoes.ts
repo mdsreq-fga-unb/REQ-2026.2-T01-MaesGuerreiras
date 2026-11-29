@@ -6,6 +6,7 @@ export type Operacao
     | 'atribuir_perfil'
     | 'autenticar'
     | 'registrar_consentimento'
+    | 'publicar_conteudo_institucional'
     | 'cadastrar_categoria'
     | 'cadastrar_doador'
     | 'registrar_recebimento'
@@ -57,6 +58,8 @@ export function pode(operacao: Operacao, perfil: Perfil | null | undefined): boo
     case 'cadastrar_categoria':
     case 'registrar_saida_sintetica':
     case 'cadastrar_turma':
+    case 'publicar_conteudo_institucional':
+
       return ehCoordenacao(perfil)
   }
 }

@@ -91,6 +91,36 @@ export type Database = {
         }
         Relationships: []
       }
+      conteudo_institucional: {
+        Row: {
+          atualizado_em: string
+          atualizado_por: string
+          contatos: Json
+          endereco: string
+          historico: string
+          id: string
+          missao: string
+        }
+        Insert: {
+          atualizado_em?: string
+          atualizado_por: string
+          contatos?: Json
+          endereco: string
+          historico: string
+          id?: string
+          missao: string
+        }
+        Update: {
+          atualizado_em?: string
+          atualizado_por?: string
+          contatos?: Json
+          endereco?: string
+          historico?: string
+          id?: string
+          missao?: string
+        }
+        Relationships: []
+      }
       controle_acesso: {
         Row: {
           bloqueado_ate: string | null

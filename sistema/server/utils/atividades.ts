@@ -12,6 +12,8 @@ type AtividadeLinha = Pick<
   | 'publico'
   | 'criado_por'
   | 'criado_em'
+  | 'cancelada_em'
+  | 'cancelada_por'
 >
 
 export function atividadeParaResposta(a: AtividadeLinha): AtividadeResposta {
@@ -25,5 +27,7 @@ export function atividadeParaResposta(a: AtividadeLinha): AtividadeResposta {
     publico: a.publico,
     criadoPor: a.criado_por,
     criadoEm: a.criado_em,
+    canceladaEm: a.cancelada_em,
+    canceladaPor: a.cancelada_por,
   }
 }

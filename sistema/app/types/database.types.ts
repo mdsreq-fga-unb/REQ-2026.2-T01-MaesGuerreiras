@@ -44,6 +44,8 @@ export type Database = {
         Row: {
           criado_em: string
           criado_por: string
+          cancelada_em: string | null
+          cancelada_por: string | null
           data: string
           horario: string
           id: string
@@ -55,6 +57,8 @@ export type Database = {
         Insert: {
           criado_em?: string
           criado_por: string
+          cancelada_em?: string | null
+          cancelada_por?: string | null
           data: string
           horario: string
           id?: string
@@ -66,6 +70,8 @@ export type Database = {
         Update: {
           criado_em?: string
           criado_por?: string
+          cancelada_em?: string | null
+          cancelada_por?: string | null
           data?: string
           horario?: string
           id?: string

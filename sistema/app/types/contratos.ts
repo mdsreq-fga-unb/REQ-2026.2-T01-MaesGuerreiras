@@ -230,6 +230,8 @@ export type AtividadeCorpo = {
   publico: string
 }
 
+export type AtividadeAtualizacaoCorpo = AtividadeCorpo
+
 export type AtividadeResposta = {
   id: string
   titulo: string
@@ -240,6 +242,8 @@ export type AtividadeResposta = {
   publico: string
   criadoPor: string
   criadoEm: string
+  canceladaEm: string | null
+  canceladaPor: string | null
 }
 
 export type EncerramentoTurmaCorpo = {

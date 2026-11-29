@@ -40,6 +40,13 @@ const secoes = computed<Secao[]>(() => {
         { rotulo: 'Saldo de itens', para: '/painel/saldo', soCoord: false },
         { rotulo: 'Doadores', para: '/painel/doadores', soCoord: false },
         { rotulo: 'Categorias', para: '/painel/categorias', soCoord: true },
+        { rotulo: 'Itens necessários', para: '/painel/itens-necessarios', soCoord: true },
+      ],
+    },
+    {
+      titulo: 'Acompanhamento',
+      itens: [
+        { rotulo: 'Relatórios', para: '/painel/relatorios', soCoord: true },
       ],
     },
     {

@@ -566,6 +566,36 @@ export type Database = {
         }
         Relationships: []
       }
+      itens_necessarios: {
+        Row: {
+          categoria_id: string
+          id: string
+          publicado_em: string
+          publicado_por: string
+          quantidade: number | null
+          removido_em: string | null
+          removido_por: string | null
+        }
+        Insert: {
+          categoria_id: string
+          id?: string
+          publicado_em?: string
+          publicado_por: string
+          quantidade?: number | null
+          removido_em?: string | null
+          removido_por?: string | null
+        }
+        Update: {
+          categoria_id?: string
+          id?: string
+          publicado_em?: string
+          publicado_por?: string
+          quantidade?: number | null
+          removido_em?: string | null
+          removido_por?: string | null
+        }
+        Relationships: []
+      }
       lista_espera: {
         Row: {
           encerrado_em: string | null

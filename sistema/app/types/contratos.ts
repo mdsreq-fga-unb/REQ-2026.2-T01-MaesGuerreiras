@@ -321,3 +321,54 @@ export type FrequenciaHistoricoItemResposta = {
   registradoEm: string
   atualizadoEm: string
 }
+
+export type RelatorioDoacoesRecebidas = {
+  itens: Array<{
+    id: string
+    data: string
+    categoriaId: string
+    categoria: string
+    unidade: string
+    doadorId: string
+    doador: string
+    quantidade: number
+  }>
+  totais: Array<{ categoriaId: string, categoria: string, unidade: string, quantidade: number }>
+}
+
+export type RelatorioFrequenciaTurma = {
+  turma: { id: string, atividade: string }
+  encontros: Array<{ chamadaId: string, data: string }>
+  participantes: Array<{
+    id: string
+    nome: string
+    presencas: number
+    faltas: number
+    justificadas: number
+    registros: Record<string, 'presente' | 'falta' | 'justificada'>
+  }>
+}
+
+export type ParticipanteSinalizado = {
+  participanteId: string
+  nome: string
+  turmaId: string
+  atividade: string
+  telefone: string | null
+  faltasSeguidas: number
+  ultimaFalta: string
+}
+
+export type ItemNecessarioCorpo = {
+  categoriaId: string
+  quantidade?: number | null
+}
+
+export type ItemNecessarioResposta = {
+  id: string
+  categoriaId: string
+  categoria: string
+  unidade: string
+  quantidade: number | null
+  publicadoEm: string
+}

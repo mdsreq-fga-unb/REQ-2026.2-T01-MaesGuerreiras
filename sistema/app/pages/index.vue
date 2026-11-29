@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { ItemNecessarioResposta } from '~/types/contratos'
+import type { UnidadeMedida } from '~/utils/doacoes'
+import { abreviarUnidade, formatarNumero } from '~/utils/formato'
 import { mensagemErro } from '~/utils/http'
 
 interface ContatoInstitucional {
@@ -21,6 +24,8 @@ const {
 } = await useFetch<ConteudoInstitucional | null>(
   '/api/conteudo-institucional',
 )
+
+const { data: itensNecessarios, error: erroItens } = await useFetch<ItemNecessarioResposta[]>('/api/itens-necessarios', { lazy: true })
 </script>
 
 <template>
@@ -91,6 +96,27 @@ const {
           </ul>
         </section>
       </template>
+      <section class="necessidades">
+        <h2>Do que precisamos</h2>
+        <p
+          v-if="erroItens"
+          role="alert"
+        >
+          Não foi possível carregar a lista de itens necessários.
+        </p>
+        <p v-else-if="!itensNecessarios?.length">
+          No momento não há itens na lista de necessidades.
+        </p>
+        <ul v-else>
+          <li
+            v-for="item in itensNecessarios"
+            :key="item.id"
+          >
+            <strong>{{ item.categoria }}</strong>
+            <span v-if="item.quantidade"> · {{ formatarNumero(item.quantidade) }} {{ abreviarUnidade(item.unidade as UnidadeMedida) }}</span>
+          </li>
+        </ul>
+      </section>
     </section>
 
     <footer>

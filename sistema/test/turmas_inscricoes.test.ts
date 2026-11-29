@@ -7,6 +7,8 @@ import {
   rotuloDoMotivo,
   vagasLivres,
   validarCancelamento,
+  encerramentoAntecipado,
+  validarEncerramento,
   validarInscricao,
   validarReducaoDeVagas,
   validarTurma,
@@ -237,5 +239,43 @@ describe('RF21 atualizar turma', () => {
   it('traduz as recusas do banco', () => {
     expect(falhaDoBanco({ message: 'vagas abaixo dos inscritos: 5' })?.campo).toBe('vagas')
     expect(falhaDoBanco({ message: 'new row violates check constraint "turma_termino_apos_inicio"' })?.campo).toBe('dataTermino')
+  })
+})
+
+describe('RF22 encerrar turma', () => {
+  const turma = { dataInicio: '2026-11-01', dataTermino: '2026-12-15' }
+  const hoje = '2026-11-29'
+
+  it('só a Coordenação encerra turmas (CA-RF22-05)', () => {
+    expect(pode('encerrar_turma', 'coordenacao')).toBe(true)
+    expect(pode('encerrar_turma', 'voluntario')).toBe(false)
+    expect(pode('encerrar_turma', null)).toBe(false)
+  })
+
+  it('sem data o encerramento não é concluído (CA-RF22-03)', () => {
+    expect(validarEncerramento({ data: '' }, turma, hoje)?.campo).toBe('data')
+    expect(validarEncerramento(null, turma, hoje)?.campo).toBe('data')
+  })
+
+  it('encerramento antecipado exige motivo (CA-RF22-02, CA-RF22-03 / RN11)', () => {
+    expect(encerramentoAntecipado('2026-11-29', turma)).toBe(true)
+    expect(validarEncerramento({ data: '2026-11-29' }, turma, hoje)?.campo).toBe('motivo')
+    expect(validarEncerramento({ data: '2026-11-29', motivo: '  ' }, turma, hoje)?.campo).toBe('motivo')
+    expect(validarEncerramento({ data: '2026-11-29', motivo: 'Educadora saiu' }, turma, hoje)).toBeNull()
+  })
+
+  it('encerramento na data prevista dispensa motivo (CA-RF22-01)', () => {
+    expect(encerramentoAntecipado('2026-12-15', turma)).toBe(false)
+    expect(validarEncerramento({ data: '2026-12-15' }, turma, '2026-12-15')).toBeNull()
+  })
+
+  it('a data não fica antes do início nem no futuro', () => {
+    expect(validarEncerramento({ data: '2026-10-31', motivo: 'x' }, turma, hoje)?.campo).toBe('data')
+    expect(validarEncerramento({ data: '2026-11-30', motivo: 'x' }, turma, hoje)?.campo).toBe('data')
+  })
+
+  it('traduz as recusas do banco', () => {
+    expect(falhaDoBanco({ message: 'turma encerrada não recebe novos registros' })?.campo).toBe('turmaId')
+    expect(falhaDoBanco({ message: 'new row violates check constraint "turma_encerramento_coerente"' })?.campo).toBe('motivo')
   })
 })

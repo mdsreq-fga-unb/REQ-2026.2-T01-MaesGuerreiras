@@ -482,8 +482,12 @@ export type Database = {
           data_inicio: string
           data_termino: string
           dias_semana: string[]
+          encerrada_em: string | null
+          encerrada_por: string | null
+          encerramento_registrado_em: string | null
           horario: string
           id: string
+          motivo_encerramento: string | null
           vagas: number
         }
         Insert: {
@@ -494,8 +498,12 @@ export type Database = {
           data_inicio: string
           data_termino: string
           dias_semana?: string[]
+          encerrada_em?: string | null
+          encerrada_por?: string | null
+          encerramento_registrado_em?: string | null
           horario: string
           id?: string
+          motivo_encerramento?: string | null
           vagas: number
         }
         Update: {
@@ -506,8 +514,12 @@ export type Database = {
           data_inicio?: string
           data_termino?: string
           dias_semana?: string[]
+          encerrada_em?: string | null
+          encerrada_por?: string | null
+          encerramento_registrado_em?: string | null
           horario?: string
           id?: string
+          motivo_encerramento?: string | null
           vagas?: number
         }
         Relationships: []

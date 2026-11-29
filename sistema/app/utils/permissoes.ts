@@ -22,6 +22,7 @@ export type Operacao
     | 'inativar_participante'
     | 'cadastrar_turma'
     | 'atualizar_turma'
+    | 'encerrar_turma'
     | 'inscrever_participante'
     | 'cancelar_inscricao'
     | 'registrar_lista_espera'
@@ -67,6 +68,7 @@ export function pode(operacao: Operacao, perfil: Perfil | null | undefined): boo
     case 'cadastrar_turma':
     case 'publicar_conteudo_institucional':
     case 'atualizar_turma':
+    case 'encerrar_turma':
     case 'inativar_participante':
     case 'inativar_familia':
       return ehCoordenacao(perfil)

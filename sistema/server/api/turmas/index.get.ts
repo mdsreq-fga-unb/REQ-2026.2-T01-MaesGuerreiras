@@ -8,6 +8,8 @@ type TurmaConsulta = {
   dias_semana: string[]
   horario: string
   vagas: number
+  encerrada_em: string | null
+  motivo_encerramento: string | null
   inscricoes: Array<{
     id: string
     situacao: string
@@ -31,6 +33,8 @@ export default defineEventHandler(async (event): Promise<TurmaResposta[]> => {
       dias_semana,
       horario,
       vagas,
+      encerrada_em,
+      motivo_encerramento,
       inscricoes (
         id,
         situacao
@@ -47,18 +51,9 @@ export default defineEventHandler(async (event): Promise<TurmaResposta[]> => {
 
   const linhas = (turmas || []) as unknown as TurmaConsulta[]
 
-  return linhas.map((t) => {
-    const ativas = (t.inscricoes || []).filter(i => i.situacao === 'ativa').length
-    return {
-      id: t.id,
-      atividade: t.atividade,
-      dataInicio: t.data_inicio,
-      dataTermino: t.data_termino,
-      diasSemana: t.dias_semana,
-      horario: t.horario,
-      vagas: t.vagas,
-      totalInscritos: ativas,
-      aguardando: (t.lista_espera || []).filter(e => e.situacao === 'aguardando').length,
-    }
-  })
+  return linhas.map(t => turmaParaResposta(
+    t,
+    (t.inscricoes || []).filter(i => i.situacao === 'ativa').length,
+    (t.lista_espera || []).filter(e => e.situacao === 'aguardando').length,
+  ))
 })

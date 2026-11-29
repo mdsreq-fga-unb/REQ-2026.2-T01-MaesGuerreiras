@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { CancelamentoResposta, InscricaoResposta, ListaEsperaResposta, ParticipanteResposta, TurmaResposta } from '~/types/contratos'
 import { campoDoErro, mensagemErro } from '~/utils/http'
-import { avisoDaListaDeEspera, MOTIVOS_CANCELAMENTO, validarCancelamento } from '~/utils/turmas'
+import { dataHojeBrasilia } from '~/utils/frequencias'
+import { avisoDaListaDeEspera, encerramentoAntecipado, MOTIVOS_CANCELAMENTO, validarCancelamento } from '~/utils/turmas'
 
 const { data: turmas, error, refresh } = await useFetch<TurmaResposta[]>('/api/turmas')
 const { data: participantes } = await useFetch<ParticipanteResposta[]>('/api/participantes')
@@ -9,7 +10,7 @@ const { data: participantes } = await useFetch<ParticipanteResposta[]>('/api/par
 const { data: sessao } = await useFetch<{ perfil: string }>('/api/acesso/sessao')
 const ehCoord = computed(() => sessao.value?.perfil === 'coordenacao')
 
-const modo = ref<'lista' | 'nova_turma' | 'editar_turma' | 'inscrever'>('lista')
+const modo = ref<'lista' | 'nova_turma' | 'editar_turma' | 'encerrar_turma' | 'inscrever'>('lista')
 const turmaId = ref<string | null>(null)
 const inscritosDaTurma = ref<InscricaoResposta[]>([])
 const listaEspera = ref<ListaEsperaResposta[]>([])
@@ -24,6 +25,9 @@ const vagas = ref<number>(15)
 
 const participanteIdSelecionado = ref('')
 
+const dataEncerramento = ref('')
+const motivoEncerramento = ref('')
+
 const cancelandoId = ref<string | null>(null)
 const motivo = ref('')
 const detalhe = ref('')
@@ -34,6 +38,9 @@ const sucesso = ref('')
 
 const turmaSelecionada = computed(() => turmas.value?.find(t => t.id === turmaId.value) ?? null)
 const turmaCheia = computed(() => !!turmaSelecionada.value && inscritosDaTurma.value.length >= turmaSelecionada.value.vagas)
+const turmaEncerrada = computed(() => !!turmaSelecionada.value?.encerradaEm)
+const encerramentoEhAntecipado = computed(() => !!turmaSelecionada.value && !!dataEncerramento.value
+  && encerramentoAntecipado(dataEncerramento.value, turmaSelecionada.value))
 const vaiParaFila = computed(() => turmaCheia.value || listaEspera.value.length > 0)
 const avisoDaTurma = computed(() => {
   const t = turmaSelecionada.value
@@ -78,6 +85,36 @@ function abrirEditarTurma(t: TurmaResposta) {
   vagas.value = t.vagas
   modo.value = 'editar_turma'
   limparMensagens()
+}
+
+function abrirEncerrarTurma(t: TurmaResposta) {
+  turmaId.value = t.id
+  dataEncerramento.value = dataHojeBrasilia()
+  motivoEncerramento.value = ''
+  modo.value = 'encerrar_turma'
+  limparMensagens()
+}
+
+async function encerrarTurma() {
+  if (!turmaId.value) return
+  erroCampo.value = ''
+  aviso.value = ''
+  enviando.value = true
+  try {
+    const turma = await $fetch<TurmaResposta>(`/api/turmas/${turmaId.value}/encerrar`, {
+      method: 'POST',
+      body: { data: dataEncerramento.value, motivo: motivoEncerramento.value || null },
+    })
+    sucesso.value = `Turma de "${turma.atividade}" encerrada em ${turma.encerradaEm}.`
+    cancelar()
+    await refresh()
+  }
+  catch (falha) {
+    mostrarFalha(falha)
+  }
+  finally {
+    enviando.value = false
+  }
 }
 
 async function abrirInscricao(t: TurmaResposta) {
@@ -292,13 +329,13 @@ async function retirarDaFila(e: ListaEsperaResposta) {
     <CabecalhoPagina
       v-if="modo !== 'lista'"
       voltar="Turmas"
-      :titulo="modo === 'nova_turma' ? 'Cadastrar turma' : modo === 'editar_turma' ? `Atualizar turma — ${atividade}` : `Inscrições — ${turmaSelecionada?.atividade}`"
+      :titulo="modo === 'nova_turma' ? 'Cadastrar turma' : modo === 'editar_turma' ? `Atualizar turma — ${atividade}` : modo === 'encerrar_turma' ? `Encerrar turma — ${turmaSelecionada?.atividade}` : `Inscrições — ${turmaSelecionada?.atividade}`"
       @voltar="cancelar"
     />
     <CabecalhoPagina
       v-else
       titulo="Turmas de atividades"
-      descricao="Cadastro e atualização de turmas, inscrições e lista de espera (RF20, RF21, RF23 a RF26)"
+      descricao="Cadastro, atualização e encerramento de turmas, inscrições e lista de espera (RF20 a RF26)"
     >
       <template
         v-if="ehCoord"
@@ -463,6 +500,66 @@ async function retirarDaFila(e: ListaEsperaResposta) {
     </div>
 
     <div
+      v-else-if="modo === 'encerrar_turma' && turmaSelecionada"
+      class="cartao"
+    >
+      <form
+        class="formulario"
+        @submit.prevent="encerrarTurma"
+      >
+        <p><strong>Período previsto:</strong> {{ turmaSelecionada.dataInicio }} a {{ turmaSelecionada.dataTermino }}</p>
+        <div class="campo">
+          <label for="enc-data">Data do encerramento *</label>
+          <input
+            id="enc-data"
+            v-model="dataEncerramento"
+            type="date"
+            required
+            :min="turmaSelecionada.dataInicio"
+          >
+        </div>
+        <div
+          v-if="encerramentoEhAntecipado"
+          class="campo"
+        >
+          <label for="enc-motivo">Motivo do encerramento antecipado *</label>
+          <textarea
+            id="enc-motivo"
+            v-model="motivoEncerramento"
+            rows="2"
+            required
+            maxlength="300"
+          />
+        </div>
+        <p class="campo__dica">
+          Depois de encerrada, a turma fica no histórico com os inscritos e as chamadas, mas não recebe novas inscrições, lista de espera, chamadas nem alterações. Quem estiver na lista de espera sai dela.
+        </p>
+        <p
+          v-if="erroCampo"
+          class="campo__erro"
+        >
+          {{ erroCampo }}
+        </p>
+        <div class="formulario__acoes">
+          <button
+            type="button"
+            class="botao botao--secundario"
+            @click="cancelar"
+          >
+            Voltar
+          </button>
+          <button
+            type="submit"
+            class="botao botao--perigo"
+            :disabled="enviando"
+          >
+            Encerrar turma
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div
       v-else-if="modo === 'inscrever' && turmaSelecionada"
       class="cartao"
     >
@@ -480,7 +577,16 @@ async function retirarDaFila(e: ListaEsperaResposta) {
         {{ avisoDaTurma }}
       </div>
 
+      <div
+        v-if="turmaEncerrada"
+        class="aviso"
+        role="status"
+      >
+        Turma encerrada em {{ turmaSelecionada.encerradaEm }}{{ turmaSelecionada.motivoEncerramento ? `. Motivo: ${turmaSelecionada.motivoEncerramento}` : '' }}. Os dados ficam disponíveis para consulta.
+      </div>
+
       <form
+        v-else
         class="formulario formulario--inline"
         @submit.prevent="enviarFormulario"
       >
@@ -518,13 +624,13 @@ async function retirarDaFila(e: ListaEsperaResposta) {
         </button>
       </form>
       <p
-        v-if="turmaCheia"
+        v-if="turmaCheia && !turmaEncerrada"
         class="campo__dica"
       >
         A turma está cheia. O participante entra no fim da lista de espera, sem ser inscrito.
       </p>
       <p
-        v-else-if="vaiParaFila"
+        v-else-if="vaiParaFila && !turmaEncerrada"
         class="campo__dica"
       >
         Há participantes aguardando. Novos interessados entram no fim da fila; a Coordenação confirma a inscrição pela ordem.
@@ -559,7 +665,7 @@ async function retirarDaFila(e: ListaEsperaResposta) {
             <span class="linha__acoes">
               <span class="texto-apagado">Inscrito em {{ i.dataInscricao }}</span>
               <button
-                v-if="cancelandoId !== i.id"
+                v-if="cancelandoId !== i.id && !turmaEncerrada"
                 type="button"
                 class="botao botao--pequeno botao--perigo"
                 @click="abrirCancelamento(i)"
@@ -724,7 +830,13 @@ async function retirarDaFila(e: ListaEsperaResposta) {
               :key="t.id"
             >
               <td><strong>{{ t.atividade }}</strong></td>
-              <td>{{ t.dataInicio }} a {{ t.dataTermino }}</td>
+              <td>
+                {{ t.dataInicio }} a {{ t.dataTermino }}
+                <span
+                  v-if="t.encerradaEm"
+                  class="etiqueta"
+                >Encerrada em {{ t.encerradaEm }}</span>
+              </td>
               <td>{{ t.diasSemana.join(', ') }} — {{ t.horario }}</td>
               <td>
                 <span :class="t.totalInscritos >= t.vagas ? 'etiqueta etiqueta--vermelha' : 'etiqueta'">
@@ -746,14 +858,22 @@ async function retirarDaFila(e: ListaEsperaResposta) {
                   >
                     Inscrições
                   </button>
-                  <button
-                    v-if="ehCoord"
-                    type="button"
-                    class="botao botao--pequeno botao--secundario"
-                    @click="abrirEditarTurma(t)"
-                  >
-                    Editar
-                  </button>
+                  <template v-if="ehCoord && !t.encerradaEm">
+                    <button
+                      type="button"
+                      class="botao botao--pequeno botao--secundario"
+                      @click="abrirEditarTurma(t)"
+                    >
+                      Editar
+                    </button>
+                    <button
+                      type="button"
+                      class="botao botao--pequeno botao--perigo"
+                      @click="abrirEncerrarTurma(t)"
+                    >
+                      Encerrar
+                    </button>
+                  </template>
                 </div>
               </td>
             </tr>

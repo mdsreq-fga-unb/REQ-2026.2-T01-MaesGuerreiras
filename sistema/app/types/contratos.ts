@@ -217,6 +217,13 @@ export type TurmaResposta = {
   vagas: number
   totalInscritos: number
   aguardando: number
+  encerradaEm: string | null
+  motivoEncerramento: string | null
+}
+
+export type EncerramentoTurmaCorpo = {
+  data: string
+  motivo?: string | null
 }
 
 export type InscricaoCorpo = {

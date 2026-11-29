@@ -13,12 +13,15 @@ export default defineEventHandler(async (event): Promise<TurmaResposta> => {
 
   const { data: atual } = await cliente
     .from('turmas')
-    .select('id, atividade')
+    .select('id, atividade, encerrada_em')
     .eq('id', id)
     .maybeSingle()
 
   if (!atual) {
     throw createError({ statusCode: 404, statusMessage: 'Turma não encontrada.' })
+  }
+  if (atual.encerrada_em) {
+    throw falhaValidacao('turmaId', 'A turma está encerrada e não pode ser alterada.')
   }
 
   const falha = validarTurma({ ...corpo, atividade: atual.atividade })
@@ -59,15 +62,5 @@ export default defineEventHandler(async (event): Promise<TurmaResposta> => {
     throw createError({ statusCode: 500, statusMessage: 'Não foi possível atualizar a turma.' })
   }
 
-  return {
-    id: data.id,
-    atividade: data.atividade,
-    dataInicio: data.data_inicio,
-    dataTermino: data.data_termino,
-    diasSemana: data.dias_semana,
-    horario: data.horario,
-    vagas: data.vagas,
-    totalInscritos,
-    aguardando: fila.count ?? 0,
-  }
+  return turmaParaResposta(data, totalInscritos, fila.count ?? 0)
 })

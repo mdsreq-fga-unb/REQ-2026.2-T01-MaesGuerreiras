@@ -32,12 +32,16 @@ export default defineEventHandler(async (event): Promise<ChamadaResposta> => {
 
   const { data: turma, error: erroTurma } = await cliente
     .from('turmas')
-    .select('id, atividade, dias_semana')
+    .select('id, atividade, dias_semana, encerrada_em')
     .eq('id', corpo.turmaId)
     .single()
 
   if (erroTurma || !turma) {
     throw falhaValidacao('turmaId', 'Turma não encontrada.')
+  }
+
+  if (turma.encerrada_em) {
+    throw falhaValidacao('turmaId', 'A turma está encerrada e não abre novas chamadas.')
   }
 
   const falhaDia = validarAberturaChamada(corpo, hojeIso, turma.dias_semana)

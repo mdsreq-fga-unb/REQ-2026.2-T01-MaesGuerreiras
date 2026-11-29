@@ -40,6 +40,42 @@ export type Database = {
         }
         Relationships: []
       }
+      atividades: {
+        Row: {
+          criado_em: string
+          criado_por: string
+          data: string
+          horario: string
+          id: string
+          local: string
+          publico: string
+          tipo: string
+          titulo: string
+        }
+        Insert: {
+          criado_em?: string
+          criado_por: string
+          data: string
+          horario: string
+          id?: string
+          local: string
+          publico: string
+          tipo: string
+          titulo: string
+        }
+        Update: {
+          criado_em?: string
+          criado_por?: string
+          data?: string
+          horario?: string
+          id?: string
+          local?: string
+          publico?: string
+          tipo?: string
+          titulo?: string
+        }
+        Relationships: []
+      }
       categorias_item: {
         Row: {
           criado_em: string

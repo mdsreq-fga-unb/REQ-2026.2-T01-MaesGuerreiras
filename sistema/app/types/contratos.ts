@@ -221,6 +221,27 @@ export type TurmaResposta = {
   motivoEncerramento: string | null
 }
 
+export type AtividadeCorpo = {
+  titulo: string
+  tipo: string
+  data: string
+  horario: string
+  local: string
+  publico: string
+}
+
+export type AtividadeResposta = {
+  id: string
+  titulo: string
+  tipo: string
+  data: string
+  horario: string
+  local: string
+  publico: string
+  criadoPor: string
+  criadoEm: string
+}
+
 export type EncerramentoTurmaCorpo = {
   data: string
   motivo?: string | null

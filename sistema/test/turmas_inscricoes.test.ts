@@ -14,6 +14,13 @@ import {
   validarTurma,
 } from '../app/utils/turmas'
 
+describe('RF03 cadastro de atividades na agenda', () => {
+  it('apenas Coordenação pode cadastrar atividades', () => {
+    expect(pode('cadastrar_atividade', 'coordenacao')).toBe(true)
+    expect(pode('cadastrar_atividade', 'voluntario')).toBe(false)
+    expect(pode('cadastrar_atividade', null)).toBe(false)
+  })
+})
 describe('RF20 cadastro de turmas', () => {
   it('apenas Coordenação pode cadastrar turma (CA-RF20-04)', () => {
     expect(pode('cadastrar_turma', 'coordenacao')).toBe(true)

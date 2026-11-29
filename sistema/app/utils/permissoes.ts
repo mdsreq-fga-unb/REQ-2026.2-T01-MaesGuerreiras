@@ -21,6 +21,7 @@ export type Operacao
     | 'atualizar_participante'
     | 'inativar_participante'
     | 'cadastrar_turma'
+    | 'cadastrar_atividade'
     | 'atualizar_turma'
     | 'encerrar_turma'
     | 'gerar_relatorio'
@@ -69,6 +70,7 @@ export function pode(operacao: Operacao, perfil: Perfil | null | undefined): boo
     case 'cadastrar_categoria':
     case 'registrar_saida_sintetica':
     case 'cadastrar_turma':
+    case 'cadastrar_atividade':
     case 'publicar_conteudo_institucional':
     case 'atualizar_turma':
     case 'encerrar_turma':

@@ -1,5 +1,5 @@
 import type { ParticipanteAtualizacaoCorpo, ParticipanteResposta } from '~/types/contratos'
-import { falhaDoParticipante, validarParticipante } from '~/utils/familias'
+import { falhaDoCadastro, validarParticipante } from '~/utils/familias'
 
 export default defineEventHandler(async (event): Promise<ParticipanteResposta> => {
   await exigirOperacao(event, 'atualizar_participante')
@@ -41,7 +41,7 @@ export default defineEventHandler(async (event): Promise<ParticipanteResposta> =
     .single()
 
   if (error || !data) {
-    const doBanco = falhaDoParticipante(error)
+    const doBanco = falhaDoCadastro(error)
     if (doBanco) throw createError({ statusCode: doBanco.status, statusMessage: doBanco.mensagem, data: { campo: doBanco.campo } })
     throw createError({ statusCode: 500, statusMessage: 'Não foi possível atualizar o participante.' })
   }

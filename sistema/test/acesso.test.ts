@@ -125,6 +125,8 @@ describe('acesso direto aos serviços', () => {
     expect(statusAcessoDireto('cadastrar_turma', 'voluntario')).toBe(403) // RF20 / CA-RF20-04
     expect(statusAcessoDireto('inativar_participante', 'voluntario')).toBe(403) // RF17 / CA-RF17-05
     expect(statusAcessoDireto('atualizar_participante', 'voluntario')).toBe(200)
+    expect(statusAcessoDireto('inativar_familia', 'voluntario')).toBe(403) // RF15 / CA-RF15-05
+    expect(statusAcessoDireto('atualizar_familia', 'voluntario')).toBe(200)
     expect(statusAcessoDireto('registrar_recebimento', 'voluntario')).toBe(200)
     expect(statusAcessoDireto('consultar_saldo', 'voluntario')).toBe(200)
     expect(statusAcessoDireto('cadastrar_familia', 'voluntario')).toBe(200)

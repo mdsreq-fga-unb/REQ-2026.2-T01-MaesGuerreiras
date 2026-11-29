@@ -303,6 +303,8 @@ export type Database = {
           criado_por: string
           data_cadastro: string
           id: string
+          inativada_em: string | null
+          inativada_por: string | null
           logradouro: string
           nome_responsavel: string
           numero_moradores: number | null
@@ -320,6 +322,8 @@ export type Database = {
           criado_por: string
           data_cadastro?: string
           id?: string
+          inativada_em?: string | null
+          inativada_por?: string | null
           logradouro: string
           nome_responsavel: string
           numero_moradores?: number | null
@@ -337,6 +341,8 @@ export type Database = {
           criado_por?: string
           data_cadastro?: string
           id?: string
+          inativada_em?: string | null
+          inativada_por?: string | null
           logradouro?: string
           nome_responsavel?: string
           numero_moradores?: number | null
@@ -344,6 +350,36 @@ export type Database = {
           situacao?: string
           telefone?: string
           titular_consentimento_id?: string | null
+        }
+        Relationships: []
+      }
+      familias_alteracoes: {
+        Row: {
+          alterado_em: string
+          autor_id: string
+          campo: string
+          familia_id: string
+          id: string
+          valor_anterior: string | null
+          valor_novo: string | null
+        }
+        Insert: {
+          alterado_em?: string
+          autor_id: string
+          campo: string
+          familia_id: string
+          id?: string
+          valor_anterior?: string | null
+          valor_novo?: string | null
+        }
+        Update: {
+          alterado_em?: string
+          autor_id?: string
+          campo?: string
+          familia_id?: string
+          id?: string
+          valor_anterior?: string | null
+          valor_novo?: string | null
         }
         Relationships: []
       }

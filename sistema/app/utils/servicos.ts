@@ -26,6 +26,8 @@ export const CONTRATOS_SERVICO: ContratoServico[] = [
   { metodo: 'GET', caminho: '/api/doacoes/saldos', operacao: 'consultar_saldo' },
   { metodo: 'GET', caminho: '/api/familias', operacao: 'consultar_participante' },
   { metodo: 'POST', caminho: '/api/familias', operacao: 'cadastrar_familia' },
+  { metodo: 'PATCH', caminho: '/api/familias/:id', operacao: 'atualizar_familia' },
+  { metodo: 'POST', caminho: '/api/familias/:id/inativar', operacao: 'inativar_familia' },
   { metodo: 'GET', caminho: '/api/participantes', operacao: 'consultar_participante' },
   { metodo: 'POST', caminho: '/api/participantes', operacao: 'cadastrar_participante' },
   { metodo: 'PATCH', caminho: '/api/participantes/:id', operacao: 'atualizar_participante' },

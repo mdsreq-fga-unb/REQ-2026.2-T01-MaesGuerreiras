@@ -1,25 +1,6 @@
 import type { FamiliaCorpo, FamiliaResposta } from '~/types/contratos'
-import type { Database } from '~/types/database.types'
 import { chaveDeEnvioValida, ehChaveRepetida } from '~/utils/envio'
 import { titularConsentimentoInformado, validarFamilia } from '~/utils/familias'
-
-type FamiliaLinha = Database['public']['Tables']['familias']['Row']
-
-function paraResposta(data: FamiliaLinha): FamiliaResposta {
-  return {
-    id: data.id,
-    nomeResponsavel: data.nome_responsavel,
-    telefone: data.telefone,
-    logradouro: data.logradouro,
-    complemento: data.complemento,
-    cidade: data.cidade,
-    numeroMoradores: data.numero_moradores,
-    observacoes: data.observacoes,
-    situacao: data.situacao,
-    dataCadastro: data.data_cadastro,
-    titularConsentimentoId: data.titular_consentimento_id,
-  }
-}
 
 export default defineEventHandler(async (event): Promise<FamiliaResposta> => {
   const sessao = await exigirOperacao(event, 'cadastrar_familia')
@@ -34,7 +15,7 @@ export default defineEventHandler(async (event): Promise<FamiliaResposta> => {
   }
 
   const existente = await jaGravada()
-  if (existente) return paraResposta(existente)
+  if (existente) return familiaParaResposta(existente)
 
   const falha = validarFamilia(corpo)
   if (falha) {
@@ -78,11 +59,11 @@ export default defineEventHandler(async (event): Promise<FamiliaResposta> => {
 
   if (ehChaveRepetida(error)) {
     const gravada = await jaGravada()
-    if (gravada) return paraResposta(gravada)
+    if (gravada) return familiaParaResposta(gravada)
   }
   if (error || !data) {
     throw createError({ statusCode: 500, statusMessage: 'Não foi possível cadastrar a família.' })
   }
 
-  return paraResposta(data)
+  return familiaParaResposta(data)
 })

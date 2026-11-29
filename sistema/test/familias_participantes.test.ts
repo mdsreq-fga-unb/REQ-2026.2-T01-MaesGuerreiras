@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest'
 import {
   calcularIdade,
   ehSituacaoParticipante,
-  falhaDoParticipante,
+  falhaDoCadastro,
   filtroDeSituacao,
+  filtroDeSituacaoFamilia,
   validarFamilia,
   validarParticipante,
   validarVinculoFamiliar,
@@ -199,9 +200,40 @@ describe('RF17 atualizar e inativar participante', () => {
   })
 
   it('traduz as recusas do banco para o usuário', () => {
-    expect(falhaDoParticipante({ message: 'só a coordenação inativa participantes' })?.status).toBe(403)
-    expect(falhaDoParticipante({ message: 'participante inativo não pode ser alterado' })?.campo).toBe('situacao')
-    expect(falhaDoParticipante({ message: 'outro erro' })).toBeNull()
-    expect(falhaDoParticipante(null)).toBeNull()
+    expect(falhaDoCadastro({ message: 'só a coordenação inativa participantes' })?.status).toBe(403)
+    expect(falhaDoCadastro({ message: 'participante inativo não pode ser alterado' })?.campo).toBe('situacao')
+    expect(falhaDoCadastro({ message: 'outro erro' })).toBeNull()
+    expect(falhaDoCadastro(null)).toBeNull()
+  })
+})
+
+describe('RF15 atualizar e inativar família', () => {
+  const familia = { nomeResponsavel: 'Maria Souza', telefone: '61999990000', logradouro: 'Quadra 1', cidade: 'Itapoã' }
+
+  it('a busca padrão traz só famílias ativas (CA-RF15-03 / RN06)', () => {
+    expect(filtroDeSituacaoFamilia(undefined)).toBe('ativa')
+    expect(filtroDeSituacaoFamilia('inativa')).toBe('inativa')
+    expect(filtroDeSituacaoFamilia('todas')).toBe('todas')
+    expect(filtroDeSituacaoFamilia('ativo')).toBeNull()
+  })
+
+  it('a alteração sem responsável, telefone ou endereço é recusada; moradores e observações são opcionais (CA-RF15-02 / RN04)', () => {
+    expect(validarFamilia({ ...familia, nomeResponsavel: ' ' })?.campo).toBe('nomeResponsavel')
+    expect(validarFamilia({ ...familia, telefone: '' })?.campo).toBe('telefone')
+    expect(validarFamilia({ ...familia, logradouro: '' })?.campo).toBe('logradouro')
+    expect(validarFamilia({ ...familia, cidade: '' })?.campo).toBe('cidade')
+    expect(validarFamilia({ ...familia, numeroMoradores: null, observacoes: null })).toBeNull()
+  })
+
+  it('só a Coordenação inativa; Voluntário e Coordenação atualizam (CA-RF15-05)', () => {
+    expect(pode('inativar_familia', 'coordenacao')).toBe(true)
+    expect(pode('inativar_familia', 'voluntario')).toBe(false)
+    expect(pode('atualizar_familia', 'voluntario')).toBe(true)
+    expect(pode('atualizar_familia', null)).toBe(false)
+  })
+
+  it('traduz as recusas do banco para o usuário', () => {
+    expect(falhaDoCadastro({ message: 'só a coordenação inativa famílias' })?.status).toBe(403)
+    expect(falhaDoCadastro({ message: 'família inativa não recebe novos vínculos' })?.campo).toBe('familiaId')
   })
 })

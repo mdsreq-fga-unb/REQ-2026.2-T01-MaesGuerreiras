@@ -1,5 +1,5 @@
 import type { InativacaoParticipanteResposta } from '~/types/contratos'
-import { falhaDoParticipante } from '~/utils/familias'
+import { falhaDoCadastro } from '~/utils/familias'
 
 export default defineEventHandler(async (event): Promise<InativacaoParticipanteResposta> => {
   await exigirOperacao(event, 'inativar_participante')
@@ -31,7 +31,7 @@ export default defineEventHandler(async (event): Promise<InativacaoParticipanteR
     .single()
 
   if (error || !data?.inativado_em) {
-    const doBanco = falhaDoParticipante(error)
+    const doBanco = falhaDoCadastro(error)
     if (doBanco) throw createError({ statusCode: doBanco.status, statusMessage: doBanco.mensagem, data: { campo: doBanco.campo } })
     throw createError({ statusCode: 500, statusMessage: 'Não foi possível inativar o participante.' })
   }

@@ -13,6 +13,8 @@ export type Operacao
     | 'registrar_saida_sintetica'
     | 'consultar_saldo'
     | 'cadastrar_familia'
+    | 'atualizar_familia'
+    | 'inativar_familia'
     | 'cadastrar_participante'
     | 'vincular_participante'
     | 'consultar_participante'
@@ -40,6 +42,7 @@ export function pode(operacao: Operacao, perfil: Perfil | null | undefined): boo
     case 'registrar_recebimento':
     case 'consultar_saldo':
     case 'cadastrar_familia':
+    case 'atualizar_familia':
     case 'cadastrar_participante':
     case 'vincular_participante':
     case 'consultar_participante':
@@ -63,6 +66,7 @@ export function pode(operacao: Operacao, perfil: Perfil | null | undefined): boo
     case 'cadastrar_turma':
     case 'publicar_conteudo_institucional':
     case 'inativar_participante':
+    case 'inativar_familia':
       return ehCoordenacao(perfil)
   }
 }

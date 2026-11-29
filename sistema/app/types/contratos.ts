@@ -124,6 +124,16 @@ export type FamiliaCorpo = {
   chaveEnvio?: string | null
 }
 
+export type FamiliaAtualizacaoCorpo = {
+  nomeResponsavel: string
+  telefone: string
+  logradouro: string
+  complemento?: string | null
+  cidade: string
+  numeroMoradores?: number | null
+  observacoes?: string | null
+}
+
 export type FamiliaResposta = {
   id: string
   nomeResponsavel: string

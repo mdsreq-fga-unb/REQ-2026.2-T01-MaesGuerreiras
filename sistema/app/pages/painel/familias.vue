@@ -3,10 +3,16 @@ import type { ConsentimentoResposta, FamiliaResposta } from '~/types/contratos'
 import { novaChaveDeEnvio } from '~/utils/envio'
 import { campoDoErro, mensagemErro } from '~/utils/http'
 
-const { data: familias, error, refresh } = await useFetch<FamiliaResposta[]>('/api/familias')
+const { data: familias, error, refresh } = await useFetch<FamiliaResposta[]>('/api/familias', { query: { situacao: 'todas' } })
 const { data: consentimentos, error: erroConsentimentos } = await useFetch<ConsentimentoResposta[]>('/api/consentimentos')
 
+const { data: sessao } = await useFetch<{ perfil: string }>('/api/acesso/sessao')
+const ehCoord = computed(() => sessao.value?.perfil === 'coordenacao')
+
 const criando = ref(false)
+const editando = ref<FamiliaResposta | null>(null)
+const edicao = reactive({ nomeResponsavel: '', telefone: '', logradouro: '', complemento: '', cidade: '', numeroMoradores: undefined as number | undefined, observacoes: '' })
+const filtroSituacao = ref('ativa')
 const enviando = ref(false)
 const busca = ref('')
 
@@ -76,6 +82,74 @@ function abrirNova() {
   sucesso.value = ''
 }
 
+function abrirEditar(f: FamiliaResposta) {
+  editando.value = f
+  edicao.nomeResponsavel = f.nomeResponsavel
+  edicao.telefone = f.telefone
+  edicao.logradouro = f.logradouro
+  edicao.complemento = f.complemento ?? ''
+  edicao.cidade = f.cidade
+  edicao.numeroMoradores = f.numeroMoradores ?? undefined
+  edicao.observacoes = f.observacoes ?? ''
+  sucesso.value = ''
+  aviso.value = ''
+  erroCampo.value = ''
+}
+
+function fecharEdicao() {
+  editando.value = null
+  erroCampo.value = ''
+}
+
+async function salvarEdicao() {
+  if (!editando.value) return
+  erroCampo.value = ''
+  aviso.value = ''
+  enviando.value = true
+  try {
+    await $fetch(`/api/familias/${editando.value.id}`, {
+      method: 'PATCH',
+      body: {
+        nomeResponsavel: edicao.nomeResponsavel,
+        telefone: edicao.telefone,
+        logradouro: edicao.logradouro,
+        complemento: edicao.complemento || null,
+        cidade: edicao.cidade,
+        numeroMoradores: edicao.numeroMoradores || null,
+        observacoes: edicao.observacoes || null,
+      },
+    })
+    sucesso.value = `Cadastro da família de "${edicao.nomeResponsavel.trim()}" atualizado.`
+    fecharEdicao()
+    await refresh()
+  }
+  catch (falha) {
+    if (campoDoErro(falha)) erroCampo.value = mensagemErro(falha)
+    else aviso.value = mensagemErro(falha)
+  }
+  finally {
+    enviando.value = false
+  }
+}
+
+async function inativar(f: FamiliaResposta) {
+  if (!window.confirm(`Inativar a família de ${f.nomeResponsavel}? O cadastro sai das buscas padrão e o histórico de atendimento é mantido. Os participantes vinculados continuam ativos.`)) return
+  sucesso.value = ''
+  aviso.value = ''
+  enviando.value = true
+  try {
+    await $fetch(`/api/familias/${f.id}/inativar`, { method: 'POST' })
+    sucesso.value = `A família de ${f.nomeResponsavel} foi inativada.`
+    await refresh()
+  }
+  catch (falha) {
+    aviso.value = mensagemErro(falha)
+  }
+  finally {
+    enviando.value = false
+  }
+}
+
 function cancelar() {
   criando.value = false
   nomeResponsavel.value = ''
@@ -136,10 +210,11 @@ async function cadastrar() {
 }
 
 const familiasFiltradas = computed(() => {
-  if (!familias.value) return []
-  if (!busca.value.trim()) return familias.value
   const termo = busca.value.trim().toLowerCase()
-  return familias.value.filter(f => f.nomeResponsavel.toLowerCase().includes(termo))
+  return (familias.value ?? []).filter(f =>
+    (!filtroSituacao.value || f.situacao === filtroSituacao.value)
+    && (!termo || f.nomeResponsavel.toLowerCase().includes(termo)),
+  )
 })
 
 const titularesComConsentimento = computed(() => consentimentos.value?.filter(titular =>
@@ -158,9 +233,15 @@ const titularesComConsentimento = computed(() => consentimentos.value?.filter(ti
       @voltar="cancelar"
     />
     <CabecalhoPagina
+      v-else-if="editando"
+      voltar="Famílias"
+      titulo="Atualizar família"
+      @voltar="fecharEdicao"
+    />
+    <CabecalhoPagina
       v-else
       titulo="Famílias atendidas"
-      descricao="Cadastro e consulta de famílias (RF14, RN04)"
+      descricao="Cadastro, atualização e consulta de famílias (RF14, RF15, RN04)"
     >
       <template #acoes>
         <button
@@ -327,12 +408,132 @@ const titularesComConsentimento = computed(() => consentimentos.value?.filter(ti
       </form>
     </div>
 
+    <div
+      v-else-if="editando"
+      class="cartao"
+    >
+      <form
+        class="formulario"
+        @submit.prevent="salvarEdicao"
+      >
+        <div class="campo">
+          <label for="e-responsavel">Nome da pessoa responsável *</label>
+          <input
+            id="e-responsavel"
+            v-model="edicao.nomeResponsavel"
+            type="text"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="e-tel">Telefone *</label>
+          <input
+            id="e-tel"
+            v-model="edicao.telefone"
+            type="tel"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="e-logr">Logradouro / Endereço *</label>
+          <input
+            id="e-logr"
+            v-model="edicao.logradouro"
+            type="text"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="e-comp">Complemento (opcional)</label>
+          <input
+            id="e-comp"
+            v-model="edicao.complemento"
+            type="text"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="e-cidade">Cidade *</label>
+          <input
+            id="e-cidade"
+            v-model="edicao.cidade"
+            type="text"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="e-moradores">Número de moradores (opcional)</label>
+          <input
+            id="e-moradores"
+            v-model.number="edicao.numeroMoradores"
+            type="number"
+            min="1"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="e-obs">Observações (opcional)</label>
+          <textarea
+            id="e-obs"
+            v-model="edicao.observacoes"
+            rows="3"
+          />
+        </div>
+
+        <p
+          v-if="erroCampo"
+          class="campo__erro"
+        >
+          {{ erroCampo }}
+        </p>
+
+        <div class="formulario__acoes">
+          <button
+            type="button"
+            class="botao botao--secundario"
+            @click="fecharEdicao"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="botao botao--primario"
+            :disabled="enviando"
+          >
+            {{ enviando ? 'Salvando...' : 'Salvar alterações' }}
+          </button>
+        </div>
+      </form>
+    </div>
+
     <!-- Lista de famílias -->
     <div
       v-else
       class="cartao"
     >
       <div class="barra-busca">
+        <label
+          for="situacao-fam"
+          class="sr-only"
+        >Situação</label>
+        <select
+          id="situacao-fam"
+          v-model="filtroSituacao"
+        >
+          <option value="ativa">
+            Ativas
+          </option>
+          <option value="inativa">
+            Inativas
+          </option>
+          <option value="">
+            Todas as situações
+          </option>
+        </select>
         <label
           for="busca-fam"
           class="sr-only"
@@ -370,6 +571,7 @@ const titularesComConsentimento = computed(() => consentimentos.value?.filter(ti
             <th>Endereço</th>
             <th>Situação</th>
             <th>Data cadastro</th>
+            <th>Ações</th>
           </tr>
         </thead>
         <tbody>
@@ -380,8 +582,40 @@ const titularesComConsentimento = computed(() => consentimentos.value?.filter(ti
             <td><strong>{{ f.nomeResponsavel }}</strong></td>
             <td>{{ f.telefone }}</td>
             <td>{{ f.logradouro }}{{ f.complemento ? `, ${f.complemento}` : '' }} - {{ f.cidade }}</td>
-            <td><span class="etiqueta etiqueta--verde">{{ f.situacao }}</span></td>
+            <td>
+              <span
+                class="etiqueta"
+                :class="{ 'etiqueta--verde': f.situacao === 'ativa' }"
+              >{{ f.situacao }}</span>
+            </td>
             <td>{{ f.dataCadastro }}</td>
+            <td>
+              <div
+                v-if="f.situacao === 'ativa'"
+                class="acoes-linha"
+              >
+                <button
+                  type="button"
+                  class="botao botao--pequeno botao--secundario"
+                  @click="abrirEditar(f)"
+                >
+                  Editar
+                </button>
+                <button
+                  v-if="ehCoord"
+                  type="button"
+                  class="botao botao--pequeno botao--perigo"
+                  :disabled="enviando"
+                  @click="inativar(f)"
+                >
+                  Inativar
+                </button>
+              </div>
+              <span
+                v-else
+                class="texto-apagado"
+              >Histórico mantido</span>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -392,7 +626,16 @@ const titularesComConsentimento = computed(() => consentimentos.value?.filter(ti
 <style scoped>
 .barra-busca {
   margin-bottom: var(--espaco-4, 1rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
+.acoes-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.barra-busca select,
 .barra-busca input {
   width: 100%;
   max-width: 400px;

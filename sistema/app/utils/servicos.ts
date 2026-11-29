@@ -14,6 +14,7 @@ export const CONTRATOS_SERVICO: ContratoServico[] = [
   { metodo: 'GET', caminho: '/api/consentimentos', operacao: 'registrar_consentimento' },
   { metodo: 'POST', caminho: '/api/consentimentos', operacao: 'registrar_consentimento' },
   { metodo: 'POST', caminho: '/api/consentimentos/:id/revogar-imagem', operacao: 'registrar_consentimento' },
+  { metodo: 'PATCH', caminho: '/api/conteudo-institucional', operacao: 'publicar_conteudo_institucional' },
   { metodo: 'GET', caminho: '/api/categorias', operacao: 'consultar_saldo' },
   { metodo: 'POST', caminho: '/api/categorias', operacao: 'cadastrar_categoria' },
   { metodo: 'GET', caminho: '/api/doadores', operacao: 'cadastrar_doador' },

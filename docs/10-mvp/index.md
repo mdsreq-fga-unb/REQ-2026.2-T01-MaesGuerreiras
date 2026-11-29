@@ -41,6 +41,12 @@ Ficam fora do MVP, e são entregues depois:
 
 Alguns RFs que completam os fluxos do MVP ficaram para a Fatia 2. Até entrarem, qualquer alteração ou exclusão que dependa deles segue um procedimento provisório: **a Coordenação** solicita a demanda à equipe de desenvolvimento registrando o motivo e a data; a equipe técnica executa a alteração diretamente no banco; e **a Coordenação** verifica o resultado após a execução. Esse procedimento é provisório e permanece sujeito ao registro de validação formal com a associação antes do uso com dados reais ([seção 6.4](../01-visao-produto/index.md#64-portao-de-liberacao-para-uso-real)).
 
+Esse procedimento é acompanhado como **dependência operacional** do MVP: cada pedido é registrado
+como comentário na issue do RF (#115 para o RF15, #116 para o RF17 e #119 para o RF24), com a data,
+quem pediu e o registro e o campo alterados, sem copiar dados pessoais. O procedimento deixa de valer
+para cada RF quando a ficha dele fica "Concluída", ou seja, quando a caixa de DoD é marcada
+(seção 13.7).
+
 | Fora do MVP | O que acontece até ele entrar |
 | :--- | :--- |
 | [RF15](../08-requisitos/index.md#rf15) e [RF17](../08-requisitos/index.md#rf17) · Atualizar ou inativar família e participante | Telefone e endereço são corrigidos pela equipe a pedido da Coordenação. A inativação é rara no início do uso, e os dados registrados no MVP continuam disponíveis quando esses RFs entrarem. |

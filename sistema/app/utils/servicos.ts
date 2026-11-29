@@ -37,6 +37,7 @@ export const CONTRATOS_SERVICO: ContratoServico[] = [
   { metodo: 'POST', caminho: '/api/turmas', operacao: 'cadastrar_turma' },
   { metodo: 'PATCH', caminho: '/api/turmas/:id', operacao: 'atualizar_turma' },
   { metodo: 'POST', caminho: '/api/turmas/:id/encerrar', operacao: 'encerrar_turma' },
+  { metodo: 'POST', caminho: '/api/atividades', operacao: 'cadastrar_atividade' },
   { metodo: 'GET', caminho: '/api/relatorios/doacoes-recebidas', operacao: 'gerar_relatorio' },
   { metodo: 'GET', caminho: '/api/relatorios/frequencia-turma', operacao: 'gerar_relatorio' },
   { metodo: 'GET', caminho: '/api/relatorios/sinalizados', operacao: 'consultar_sinalizados' },

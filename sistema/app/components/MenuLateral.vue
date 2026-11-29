@@ -28,6 +28,7 @@ const secoes = computed<Secao[]>(() => {
         { rotulo: 'Famílias', para: '/painel/familias', soCoord: false },
         { rotulo: 'Participantes', para: '/painel/participantes', soCoord: false },
         { rotulo: 'Turmas', para: '/painel/turmas', soCoord: false },
+        { rotulo: 'Atividades', para: '/painel/atividades', soCoord: true },
         { rotulo: 'Chamada do dia', para: '/painel/chamada', soCoord: false },
         { rotulo: 'Frequência', para: '/painel/frequencia', soCoord: false },
       ],

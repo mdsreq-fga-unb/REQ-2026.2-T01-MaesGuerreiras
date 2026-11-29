@@ -73,10 +73,35 @@ export default defineEventHandler(async (event): Promise<FrequenciaHistoricoItem
     throw createError({ statusCode: 500, statusMessage: 'Não foi possível consultar o histórico de frequência.' })
   }
 
+  const linhas = (data || []) as unknown as FrequenciaHistoricoLinha[]
+
+  const frequenciaIds = linhas.map(f => f.id)
+  const motivosPorFrequencia = new Map<string, string>()
+
+  if (frequenciaIds.length > 0) {
+    const { data: alteracoes, error: erroAlteracoes } = await cliente
+      .from('frequencias_alteracoes')
+      .select('frequencia_id, motivo, alterado_em')
+      .in('frequencia_id', frequenciaIds)
+      .not('motivo', 'is', null)
+      .order('alterado_em', { ascending: false })
+
+    if (erroAlteracoes) {
+      throw createError({
+        statusCode: 500,
+        statusMessage: 'Não foi possível consultar os motivos das correções de frequência.',
+      })
+    }
+
+    for (const alteracao of alteracoes || []) {
+      if (!motivosPorFrequencia.has(alteracao.frequencia_id) && alteracao.motivo) {
+        motivosPorFrequencia.set(alteracao.frequencia_id, alteracao.motivo)
+      }
+    }
+  }
+
   const duracao = Math.round(performance.now() - t0)
   setHeader(event, 'Server-Timing', `frequencia;dur=${duracao}`)
-
-  const linhas = (data || []) as unknown as FrequenciaHistoricoLinha[]
 
   return linhas.map(f => ({
     frequenciaId: f.id,
@@ -87,6 +112,7 @@ export default defineEventHandler(async (event): Promise<FrequenciaHistoricoItem
     presente: f.presente,
     justificada: f.justificada,
     motivoJustificativa: f.motivo_justificativa,
+    motivoCorrecao: motivosPorFrequencia.get(f.id) ?? null,
     registradoEm: f.registrado_em,
     atualizadoEm: f.atualizado_em,
   }))

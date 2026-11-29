@@ -33,9 +33,30 @@ select is((select count(*) from public.participantes), 0::bigint, 'sem perfil n�
 set local request.jwt.claims = '{"sub":"cccccccc-0000-0000-0000-000000000001","role":"authenticated"}';
 
 select lives_ok(
-  $$insert into public.turmas (id, atividade, data_inicio, data_termino, dias_semana, horario, vagas, criado_por)
-    values ('cccccccc-3333-0000-0000-000000000001', 'Oficina de Costura', current_date, current_date + 30,
-            array['terca', 'quinta'], '14:00 - 16:00', 10, 'cccccccc-0000-0000-0000-000000000001')$$,
+  $$insert into public.turmas (
+    id, atividade, data_inicio, data_termino,
+    dias_semana, horario, vagas, criado_por
+  )
+  values (
+    'cccccccc-3333-0000-0000-000000000001',
+    'Oficina de Costura',
+    current_date,
+    current_date + 30,
+    array[
+      (array[
+        'domingo',
+        'segunda',
+        'terca',
+        'quarta',
+        'quinta',
+        'sexta',
+        'sabado'
+      ])[extract(dow from (now() at time zone 'America/Sao_Paulo')::date)::integer + 1]
+    ],
+    '14:00 - 16:00',
+    10,
+    'cccccccc-0000-0000-0000-000000000001'
+  )$$,
   'coordenação cadastra turma (RF20)'
 );
 
@@ -102,7 +123,7 @@ select throws_ok(
 -- Voluntário abre chamada na data de hoje (RF27)
 select lives_ok(
   $$insert into public.chamadas (id, turma_id, data_encontro, aberta_por)
-    values ('cccccccc-7777-0000-0000-000000000001', 'cccccccc-3333-0000-0000-000000000001', current_date, 'cccccccc-0000-0000-0000-000000000002')$$,
+    values ('cccccccc-7777-0000-0000-000000000001', 'cccccccc-3333-0000-0000-000000000001', (now() at time zone 'America/Sao_Paulo')::date, 'cccccccc-0000-0000-0000-000000000002')$$,
   'voluntário abre chamada na data do encontro (RF27)'
 );
 

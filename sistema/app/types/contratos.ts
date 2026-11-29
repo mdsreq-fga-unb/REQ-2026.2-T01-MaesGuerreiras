@@ -1,4 +1,4 @@
-import type { Perfil } from '../utils/perfis'
+﻿import type { Perfil } from '../utils/perfis'
 import type { AutorizacaoImagemInformada, ConsentimentoInformado, PapelTitular } from '../utils/consentimentos'
 import type { TipoDoador, UnidadeMedida } from '../utils/doacoes'
 import type { DestinatarioTipo } from '../utils/destinacoes'
@@ -101,7 +101,7 @@ export type SaldoResposta = {
   saldo: number
 }
 
-// Sprint 7: RF10 Destinação
+// Sprint 7: RF10 DestinaÃ§Ã£o
 export type DestinacaoCorpo = {
   categoriaId: string
   quantidade: number
@@ -111,7 +111,7 @@ export type DestinacaoCorpo = {
   turmaId?: string | null
 }
 
-// Sprint 7: RF14 Famílias
+// Sprint 7: RF14 FamÃ­lias
 export type FamiliaCorpo = {
   nomeResponsavel: string
   telefone: string
@@ -195,7 +195,7 @@ export type ParticipanteResposta = {
   turmas?: Array<{ id: string, atividade: string }>
 }
 
-// Sprint 7: RF20, RF23 Turmas e Inscrições
+// Sprint 7: RF20, RF23 Turmas e InscriÃ§Ãµes
 export type TurmaCorpo = {
   atividade: string
   dataInicio: string
@@ -232,6 +232,15 @@ export type AtividadeCorpo = {
 
 export type AtividadeAtualizacaoCorpo = AtividadeCorpo
 
+export type AtividadePublicaResposta = {
+  id: string
+  titulo: string
+  tipo: string
+  data: string
+  horario: string
+  local: string
+  publico: string
+}
 export type AtividadeResposta = {
   id: string
   titulo: string
@@ -292,7 +301,7 @@ export type ListaEsperaResposta = {
   participante?: { id: string, nome: string }
 }
 
-// Sprint 7: RF27, RF28, RF29, RF30, RF31 Chamadas e Frequências
+// Sprint 7: RF27, RF28, RF29, RF30, RF31 Chamadas e FrequÃªncias
 export type AbrirChamadaCorpo = {
   turmaId: string
   dataEncontro: string

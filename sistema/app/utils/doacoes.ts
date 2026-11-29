@@ -258,3 +258,13 @@ export function saldoDaLinha(linha: LinhaSaldoBanco): SaldoCategoria {
     saldo: Number(linha.saldo ?? 0),
   }
 }
+
+export function validarItemNecessario(entrada: { categoriaId?: string | null, quantidade?: number | null } | null | undefined): FalhaDoacao | null {
+  if (!entrada?.categoriaId?.trim()) {
+    return { campo: 'categoriaId', mensagem: 'Selecione a categoria do item.' }
+  }
+  if (entrada.quantidade !== undefined && entrada.quantidade !== null && !(typeof entrada.quantidade === 'number' && entrada.quantidade > 0)) {
+    return { campo: 'quantidade', mensagem: 'A quantidade desejada, quando informada, deve ser maior que zero.' }
+  }
+  return null
+}

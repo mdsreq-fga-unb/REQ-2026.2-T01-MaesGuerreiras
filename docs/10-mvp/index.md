@@ -39,9 +39,7 @@ Ficam fora do MVP, e são entregues depois:
 
 ### Enquanto os complementos não entram
 
-Alguns RFs que completam os fluxos do MVP ficaram para depois dele. Até entrarem, o ajuste que
-depende deles é pedido pela Coordenação à equipe de desenvolvimento, que o aplica direto no banco e
-anota o motivo. É um procedimento provisório, a validar com a associação antes do uso com dados reais.
+Alguns RFs que completam os fluxos do MVP ficaram para a Fatia 2. Até entrarem, qualquer alteração ou exclusão que dependa deles segue um procedimento provisório: **a Coordenação** solicita a demanda à equipe de desenvolvimento registrando o motivo e a data; a equipe técnica executa a alteração diretamente no banco; e **a Coordenação** verifica o resultado após a execução. Esse procedimento é provisório e permanece sujeito ao registro de validação formal com a associação antes do uso com dados reais ([seção 6.4](../01-visao-produto/index.md#64-portao-de-liberacao-para-uso-real)).
 
 | Fora do MVP | O que acontece até ele entrar |
 | :--- | :--- |
@@ -177,7 +175,8 @@ estar liberado para dados reais.
 
 **Por que 20 e por que 19.** Em 16/11, o cronograma registrou 20 RFs concluídos e o MVP tem 19. A
 diferença é o [RF12](../08-requisitos/index.md#rf12) (consultar saldo): ele é complemento (Fatia 2),
-mas foi antecipado na Sprint 6 porque o RF10 usa o cálculo do saldo. Os 20 eram, portanto, os 19 do
+mas teve tanto o cálculo de saldo quanto a tela completa de consulta antecipados e entregues
+integralmente na Sprint 6 (testados por Makio em homologação em 02/11). Os 20 eram, portanto, os 19 do
 MVP mais o RF12. Depois da reconciliação de 27/11, são **14: 13 do MVP mais o RF12**.
 
 **Até as camadas fecharem:**

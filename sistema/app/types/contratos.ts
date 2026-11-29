@@ -124,6 +124,16 @@ export type FamiliaCorpo = {
   chaveEnvio?: string | null
 }
 
+export type FamiliaAtualizacaoCorpo = {
+  nomeResponsavel: string
+  telefone: string
+  logradouro: string
+  complemento?: string | null
+  cidade: string
+  numeroMoradores?: number | null
+  observacoes?: string | null
+}
+
 export type FamiliaResposta = {
   id: string
   nomeResponsavel: string
@@ -146,6 +156,21 @@ export type ParticipanteCorpo = {
   observacoes?: string | null
   titularConsentimentoId?: string | null
   chaveEnvio?: string | null
+}
+
+export type ParticipanteAtualizacaoCorpo = {
+  nome: string
+  dataNascimento: string
+  telefone?: string | null
+  observacoes?: string | null
+}
+
+export type InativacaoParticipanteResposta = {
+  id: string
+  situacao: 'inativo'
+  inativadoEm: string
+  turmasCanceladas: Array<{ id: string, atividade: string }>
+  filasRetiradas: number
 }
 
 export type VinculoFamiliarCorpo = {
@@ -180,6 +205,8 @@ export type TurmaCorpo = {
   vagas: number
 }
 
+export type TurmaAtualizacaoCorpo = Omit<TurmaCorpo, 'atividade'>
+
 export type TurmaResposta = {
   id: string
   atividade: string
@@ -190,6 +217,13 @@ export type TurmaResposta = {
   vagas: number
   totalInscritos: number
   aguardando: number
+  encerradaEm: string | null
+  motivoEncerramento: string | null
+}
+
+export type EncerramentoTurmaCorpo = {
+  data: string
+  motivo?: string | null
 }
 
 export type InscricaoCorpo = {

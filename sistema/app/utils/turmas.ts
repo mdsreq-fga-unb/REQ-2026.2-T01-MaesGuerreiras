@@ -129,6 +129,37 @@ export function validarCancelamento(entrada: { motivo?: string | null, detalhe?:
   return null
 }
 
+export function validarEncerramento(
+  entrada: { data?: string | null, motivo?: string | null } | null | undefined,
+  turma: { dataInicio: string, dataTermino: string },
+  hoje: string,
+): FalhaValidacao | null {
+  if (!dataIsoValida(entrada?.data)) {
+    return { campo: 'data', mensagem: 'Informe a data do encerramento.' }
+  }
+  const data = entrada!.data!
+  if (data < turma.dataInicio) {
+    return { campo: 'data', mensagem: 'A data do encerramento não pode ser anterior ao início da turma.' }
+  }
+  if (data > hoje) {
+    return { campo: 'data', mensagem: 'A data do encerramento não pode estar no futuro.' }
+  }
+  if (encerramentoAntecipado(data, turma) && !entrada?.motivo?.trim()) {
+    return { campo: 'motivo', mensagem: 'O encerramento antes da data de término prevista exige o motivo (RN11).' }
+  }
+  return null
+}
+
+export function encerramentoAntecipado(data: string, turma: { dataTermino: string }): boolean {
+  return data < turma.dataTermino
+}
+
+export function validarReducaoDeVagas(vagas: number, totalInscritos: number): FalhaValidacao | null {
+  if (vagas >= totalInscritos) return null
+  const inscritos = totalInscritos === 1 ? '1 inscrito' : `${totalInscritos} inscritos`
+  return { campo: 'vagas', mensagem: `A turma tem ${inscritos}. As vagas não podem ficar abaixo disso (RN10).` }
+}
+
 export function vagasLivres(turma: { vagas: number, totalInscritos: number }): number {
   return Math.max(0, turma.vagas - turma.totalInscritos)
 }
@@ -152,6 +183,11 @@ const FALHAS_DO_BANCO: Array<[string, FalhaValidacao]> = [
   ['lista_espera_aguardando_unica', { campo: 'participanteId', mensagem: 'O participante já está na lista de espera desta turma.' }],
   ['inscrição cancelada', { campo: 'inscricaoId', mensagem: 'A inscrição já foi cancelada.' }],
   ['já encerrado', { campo: 'listaEsperaId', mensagem: 'Este registro já saiu da lista de espera.' }],
+  ['turma encerrada', { campo: 'turmaId', mensagem: 'A turma está encerrada e não recebe novas inscrições, lista de espera, chamadas nem alterações.' }],
+  ['data de encerramento não pode estar no futuro', { campo: 'data', mensagem: 'A data do encerramento não pode estar no futuro.' }],
+  ['turma_encerramento_coerente', { campo: 'motivo', mensagem: 'O encerramento antes da data de término prevista exige o motivo (RN11).' }],
+  ['vagas abaixo dos inscritos', { campo: 'vagas', mensagem: 'As vagas não podem ficar abaixo do número de inscritos (RN10).' }],
+  ['turma_termino_apos_inicio', { campo: 'dataTermino', mensagem: 'A data de término da turma deve ser posterior à data de início (RN09).' }],
 ]
 
 export function falhaDoBanco(erro: { message?: string, details?: string } | null | undefined): FalhaValidacao | null {

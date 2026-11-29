@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { FrequenciaHistoricoItemResposta, ParticipanteResposta, TurmaResposta } from '~/types/contratos'
 
-const { data: participantes } = await useFetch<ParticipanteResposta[]>('/api/participantes')
+const { data: participantes } = await useFetch<ParticipanteResposta[]>('/api/participantes', { query: { situacao: 'todos' } })
 const { data: turmas } = await useFetch<TurmaResposta[]>('/api/turmas')
 
 const participanteId = ref('')
@@ -73,7 +73,7 @@ const totalFaltasNaoJustificadas = computed(() => historico.value.filter(h => !h
               :key="p.id"
               :value="p.id"
             >
-              {{ p.nome }}
+              {{ p.nome }}{{ p.situacao === 'inativo' ? ' (inativo)' : '' }}
             </option>
           </select>
         </div>

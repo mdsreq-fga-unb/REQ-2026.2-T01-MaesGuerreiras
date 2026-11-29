@@ -7,7 +7,10 @@ import {
   rotuloDoMotivo,
   vagasLivres,
   validarCancelamento,
+  encerramentoAntecipado,
+  validarEncerramento,
   validarInscricao,
+  validarReducaoDeVagas,
   validarTurma,
 } from '../app/utils/turmas'
 
@@ -200,5 +203,79 @@ describe('RF24 cancelamento de inscrição', () => {
     expect(pode('cancelar_inscricao', 'voluntario')).toBe(true)
     expect(pode('cancelar_inscricao', 'coordenacao')).toBe(true)
     expect(pode('cancelar_inscricao', null)).toBe(false)
+  })
+})
+
+describe('RF21 atualizar turma', () => {
+  const turma = { atividade: 'Crochê', dataInicio: '2026-12-01', dataTermino: '2027-02-01', diasSemana: ['terca'], horario: '14:00', vagas: 10 }
+
+  it('só a Coordenação atualiza turmas (CA-RF21-06)', () => {
+    expect(pode('atualizar_turma', 'coordenacao')).toBe(true)
+    expect(pode('atualizar_turma', 'voluntario')).toBe(false)
+    expect(pode('atualizar_turma', null)).toBe(false)
+  })
+
+  it('término igual ou anterior ao início é recusado (CA-RF21-02 / RN09)', () => {
+    expect(validarTurma({ ...turma, dataTermino: turma.dataInicio })?.campo).toBe('dataTermino')
+    expect(validarTurma({ ...turma, dataTermino: '2026-11-30' })?.campo).toBe('dataTermino')
+    expect(validarTurma(turma)).toBeNull()
+  })
+
+  it('vagas abaixo dos inscritos são recusadas, informando o total (CA-RF21-03 / RN10)', () => {
+    expect(validarReducaoDeVagas(4, 5)?.mensagem).toContain('5 inscritos')
+    expect(validarReducaoDeVagas(0, 1)?.mensagem).toContain('1 inscrito.')
+  })
+
+  it('vagas podem cair até o número de inscritos (CA-RF21-04)', () => {
+    expect(validarReducaoDeVagas(5, 5)).toBeNull()
+    expect(validarReducaoDeVagas(8, 5)).toBeNull()
+  })
+
+  it('o aumento de vagas com fila avisa a Coordenação, sem inscrever ninguém (CA-RF21-05 / RN14)', () => {
+    expect(avisoDaListaDeEspera({ vagas: 12, totalInscritos: 10, aguardando: 3 })).toContain('2 vagas livres e 3 participantes aguardando')
+    expect(avisoDaListaDeEspera({ vagas: 10, totalInscritos: 10, aguardando: 3 })).toBeNull()
+  })
+
+  it('traduz as recusas do banco', () => {
+    expect(falhaDoBanco({ message: 'vagas abaixo dos inscritos: 5' })?.campo).toBe('vagas')
+    expect(falhaDoBanco({ message: 'new row violates check constraint "turma_termino_apos_inicio"' })?.campo).toBe('dataTermino')
+  })
+})
+
+describe('RF22 encerrar turma', () => {
+  const turma = { dataInicio: '2026-11-01', dataTermino: '2026-12-15' }
+  const hoje = '2026-11-29'
+
+  it('só a Coordenação encerra turmas (CA-RF22-05)', () => {
+    expect(pode('encerrar_turma', 'coordenacao')).toBe(true)
+    expect(pode('encerrar_turma', 'voluntario')).toBe(false)
+    expect(pode('encerrar_turma', null)).toBe(false)
+  })
+
+  it('sem data o encerramento não é concluído (CA-RF22-03)', () => {
+    expect(validarEncerramento({ data: '' }, turma, hoje)?.campo).toBe('data')
+    expect(validarEncerramento(null, turma, hoje)?.campo).toBe('data')
+  })
+
+  it('encerramento antecipado exige motivo (CA-RF22-02, CA-RF22-03 / RN11)', () => {
+    expect(encerramentoAntecipado('2026-11-29', turma)).toBe(true)
+    expect(validarEncerramento({ data: '2026-11-29' }, turma, hoje)?.campo).toBe('motivo')
+    expect(validarEncerramento({ data: '2026-11-29', motivo: '  ' }, turma, hoje)?.campo).toBe('motivo')
+    expect(validarEncerramento({ data: '2026-11-29', motivo: 'Educadora saiu' }, turma, hoje)).toBeNull()
+  })
+
+  it('encerramento na data prevista dispensa motivo (CA-RF22-01)', () => {
+    expect(encerramentoAntecipado('2026-12-15', turma)).toBe(false)
+    expect(validarEncerramento({ data: '2026-12-15' }, turma, '2026-12-15')).toBeNull()
+  })
+
+  it('a data não fica antes do início nem no futuro', () => {
+    expect(validarEncerramento({ data: '2026-10-31', motivo: 'x' }, turma, hoje)?.campo).toBe('data')
+    expect(validarEncerramento({ data: '2026-11-30', motivo: 'x' }, turma, hoje)?.campo).toBe('data')
+  })
+
+  it('traduz as recusas do banco', () => {
+    expect(falhaDoBanco({ message: 'turma encerrada não recebe novos registros' })?.campo).toBe('turmaId')
+    expect(falhaDoBanco({ message: 'new row violates check constraint "turma_encerramento_coerente"' })?.campo).toBe('motivo')
   })
 })

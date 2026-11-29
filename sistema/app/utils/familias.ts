@@ -13,6 +13,35 @@ export function ehSituacaoParticipante(valor: unknown): valor is SituacaoPartici
   return valor === 'ativo' || valor === 'inativo'
 }
 
+export type FiltroSituacao = SituacaoParticipante | 'todos'
+
+export type FiltroSituacaoFamilia = 'ativa' | 'inativa' | 'todas'
+
+export function filtroDeSituacaoFamilia(valor: unknown): FiltroSituacaoFamilia | null {
+  if (valor === undefined || valor === null || valor === '') return 'ativa'
+  if (valor === 'ativa' || valor === 'inativa' || valor === 'todas') return valor
+  return null
+}
+
+export function filtroDeSituacao(valor: unknown): FiltroSituacao | null {
+  if (valor === undefined || valor === null || valor === '') return 'ativo'
+  if (valor === 'todos' || ehSituacaoParticipante(valor)) return valor
+  return null
+}
+
+const FALHAS_DO_CADASTRO: Array<[string, FalhaValidacao & { status: number }]> = [
+  ['participante inativo não pode ser alterado', { status: 400, campo: 'situacao', mensagem: 'O participante está inativo e o cadastro não pode mais ser alterado.' }],
+  ['só a coordenação inativa participantes', { status: 403, campo: 'situacao', mensagem: 'Só a Coordenação pode inativar participantes (RN06).' }],
+  ['família inativa não pode ser alterada', { status: 400, campo: 'situacao', mensagem: 'A família está inativa e o cadastro não pode mais ser alterado.' }],
+  ['só a coordenação inativa famílias', { status: 403, campo: 'situacao', mensagem: 'Só a Coordenação pode inativar famílias (RN06).' }],
+  ['família inativa não recebe novos vínculos', { status: 400, campo: 'familiaId', mensagem: 'A família está inativa e não recebe novos vínculos.' }],
+]
+
+export function falhaDoCadastro(erro: { message?: string } | null | undefined): (FalhaValidacao & { status: number }) | null {
+  const texto = erro?.message ?? ''
+  return FALHAS_DO_CADASTRO.find(([trecho]) => texto.includes(trecho))?.[1] ?? null
+}
+
 export type FamiliaEntrada = {
   nomeResponsavel?: string
   telefone?: string

@@ -31,15 +31,5 @@ export default defineEventHandler(async (event): Promise<TurmaResposta> => {
     throw createError({ statusCode: 500, statusMessage: 'Não foi possível cadastrar a turma.' })
   }
 
-  return {
-    id: data.id,
-    atividade: data.atividade,
-    dataInicio: data.data_inicio,
-    dataTermino: data.data_termino,
-    diasSemana: data.dias_semana,
-    horario: data.horario,
-    vagas: data.vagas,
-    totalInscritos: 0,
-    aguardando: 0,
-  }
+  return turmaParaResposta(data, 0, 0)
 })

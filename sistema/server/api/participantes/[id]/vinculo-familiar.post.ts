@@ -24,12 +24,15 @@ export default defineEventHandler(async (event): Promise<ParticipanteResposta> =
   // Verifica existência da família
   const { data: familia, error: erroFam } = await cliente
     .from('familias')
-    .select('id, nome_responsavel')
+    .select('id, nome_responsavel, situacao')
     .eq('id', corpo.familiaId)
     .single()
 
   if (erroFam || !familia) {
     throw falhaValidacao('familiaId', 'Família não encontrada.')
+  }
+  if (familia.situacao !== 'ativa' && familia.id !== participante.familia_id) {
+    throw falhaValidacao('familiaId', 'A família está inativa e não recebe novos vínculos.')
   }
 
   const falha = validarVinculoFamiliar(

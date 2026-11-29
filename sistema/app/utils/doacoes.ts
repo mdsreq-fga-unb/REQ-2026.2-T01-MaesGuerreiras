@@ -60,15 +60,42 @@ export function validarDoador(entrada: {
   if (!entrada || typeof entrada !== 'object') {
     return { campo: 'nome', mensagem: 'Informe os dados do doador.' }
   }
-  if (!entrada.nome?.trim()) {
-    return { campo: 'nome', mensagem: 'Informe o nome do doador.' }
+
+  if (!entrada.nome?.trim() || entrada.nome.trim().length < 2) {
+    return {
+      campo: 'nome',
+      mensagem: 'O nome do doador deve ter pelo menos 2 caracteres.',
+    }
   }
+
   if (!ehTipoDoador(entrada.tipo)) {
     return { campo: 'tipo', mensagem: 'O doador deve ser pessoa ou organizacao.' }
   }
-  if (!entrada.telefone?.trim() && !entrada.email?.trim()) {
-    return { campo: 'contato', mensagem: 'Informe telefone ou e-mail.' }
+
+  const telefone = entrada.telefone?.trim() ?? ''
+  const email = entrada.email?.trim() ?? ''
+
+  if (telefone && ![10, 11].includes(normalizarTelefone(telefone).length)) {
+    return {
+      campo: 'telefone',
+      mensagem: 'Informe um telefone com DDD e 10 ou 11 dígitos.',
+    }
   }
+
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return {
+      campo: 'email',
+      mensagem: 'Informe um e-mail válido (usuario@dominio.ext).',
+    }
+  }
+
+  if (!telefone && !email) {
+    return {
+      campo: 'contato',
+      mensagem: 'Informe um telefone ou e-mail válido.',
+    }
+  }
+
   return null
 }
 
@@ -127,30 +154,61 @@ export function doadorDuplicado(
   })
 }
 
-export function validarRecebimento(entrada: {
-  categoriaId?: string
-  quantidade?: number
-  data?: string
-  doadorId?: string
-} | null | undefined): FalhaDoacao | null {
+function dataAtualSaoPaulo(): string {
+  const partes = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date())
+
+  const ano = partes.find(parte => parte.type === 'year')?.value
+  const mes = partes.find(parte => parte.type === 'month')?.value
+  const dia = partes.find(parte => parte.type === 'day')?.value
+
+  return `${ano}-${mes}-${dia}`
+}
+
+export function validarRecebimento(
+  entrada: {
+    categoriaId?: string
+    quantidade?: number
+    data?: string
+    doadorId?: string
+  } | null | undefined,
+  hoje = dataAtualSaoPaulo(),
+): FalhaDoacao | null {
   if (!entrada || typeof entrada !== 'object') {
     return { campo: 'categoriaId', mensagem: 'Informe os dados do recebimento.' }
   }
+
   if (!entrada.categoriaId?.trim()) {
     return { campo: 'categoriaId', mensagem: 'Informe a categoria cadastrada.' }
   }
+
   if (entrada.quantidade === undefined || entrada.quantidade === null) {
     return { campo: 'quantidade', mensagem: 'Informe a quantidade.' }
   }
+
   if (!Number.isFinite(entrada.quantidade) || entrada.quantidade <= 0) {
     return { campo: 'quantidade', mensagem: 'A quantidade deve ser maior que zero.' }
   }
+
   if (!dataIsoValida(entrada.data)) {
     return { campo: 'data', mensagem: 'Informe a data do recebimento.' }
   }
+
+  if (entrada.data! > hoje) {
+    return {
+      campo: 'data',
+      mensagem: 'A data do recebimento não pode ser futura.',
+    }
+  }
+
   if (!entrada.doadorId?.trim()) {
     return { campo: 'doadorId', mensagem: 'Informe o doador.' }
   }
+
   return null
 }
 

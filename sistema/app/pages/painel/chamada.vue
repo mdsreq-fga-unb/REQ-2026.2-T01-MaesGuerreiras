@@ -144,6 +144,7 @@ function abrirJustificativa(inscrito: InscritoChamada) {
   modoModal.value = 'justificar'
   participanteModal.value = inscrito
   motivoJustificativa.value = inscrito.motivoJustificativa || ''
+  erroModal.value = ''
 }
 
 async function salvarJustificativa() {
@@ -160,7 +161,8 @@ async function salvarJustificativa() {
     await abrirOuBuscarChamada()
   }
   catch (falha) {
-    erro.value = mensagemErro(falha)
+    // O aviso aparece dentro da janela, que continua aberta para a pessoa corrigir ou cancelar.
+    erroModal.value = mensagemErro(falha)
   }
   finally {
     enviando.value = false

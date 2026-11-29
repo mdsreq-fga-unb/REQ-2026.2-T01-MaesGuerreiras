@@ -205,6 +205,8 @@ export type TurmaCorpo = {
   vagas: number
 }
 
+export type TurmaAtualizacaoCorpo = Omit<TurmaCorpo, 'atividade'>
+
 export type TurmaResposta = {
   id: string
   atividade: string

@@ -9,7 +9,7 @@ const { data: participantes } = await useFetch<ParticipanteResposta[]>('/api/par
 const { data: sessao } = await useFetch<{ perfil: string }>('/api/acesso/sessao')
 const ehCoord = computed(() => sessao.value?.perfil === 'coordenacao')
 
-const modo = ref<'lista' | 'nova_turma' | 'inscrever'>('lista')
+const modo = ref<'lista' | 'nova_turma' | 'editar_turma' | 'inscrever'>('lista')
 const turmaId = ref<string | null>(null)
 const inscritosDaTurma = ref<InscricaoResposta[]>([])
 const listaEspera = ref<ListaEsperaResposta[]>([])
@@ -68,6 +68,18 @@ function abrirNovaTurma() {
   limparMensagens()
 }
 
+function abrirEditarTurma(t: TurmaResposta) {
+  turmaId.value = t.id
+  atividade.value = t.atividade
+  dataInicio.value = t.dataInicio
+  dataTermino.value = t.dataTermino
+  diasSemana.value = [...t.diasSemana]
+  horario.value = t.horario
+  vagas.value = t.vagas
+  modo.value = 'editar_turma'
+  limparMensagens()
+}
+
 async function abrirInscricao(t: TurmaResposta) {
   turmaId.value = t.id
   modo.value = 'inscrever'
@@ -107,6 +119,40 @@ function cancelar() {
   fecharCancelamento()
   erroCampo.value = ''
   aviso.value = ''
+}
+
+async function salvarTurma() {
+  if (modo.value === 'editar_turma') await atualizarTurma()
+  else await cadastrarTurma()
+}
+
+async function atualizarTurma() {
+  if (!turmaId.value) return
+  erroCampo.value = ''
+  aviso.value = ''
+  enviando.value = true
+  try {
+    const turma = await $fetch<TurmaResposta>(`/api/turmas/${turmaId.value}`, {
+      method: 'PATCH',
+      body: {
+        dataInicio: dataInicio.value,
+        dataTermino: dataTermino.value,
+        diasSemana: diasSemana.value,
+        horario: horario.value,
+        vagas: vagas.value,
+      },
+    })
+    const espera = avisoDaListaDeEspera(turma)
+    sucesso.value = `Turma de "${turma.atividade}" atualizada.${espera ? ` ${espera}` : ''}`
+    cancelar()
+    await refresh()
+  }
+  catch (falha) {
+    mostrarFalha(falha)
+  }
+  finally {
+    enviando.value = false
+  }
 }
 
 async function cadastrarTurma() {
@@ -246,13 +292,13 @@ async function retirarDaFila(e: ListaEsperaResposta) {
     <CabecalhoPagina
       v-if="modo !== 'lista'"
       voltar="Turmas"
-      :titulo="modo === 'nova_turma' ? 'Cadastrar turma' : `Inscrições — ${turmaSelecionada?.atividade}`"
+      :titulo="modo === 'nova_turma' ? 'Cadastrar turma' : modo === 'editar_turma' ? `Atualizar turma — ${atividade}` : `Inscrições — ${turmaSelecionada?.atividade}`"
       @voltar="cancelar"
     />
     <CabecalhoPagina
       v-else
       titulo="Turmas de atividades"
-      descricao="Cadastro de turmas, inscrições e lista de espera (RF20, RF23 a RF26)"
+      descricao="Cadastro e atualização de turmas, inscrições e lista de espera (RF20, RF21, RF23 a RF26)"
     >
       <template
         v-if="ehCoord"
@@ -284,14 +330,17 @@ async function retirarDaFila(e: ListaEsperaResposta) {
     </div>
 
     <div
-      v-if="modo === 'nova_turma'"
+      v-if="modo === 'nova_turma' || modo === 'editar_turma'"
       class="cartao"
     >
       <form
         class="formulario"
-        @submit.prevent="cadastrarTurma"
+        @submit.prevent="salvarTurma"
       >
-        <div class="campo">
+        <div
+          v-if="modo === 'nova_turma'"
+          class="campo"
+        >
           <label for="t-ativ">Atividade *</label>
           <input
             id="t-ativ"
@@ -372,6 +421,12 @@ async function retirarDaFila(e: ListaEsperaResposta) {
 
         <div class="campo">
           <label for="t-vagas">Quantidade de vagas *</label>
+          <p
+            v-if="modo === 'editar_turma' && turmaSelecionada"
+            class="campo__dica"
+          >
+            {{ turmaSelecionada.totalInscritos }} inscrito(s). As vagas não podem ficar abaixo disso.
+          </p>
           <input
             id="t-vagas"
             v-model.number="vagas"
@@ -401,7 +456,7 @@ async function retirarDaFila(e: ListaEsperaResposta) {
             class="botao botao--primario"
             :disabled="enviando"
           >
-            {{ enviando ? 'Salvando...' : 'Salvar turma' }}
+            {{ enviando ? 'Salvando...' : modo === 'editar_turma' ? 'Salvar alterações' : 'Salvar turma' }}
           </button>
         </div>
       </form>
@@ -683,13 +738,23 @@ async function retirarDaFila(e: ListaEsperaResposta) {
                 </span>
               </td>
               <td>
-                <button
-                  type="button"
-                  class="botao botao--pequeno botao--secundario"
-                  @click="abrirInscricao(t)"
-                >
-                  Inscrições
-                </button>
+                <div class="acoes-linha">
+                  <button
+                    type="button"
+                    class="botao botao--pequeno botao--secundario"
+                    @click="abrirInscricao(t)"
+                  >
+                    Inscrições
+                  </button>
+                  <button
+                    v-if="ehCoord"
+                    type="button"
+                    class="botao botao--pequeno botao--secundario"
+                    @click="abrirEditarTurma(t)"
+                  >
+                    Editar
+                  </button>
+                </div>
               </td>
             </tr>
           </tbody>
@@ -766,6 +831,11 @@ async function retirarDaFila(e: ListaEsperaResposta) {
   gap: 0.75rem;
   flex-wrap: wrap;
   margin-bottom: 1rem;
+}
+.acoes-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 .etiqueta--vermelha {
   background: var(--cor-erro-fundo, #fce8e6);

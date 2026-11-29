@@ -129,6 +129,12 @@ export function validarCancelamento(entrada: { motivo?: string | null, detalhe?:
   return null
 }
 
+export function validarReducaoDeVagas(vagas: number, totalInscritos: number): FalhaValidacao | null {
+  if (vagas >= totalInscritos) return null
+  const inscritos = totalInscritos === 1 ? '1 inscrito' : `${totalInscritos} inscritos`
+  return { campo: 'vagas', mensagem: `A turma tem ${inscritos}. As vagas não podem ficar abaixo disso (RN10).` }
+}
+
 export function vagasLivres(turma: { vagas: number, totalInscritos: number }): number {
   return Math.max(0, turma.vagas - turma.totalInscritos)
 }
@@ -152,6 +158,8 @@ const FALHAS_DO_BANCO: Array<[string, FalhaValidacao]> = [
   ['lista_espera_aguardando_unica', { campo: 'participanteId', mensagem: 'O participante já está na lista de espera desta turma.' }],
   ['inscrição cancelada', { campo: 'inscricaoId', mensagem: 'A inscrição já foi cancelada.' }],
   ['já encerrado', { campo: 'listaEsperaId', mensagem: 'Este registro já saiu da lista de espera.' }],
+  ['vagas abaixo dos inscritos', { campo: 'vagas', mensagem: 'As vagas não podem ficar abaixo do número de inscritos (RN10).' }],
+  ['turma_termino_apos_inicio', { campo: 'dataTermino', mensagem: 'A data de término da turma deve ser posterior à data de início (RN09).' }],
 ]
 
 export function falhaDoBanco(erro: { message?: string, details?: string } | null | undefined): FalhaValidacao | null {

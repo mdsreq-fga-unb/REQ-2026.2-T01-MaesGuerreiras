@@ -226,7 +226,9 @@ passou a registrar o cenário, a versão e a forma de contagem.
 
 ## 13.6 Aplicação da DoR aos requisitos da Sprint 6
 
-Situação em 28/10/2026, com o item D9 atualizado em 06/11/2026, o D2 corrigido em 16/11/2026 e o D3 atualizado em 28/11/2026. Os oito requisitos da Sprint 6 (filtro [Sprint 6](../08-requisitos/index.md#sprint-6) do catálogo) passaram pela DoR abaixo. Legenda: ✔ passou · ✖ não passou · — não se aplica · ? a confirmar pela equipe.
+Registro histórico iniciado em 28/10/2026, com o item D9 atualizado em 06/11/2026, o D2 corrigido em 16/11/2026 e o D3 atualizado em 28/11/2026. Os oito requisitos da Sprint 6 foram avaliados pelos critérios da DoR abaixo. Legenda: ✔ passou · ✖ não passou · — não se aplica · ? pendente de confirmação ou esclarecimento no registro histórico.
+
+A tabela reúne verificações registradas em momentos distintos. Uma confirmação posterior não comprova que a condição estava atendida antes do início do desenvolvimento. Os esclarecimentos de 30/11/2026 distinguem essas datas, sem atribuir aprovação retroativa da DoR.
 
 | Requisito | D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 | D9 | D10 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -248,9 +250,11 @@ Itens (na ordem da seção 13.4): D1 dados mínimos · D2 regras de negócio em 
 - **D4:** atendido em 26/10/2026: o protótipo das oito telas foi apresentado ao Makio e aprovado com ajustes ([ata de 26/10](../00-atas/index.md#ata-de-26102026), [vídeo, feedback e protótipo no Figma](../00-evidencias/index.md#avaliacao-do-prototipo-26102026)). Os ajustes pedidos entraram na versão 2 do protótipo.
 - **D3:** atendido. Em 26/10/2026, Makio aprovou no protótipo a restrição da gestão de usuários e categorias à Coordenação e pediu a tela do perfil Voluntário ([ata de 26/10](../00-atas/index.md#ata-de-26102026)); em 02/11/2026, testou em homologação os oito requisitos, inclusive o cadastro de usuários e a atribuição de perfil ([ata de 02/11](../00-atas/index.md#ata-de-02112026)). Os perfis do campo *Agentes* (e seu efeito no [RNF07](../08-requisitos/rnf.md#rnf07)) foram **confirmados pela coordenação (Daiane)**, conforme registrado na [seção 1.6](../01-visao-produto/index.md#16-mapa-de-stakeholders).
 - **D9:** atendido em 02/11/2026: Makio testou em homologação as funcionalidades dos oito requisitos e as validou sem ajustes novos ([ata de 02/11](../00-atas/index.md#ata-de-02112026)). Antes disso, só o consentimento (RF42) tinha decisão registrada. O aviso de doador duplicado (CA-RF08-05) foi validado no comportamento, mas tem defeito aberto (#47).
-- **D1:** os campos do cadastro de usuário (RF39) ainda não estão definidos na declaração nem nos critérios.
+- **D1 — RF39:** os campos mínimos não estavam explicitados na ficha no período registrado pela tabela. A declaração foi atualizada para informar nome completo, e-mail, senha inicial e perfil de acesso, campos exigidos pelo formulário e pela validação da implementação consultada no commit `9a2d000`. A correção resolve a lacuna documental atual, mas não comprova o atendimento do D1 antes do início da Sprint 6. O “?” da tabela preserva essa ausência de comprovação histórica.
 
-**Pendências que impedem a entrada dos requisitos da Sprint 7:** os critérios de aceitação foram escritos em 05/11 ([MUD-033](../14-historico/index.md#mud-033)), mas ainda precisam da confirmação do cliente (D9); falta protótipo validado; RF19 e RF20 têm texto pendente desde a ata de 28/09; e o consentimento (RF42) precisa estar pronto antes do cadastro de famílias e participantes (RF14, RF16).
+### Preparação dos requisitos da Sprint 7
+
+**Registro retrospectivo em 30/11/2026:** a equipe iniciou a implementação com entendimento dos requisitos e dos comportamentos esperados. A aplicação formal da DoR não foi registrada naquele momento, e a data efetiva de entrada de cada requisito no desenvolvimento não foi identificada. Este registro esclarece a preparação realizada e a lacuna de documentação, sem atribuir uma data de aprovação formal.
 
 ## 13.7 Como a situação é atualizada
 

@@ -91,7 +91,7 @@ A lista de espera segue a ordem de registro. Quando abre vaga ou as vagas aument
 
 ### RN15 {#rn15}
 
-A chamada só é aberta na data do encontro e lista apenas os inscritos na turma. Considera-se dentro do prazo ("mesmo dia") o período de até 24 horas após o término da atividade; em caso de queda ou instabilidade de conexão/sistema, o prazo pode ser estendido em mais 24 horas.
+A chamada lista apenas os participantes inscritos na turma e só pode ser aberta dentro do prazo permitido para o encontro. O prazo se encerra 24 horas após o término da atividade; em caso de queda ou instabilidade de conexão/sistema, pode ser estendido em mais 24 horas.
 
 *Origem:* [RF27](index.md#rf27)
 

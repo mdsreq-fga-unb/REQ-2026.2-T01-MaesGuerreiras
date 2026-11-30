@@ -450,3 +450,29 @@ export type SolicitacaoExclusaoResposta = {
   titularAvisadoEm: string | null
   etapas: Array<{ etapa: 'recebida' | 'em_analise' | 'atendida' | 'negada', data: string, justificativa: string | null }>
 }
+
+export type RelatorioFamiliasAtendidas = {
+  criterio: string
+  familias: Array<{
+    familiaId: string
+    nome: string
+    telefone: string
+    situacao: string
+    doacoes: number
+    presencas: number
+    primeiroAtendimento: string
+    ultimoAtendimento: string
+  }>
+}
+
+export type PainelIndicadores = {
+  inicio: string
+  fim: string
+  criterio: string
+  familiasAtendidas: number
+  atendimentos: number
+  participantesAtivos: number
+  itensRecebidos: Array<{ categoriaId: string, categoria: string, unidade: string, quantidade: number }>
+  itensDistribuidos: Array<{ categoriaId: string, categoria: string, unidade: string, quantidade: number }>
+  sinalizados: ParticipanteSinalizado[]
+}

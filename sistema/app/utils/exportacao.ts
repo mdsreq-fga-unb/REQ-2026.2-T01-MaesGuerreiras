@@ -1,5 +1,6 @@
 import type {
   ParticipanteSinalizado,
+  RelatorioFamiliasAtendidas,
   RelatorioDoacoesDistribuidas,
   RelatorioDoacoesRecebidas,
   RelatorioFrequenciaTurma,
@@ -102,5 +103,22 @@ export function tabelaSinalizados(sinalizados: ParticipanteSinalizado[], filtros
     filtros,
     colunas: ['Participante', 'Turma', 'Telefone da família', 'Faltas seguidas', 'Última falta'],
     linhas: sinalizados.map(s => [s.nome, s.atividade, s.telefone ?? 'Sem telefone', String(s.faltasSeguidas), formatarData(s.ultimaFalta)]),
+  }
+}
+
+export function tabelaFamiliasAtendidas(relatorio: RelatorioFamiliasAtendidas, filtros: FiltroAplicado[]): TabelaExportacao {
+  return {
+    titulo: 'Famílias atendidas',
+    filtros,
+    colunas: ['Responsável', 'Telefone', 'Situação', 'Doações recebidas', 'Presenças', 'Primeiro atendimento', 'Último atendimento'],
+    linhas: relatorio.familias.map(f => [
+      f.nome,
+      f.telefone,
+      f.situacao === 'inativa' ? 'Inativa' : 'Ativa',
+      String(f.doacoes),
+      String(f.presencas),
+      formatarData(f.primeiroAtendimento),
+      formatarData(f.ultimoAtendimento),
+    ]),
   }
 }

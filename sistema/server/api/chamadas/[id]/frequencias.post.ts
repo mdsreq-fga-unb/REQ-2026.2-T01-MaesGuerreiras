@@ -56,7 +56,7 @@ export default defineEventHandler(async (event) => {
 
   const { data: salvos, error: erroSalvar } = await cliente
     .from('frequencias')
-    .upsert(registrosParaSalvar, { onConflict: 'chamada_id,participante_id' })
+    .upsert(registrosParaSalvar, { onConflict: 'chamada_id,participante_id', ignoreDuplicates: true })
     .select()
 
   if (erroSalvar) {

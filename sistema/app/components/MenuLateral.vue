@@ -28,6 +28,7 @@ const secoes = computed<Secao[]>(() => {
         { rotulo: 'Famílias', para: '/painel/familias', soCoord: false },
         { rotulo: 'Participantes', para: '/painel/participantes', soCoord: false },
         { rotulo: 'Turmas', para: '/painel/turmas', soCoord: false },
+        { rotulo: 'Atividades', para: '/painel/atividades', soCoord: true },
         { rotulo: 'Chamada do dia', para: '/painel/chamada', soCoord: false },
         { rotulo: 'Frequência', para: '/painel/frequencia', soCoord: false },
       ],
@@ -40,12 +41,28 @@ const secoes = computed<Secao[]>(() => {
         { rotulo: 'Saldo de itens', para: '/painel/saldo', soCoord: false },
         { rotulo: 'Doadores', para: '/painel/doadores', soCoord: false },
         { rotulo: 'Categorias', para: '/painel/categorias', soCoord: true },
+        { rotulo: 'Itens necessários', para: '/painel/itens-necessarios', soCoord: true },
+      ],
+    },
+    {
+      titulo: 'Acompanhamento',
+      itens: [
+        { rotulo: 'Relatórios', para: '/painel/relatorios', soCoord: true },
+        { rotulo: 'Histórico de alterações', para: '/painel/historico', soCoord: true },
+      ],
+    },
+    {
+      titulo: 'Institucional',
+      itens: [
+        { rotulo: 'Conteúdo institucional', para: '/painel/conteudo-institucional', soCoord: true },
       ],
     },
     {
       titulo: 'Proteção de dados',
       itens: [
         { rotulo: 'Consentimentos', para: '/painel/consentimentos', soCoord: false },
+        { rotulo: 'Autorização de imagem', para: '/painel/autorizacao-imagem', soCoord: false },
+        { rotulo: 'Solicitações de exclusão', para: '/painel/solicitacoes-exclusao', soCoord: true },
         { rotulo: 'Usuários e perfis', para: '/painel/usuarios', soCoord: true },
       ],
     },
@@ -109,24 +126,22 @@ const secoes = computed<Secao[]>(() => {
                 <span>{{ item.rotulo }}</span>
                 <span
                   v-if="item.soCoord"
-                  class="menu__exclusivo"
-                >Coordenação</span>
+                  class="selo-coord"
+                >Coord.</span>
               </NuxtLink>
             </li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="menu__rodape">
-      <div class="menu__usuario">
-        <span
-          class="menu__avatar"
-          aria-hidden="true"
-        >{{ iniciais(email) }}</span>
-        <div class="menu__detalhes">
-          <span class="menu__papel">{{ ehCoord ? 'Coordenação' : 'Voluntário' }}</span>
-          <span class="menu__email">{{ email }}</span>
-        </div>
+    <div class="menu__usuario">
+      <span
+        class="menu__iniciais"
+        aria-hidden="true"
+      >{{ iniciais(email) }}</span>
+      <div class="menu__quem">
+        <span class="menu__email">{{ email }}</span>
+        <span class="menu__sub">{{ ehCoord ? 'Coordenação' : 'Voluntário' }}</span>
       </div>
       <button
         type="button"

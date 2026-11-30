@@ -3,6 +3,9 @@
 </p>
 
 <h3 align="center">📄 <a href="https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-MaesGuerreiras/">Documentação do produto e do projeto</a></h3>
+<h3 align="center">🧪 <a href="https://maes-guerreiras-homologacao.vercel.app/login">Sistema em homologação</a></h3>
+
+<p align="center"><sub>Ambiente de testes, só com dados fictícios até a liberação para uso real.</sub></p>
 
 <p align="center">
   Requisitos de Software · 2026.2 · Turma 01 · FCTE/UnB<br>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ChamadaResposta, TurmaResposta } from '~/types/contratos'
+import { novaChaveDeEnvio } from '~/utils/envio'
 import { campoDoErro, mensagemErro } from '~/utils/http'
 
 const { data: turmas } = await useFetch<TurmaResposta[]>('/api/turmas')
@@ -13,6 +14,8 @@ type InscritoChamada = ChamadaResposta['inscritos'][number]
 
 // Estados para justificativa e correção
 const participanteModal = ref<InscritoChamada | null>(null)
+// Justificar (RF29, RN16) e corrigir (RF30, RN17) são ações diferentes na mesma janela.
+const modoModal = ref<'justificar' | 'corrigir'>('justificar')
 const motivoJustificativa = ref('')
 const motivoCorrecao = ref('')
 const novaPresenca = ref(true)
@@ -21,6 +24,49 @@ const carregando = ref(false)
 const enviando = ref(false)
 const erro = ref('')
 const sucesso = ref('')
+
+const erroModal = ref('')
+
+type Marcacoes = Record<string, boolean | null>
+
+const envio = useEnvio()
+const doServidor = ref<Marcacoes>({})
+
+function rascunhoDa(chamadaId: string) {
+  return envio.rascunho<Marcacoes>(`chamada:${chamadaId}`)
+}
+
+function marcacoesAtuais(): Marcacoes {
+  return Object.fromEntries((chamadaAtiva.value?.inscritos ?? []).map(i => [i.participanteId, i.presente]))
+}
+
+function aplicarRascunho(dados: ChamadaResposta) {
+  doServidor.value = Object.fromEntries(dados.inscritos.map(i => [i.participanteId, i.presente]))
+  const salvo = rascunhoDa(dados.id).ler()
+  if (!salvo) return false
+  let recuperou = false
+  for (const inscrito of dados.inscritos) {
+    const marcado = salvo[inscrito.participanteId]
+    if (marcado !== undefined && marcado !== inscrito.presente) {
+      inscrito.presente = marcado
+      recuperou = true
+    }
+  }
+  if (!recuperou) rascunhoDa(dados.id).apagar()
+  return recuperou
+}
+
+watch(marcacoesAtuais, (atuais) => {
+  if (!chamadaAtiva.value) return
+  const rascunho = rascunhoDa(chamadaAtiva.value.id)
+  const alteradas = Object.fromEntries(Object.entries(atuais).filter(([id, presente]) => doServidor.value[id] !== presente))
+  if (Object.keys(alteradas).length) rascunho.gravar(alteradas)
+  else rascunho.apagar()
+}, { deep: true })
+
+watch(envio.enviados, () => {
+  if (chamadaAtiva.value) abrirOuBuscarChamada()
+})
 
 async function abrirOuBuscarChamada() {
   if (!turmaId.value) return
@@ -36,7 +82,9 @@ async function abrirOuBuscarChamada() {
         dataEncontro: dataHoje,
       },
     })
+    const recuperou = aplicarRascunho(dados)
     chamadaAtiva.value = dados
+    if (recuperou) sucesso.value = 'As marcações que ainda não tinham sido salvas foram recuperadas.'
   }
   catch (falha) {
     erro.value = mensagemErro(falha)
@@ -67,12 +115,21 @@ async function salvarFrequencias() {
         presente: Boolean(i.presente),
       }))
 
-    await $fetch(`/api/chamadas/${chamadaAtiva.value.id}/frequencias`, {
-      method: 'POST',
-      body: { registros },
+    const chamada = chamadaAtiva.value
+    const resultado = await envio.enviarOuGuardar({
+      chave: novaChaveDeEnvio(),
+      tipo: 'frequencias',
+      url: `/api/chamadas/${chamada.id}/frequencias`,
+      rotulo: `Chamada de ${chamada.turma?.atividade ?? 'turma'} em ${chamada.dataEncontro}`,
+      corpo: { registros },
     })
 
+    if (resultado.guardado) {
+      sucesso.value = 'Sem conexão: a chamada ficou guardada neste aparelho e será enviada quando a conexão voltar.'
+      return
+    }
     sucesso.value = 'Frequência registrada com sucesso (RNF01 concluído).'
+    rascunhoDa(chamada.id).apagar()
     await abrirOuBuscarChamada()
   }
   catch (falha) {
@@ -84,8 +141,10 @@ async function salvarFrequencias() {
 }
 
 function abrirJustificativa(inscrito: InscritoChamada) {
+  modoModal.value = 'justificar'
   participanteModal.value = inscrito
   motivoJustificativa.value = inscrito.motivoJustificativa || ''
+  erroModal.value = ''
 }
 
 async function salvarJustificativa() {
@@ -102,7 +161,8 @@ async function salvarJustificativa() {
     await abrirOuBuscarChamada()
   }
   catch (falha) {
-    erro.value = mensagemErro(falha)
+    // O aviso aparece dentro da janela, que continua aberta para a pessoa corrigir ou cancelar.
+    erroModal.value = mensagemErro(falha)
   }
   finally {
     enviando.value = false
@@ -110,9 +170,11 @@ async function salvarJustificativa() {
 }
 
 function abrirCorrecao(inscrito: InscritoChamada) {
+  modoModal.value = 'corrigir'
   participanteModal.value = inscrito
   novaPresenca.value = !inscrito.presente
   motivoCorrecao.value = ''
+  erroModal.value = ''
 }
 
 async function salvarCorrecao() {
@@ -134,10 +196,10 @@ async function salvarCorrecao() {
   catch (falha) {
     const campo = campoDoErro(falha)
     if (campo === 'motivoCorrecao') {
-      erro.value = 'A Coordenação deve informar o motivo da correção (CA-RF30-04).'
+      erroModal.value = 'A Coordenação deve informar o motivo da correção (CA-RF30-04).'
     }
     else {
-      erro.value = mensagemErro(falha)
+      erroModal.value = mensagemErro(falha)
     }
   }
   finally {
@@ -331,11 +393,19 @@ async function salvarCorrecao() {
       class="modal-fundo"
     >
       <div class="modal-cartao">
-        <h3>{{ motivoCorrecao !== undefined && sessao?.perfil === 'coordenacao' ? 'Corrigir frequência' : 'Justificar falta' }}</h3>
+        <h3>{{ modoModal === 'corrigir' ? 'Corrigir frequência' : 'Justificar falta' }}</h3>
         <p><strong>Participante:</strong> {{ participanteModal.nome }}</p>
 
         <div
-          v-if="participanteModal.presente !== false"
+          v-if="erroModal"
+          class="aviso aviso--erro"
+          role="alert"
+        >
+          {{ erroModal }}
+        </div>
+
+        <div
+          v-if="modoModal === 'corrigir'"
           class="campo"
         >
           <label>Nova situação:</label>
@@ -350,7 +420,7 @@ async function salvarCorrecao() {
         </div>
 
         <div
-          v-if="!participanteModal.justificada && participanteModal.presente === false"
+          v-if="modoModal === 'justificar'"
           class="campo"
         >
           <label for="m-just">Motivo da justificativa de falta (RN16) *:</label>
@@ -363,7 +433,7 @@ async function salvarCorrecao() {
         </div>
 
         <div
-          v-if="sessao?.perfil === 'coordenacao'"
+          v-if="modoModal === 'corrigir' && sessao?.perfil === 'coordenacao'"
           class="campo"
         >
           <label for="m-corr">Motivo da correção pela Coordenação (RN17 / CA-RF30-04) *:</label>
@@ -384,7 +454,7 @@ async function salvarCorrecao() {
             Cancelar
           </button>
           <button
-            v-if="participanteModal.presente === false && !participanteModal.justificada"
+            v-if="modoModal === 'justificar'"
             type="button"
             class="botao botao--primario"
             :disabled="enviando || !motivoJustificativa.trim()"

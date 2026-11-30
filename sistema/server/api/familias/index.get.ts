@@ -1,13 +1,15 @@
 import type { FamiliaResposta } from '~/types/contratos'
-import type { Database } from '~/types/database.types'
-
-type FamiliaLinha = Database['public']['Tables']['familias']['Row']
+import { filtroDeSituacaoFamilia } from '~/utils/familias'
 
 export default defineEventHandler(async (event): Promise<FamiliaResposta[]> => {
   const t0 = performance.now()
   await exigirOperacao(event, 'consultar_participante')
   const query = getQuery(event)
   const busca = typeof query.busca === 'string' ? query.busca.trim().toLowerCase() : ''
+  const situacao = filtroDeSituacaoFamilia(typeof query.situacao === 'string' ? query.situacao.trim() : query.situacao)
+  if (!situacao) {
+    throw falhaValidacao('situacao', 'A situação deve ser ativa, inativa ou todas.')
+  }
 
   const cliente = await dbUsuario(event)
   let consulta = cliente
@@ -15,6 +17,9 @@ export default defineEventHandler(async (event): Promise<FamiliaResposta[]> => {
     .select('*')
     .order('nome_responsavel', { ascending: true })
 
+  if (situacao !== 'todas') {
+    consulta = consulta.eq('situacao', situacao)
+  }
   if (busca) {
     consulta = consulta.ilike('nome_responsavel', `%${busca}%`)
   }
@@ -27,17 +32,5 @@ export default defineEventHandler(async (event): Promise<FamiliaResposta[]> => {
   const duracao = Math.round(performance.now() - t0)
   setHeader(event, 'Server-Timing', `busca;dur=${duracao}`)
 
-  return ((data || []) as FamiliaLinha[]).map(f => ({
-    id: f.id,
-    nomeResponsavel: f.nome_responsavel,
-    telefone: f.telefone,
-    logradouro: f.logradouro,
-    complemento: f.complemento,
-    cidade: f.cidade,
-    numeroMoradores: f.numero_moradores,
-    observacoes: f.observacoes,
-    situacao: f.situacao,
-    dataCadastro: f.data_cadastro,
-    titularConsentimentoId: f.titular_consentimento_id,
-  }))
+  return (data ?? []).map(familiaParaResposta)
 })

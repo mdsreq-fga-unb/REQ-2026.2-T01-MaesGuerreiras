@@ -1,4 +1,4 @@
-import type { Perfil } from '../utils/perfis'
+﻿import type { Perfil } from '../utils/perfis'
 import type { AutorizacaoImagemInformada, ConsentimentoInformado, PapelTitular } from '../utils/consentimentos'
 import type { TipoDoador, UnidadeMedida } from '../utils/doacoes'
 import type { DestinatarioTipo } from '../utils/destinacoes'
@@ -101,7 +101,7 @@ export type SaldoResposta = {
   saldo: number
 }
 
-// Sprint 7: RF10 Destinação
+// Sprint 7: RF10 DestinaÃ§Ã£o
 export type DestinacaoCorpo = {
   categoriaId: string
   quantidade: number
@@ -111,7 +111,7 @@ export type DestinacaoCorpo = {
   turmaId?: string | null
 }
 
-// Sprint 7: RF14 Famílias
+// Sprint 7: RF14 FamÃ­lias
 export type FamiliaCorpo = {
   nomeResponsavel: string
   telefone: string
@@ -121,6 +121,17 @@ export type FamiliaCorpo = {
   numeroMoradores?: number | null
   observacoes?: string | null
   titularConsentimentoId?: string | null
+  chaveEnvio?: string | null
+}
+
+export type FamiliaAtualizacaoCorpo = {
+  nomeResponsavel: string
+  telefone: string
+  logradouro: string
+  complemento?: string | null
+  cidade: string
+  numeroMoradores?: number | null
+  observacoes?: string | null
 }
 
 export type FamiliaResposta = {
@@ -144,6 +155,22 @@ export type ParticipanteCorpo = {
   telefone?: string | null
   observacoes?: string | null
   titularConsentimentoId?: string | null
+  chaveEnvio?: string | null
+}
+
+export type ParticipanteAtualizacaoCorpo = {
+  nome: string
+  dataNascimento: string
+  telefone?: string | null
+  observacoes?: string | null
+}
+
+export type InativacaoParticipanteResposta = {
+  id: string
+  situacao: 'inativo'
+  inativadoEm: string
+  turmasCanceladas: Array<{ id: string, atividade: string }>
+  filasRetiradas: number
 }
 
 export type VinculoFamiliarCorpo = {
@@ -168,7 +195,7 @@ export type ParticipanteResposta = {
   turmas?: Array<{ id: string, atividade: string }>
 }
 
-// Sprint 7: RF20, RF23 Turmas e Inscrições
+// Sprint 7: RF20, RF23 Turmas e InscriÃ§Ãµes
 export type TurmaCorpo = {
   atividade: string
   dataInicio: string
@@ -177,6 +204,8 @@ export type TurmaCorpo = {
   horario: string
   vagas: number
 }
+
+export type TurmaAtualizacaoCorpo = Omit<TurmaCorpo, 'atividade'>
 
 export type TurmaResposta = {
   id: string
@@ -187,6 +216,48 @@ export type TurmaResposta = {
   horario: string
   vagas: number
   totalInscritos: number
+  aguardando: number
+  encerradaEm: string | null
+  motivoEncerramento: string | null
+}
+
+export type AtividadeCorpo = {
+  titulo: string
+  tipo: string
+  data: string
+  horario: string
+  local: string
+  publico: string
+}
+
+export type AtividadeAtualizacaoCorpo = AtividadeCorpo
+
+export type AtividadePublicaResposta = {
+  id: string
+  titulo: string
+  tipo: string
+  data: string
+  horario: string
+  local: string
+  publico: string
+}
+export type AtividadeResposta = {
+  id: string
+  titulo: string
+  tipo: string
+  data: string
+  horario: string
+  local: string
+  publico: string
+  criadoPor: string
+  criadoEm: string
+  canceladaEm: string | null
+  canceladaPor: string | null
+}
+
+export type EncerramentoTurmaCorpo = {
+  data: string
+  motivo?: string | null
 }
 
 export type InscricaoCorpo = {
@@ -202,7 +273,35 @@ export type InscricaoResposta = {
   participante?: { id: string, nome: string }
 }
 
-// Sprint 7: RF27, RF28, RF29, RF30, RF31 Chamadas e Frequências
+export type CancelamentoCorpo = {
+  motivo: string
+  detalhe?: string | null
+}
+
+export type CancelamentoResposta = {
+  id: string
+  turmaId: string
+  participanteId: string
+  motivo: string
+  detalhe: string | null
+  canceladaEm: string
+  aguardando: number
+}
+
+export type ListaEsperaCorpo = {
+  participanteId: string
+}
+
+export type ListaEsperaResposta = {
+  id: string
+  turmaId: string
+  participanteId: string
+  posicao: number
+  registradoEm: string
+  participante?: { id: string, nome: string }
+}
+
+// Sprint 7: RF27, RF28, RF29, RF30, RF31 Chamadas e FrequÃªncias
 export type AbrirChamadaCorpo = {
   turmaId: string
   dataEncontro: string
@@ -251,7 +350,103 @@ export type FrequenciaHistoricoItemResposta = {
   dataEncontro: string
   presente: boolean
   justificada: boolean
+  motivoCorrecao: string | null
   motivoJustificativa: string | null
   registradoEm: string
   atualizadoEm: string
+}
+
+export type RelatorioDoacoesRecebidas = {
+  itens: Array<{
+    id: string
+    data: string
+    categoriaId: string
+    categoria: string
+    unidade: string
+    doadorId: string
+    doador: string
+    quantidade: number
+  }>
+  totais: Array<{ categoriaId: string, categoria: string, unidade: string, quantidade: number }>
+}
+
+export type RelatorioDoacoesDistribuidas = {
+  itens: Array<{
+    id: string
+    data: string
+    categoriaId: string
+    categoria: string
+    unidade: string
+    destinoTipo: 'familia' | 'turma'
+    destinoId: string
+    destino: string
+    quantidade: number
+  }>
+  totais: Array<{ categoriaId: string, categoria: string, unidade: string, quantidade: number }>
+}
+
+export type TipoHistorico = 'participante' | 'familia' | 'doador'
+
+export type AlteracaoHistorico = {
+  id: string
+  origem: 'cadastro' | 'frequencia'
+  campo: string
+  valorAnterior: string | null
+  valorNovo: string | null
+  motivo: string | null
+  contexto: string | null
+  autor: string
+  alteradoEm: string
+}
+
+export type RelatorioFrequenciaTurma = {
+  turma: { id: string, atividade: string }
+  encontros: Array<{ chamadaId: string, data: string }>
+  participantes: Array<{
+    id: string
+    nome: string
+    presencas: number
+    faltas: number
+    justificadas: number
+    registros: Record<string, 'presente' | 'falta' | 'justificada'>
+  }>
+}
+
+export type ParticipanteSinalizado = {
+  participanteId: string
+  nome: string
+  turmaId: string
+  atividade: string
+  telefone: string | null
+  faltasSeguidas: number
+  ultimaFalta: string
+}
+
+export type ItemNecessarioCorpo = {
+  categoriaId: string
+  quantidade?: number | null
+}
+
+export type ItemNecessarioResposta = {
+  id: string
+  categoriaId: string
+  categoria: string
+  unidade: string
+  quantidade: number | null
+  publicadoEm: string
+}
+
+export type SolicitacaoExclusaoResposta = {
+  id: string
+  tipoTitular: 'familia' | 'participante' | null
+  cadastroId: string | null
+  titularNome: string
+  motivo: string | null
+  recebidaEm: string
+  prazoResposta: string
+  etapa: 'recebida' | 'em_analise' | 'atendida' | 'negada'
+  etapaEm: string
+  justificativaNegativa: string | null
+  titularAvisadoEm: string | null
+  etapas: Array<{ etapa: 'recebida' | 'em_analise' | 'atendida' | 'negada', data: string, justificativa: string | null }>
 }

@@ -1,21 +1,24 @@
 <script setup lang="ts">
-import type { ConsentimentoResposta, FamiliaResposta, ParticipanteResposta, TurmaResposta } from '~/types/contratos'
+import type { ConsentimentoResposta, FamiliaResposta, InativacaoParticipanteResposta, ParticipanteResposta, TurmaResposta } from '~/types/contratos'
+import { novaChaveDeEnvio } from '~/utils/envio'
 import { campoDoErro, mensagemErro } from '~/utils/http'
 import { calcularIdade } from '~/utils/familias'
 
-const { data: participantes, error, refresh } = await useFetch<ParticipanteResposta[]>('/api/participantes')
+const { data: participantes, error, refresh } = await useFetch<ParticipanteResposta[]>('/api/participantes', { query: { situacao: 'todos' } })
 const { data: familias } = await useFetch<FamiliaResposta[]>('/api/familias')
 const { data: turmas } = await useFetch<TurmaResposta[]>('/api/turmas')
 const { data: consentimentos, error: erroConsentimentos } = await useFetch<ConsentimentoResposta[]>('/api/consentimentos')
+const { data: sessao } = await useFetch<{ perfil: string }>('/api/acesso/sessao')
+const ehCoord = computed(() => sessao.value?.perfil === 'coordenacao')
 
-const modo = ref<'lista' | 'novo' | 'vincular'>('lista')
+const modo = ref<'lista' | 'novo' | 'vincular' | 'editar'>('lista')
 const enviando = ref(false)
 
 // Filtros de busca (RF19)
 const filtroNome = ref('')
 const filtroFamilia = ref('')
 const filtroTurma = ref('')
-const filtroSituacao = ref('')
+const filtroSituacao = ref('ativo')
 
 // Cadastro (RF16)
 const nome = ref('')
@@ -30,9 +33,50 @@ const familiaIdSelecionada = ref('')
 const responsavelLegal = ref('')
 const motivoAusenciaResponsavel = ref('')
 
+const edicao = reactive({ nome: '', dataNascimento: '', telefone: '', observacoes: '' })
+
 const erroCampo = ref('')
 const aviso = ref('')
 const sucesso = ref('')
+
+type RascunhoParticipante = {
+  nome: string
+  dataNascimento: string
+  telefone: string
+  observacoes: string
+  titularConsentimentoId: string
+}
+
+const envio = useEnvio()
+const rascunho = envio.rascunho<RascunhoParticipante>('participante')
+
+function camposDoCadastro(): RascunhoParticipante {
+  return {
+    nome: nome.value,
+    dataNascimento: dataNascimento.value,
+    telefone: telefone.value,
+    observacoes: observacoes.value,
+    titularConsentimentoId: titularConsentimentoId.value,
+  }
+}
+
+onMounted(() => {
+  const salvo = rascunho.ler()
+  if (!salvo) return
+  nome.value = salvo.nome
+  dataNascimento.value = salvo.dataNascimento
+  telefone.value = salvo.telefone
+  observacoes.value = salvo.observacoes
+  titularConsentimentoId.value = salvo.titularConsentimentoId
+  modo.value = 'novo'
+  sucesso.value = 'O cadastro que estava sendo preenchido foi recuperado.'
+})
+
+watch(camposDoCadastro, (campos) => {
+  if (modo.value === 'novo') rascunho.gravar(campos)
+}, { deep: true })
+
+watch(envio.enviados, () => refresh())
 
 function abrirNovo() {
   modo.value = 'novo'
@@ -50,6 +94,17 @@ function abrirVincular(p: ParticipanteResposta) {
   aviso.value = ''
 }
 
+function abrirEditar(p: ParticipanteResposta) {
+  participanteSelecionado.value = p
+  edicao.nome = p.nome
+  edicao.dataNascimento = p.dataNascimento
+  edicao.telefone = p.telefone ?? ''
+  edicao.observacoes = p.observacoes ?? ''
+  modo.value = 'editar'
+  sucesso.value = ''
+  aviso.value = ''
+}
+
 function cancelar() {
   modo.value = 'lista'
   nome.value = ''
@@ -63,26 +118,35 @@ function cancelar() {
   motivoAusenciaResponsavel.value = ''
   erroCampo.value = ''
   aviso.value = ''
+  rascunho.apagar()
 }
 
 async function cadastrar() {
   erroCampo.value = ''
   aviso.value = ''
   enviando.value = true
+  const chave = novaChaveDeEnvio()
+  const nomeInformado = nome.value.trim()
   try {
-    await $fetch('/api/participantes', {
-      method: 'POST',
-      body: {
+    const resultado = await envio.enviarOuGuardar({
+      chave,
+      tipo: 'participante',
+      url: '/api/participantes',
+      rotulo: `Participante ${nomeInformado}`,
+      corpo: {
         nome: nome.value,
         dataNascimento: dataNascimento.value,
         telefone: telefone.value || null,
         observacoes: observacoes.value || null,
         titularConsentimentoId: titularConsentimentoId.value,
+        chaveEnvio: chave,
       },
     })
-    sucesso.value = `Participante "${nome.value.trim()}" cadastrado com sucesso.`
+    sucesso.value = resultado.guardado
+      ? `Sem conexão: o participante "${nomeInformado}" ficou guardado neste aparelho e será enviado quando a conexão voltar.`
+      : `Participante "${nomeInformado}" cadastrado com sucesso.`
     cancelar()
-    await refresh()
+    if (!resultado.guardado) await refresh()
   }
   catch (falha) {
     const campo = campoDoErro(falha)
@@ -92,6 +156,63 @@ async function cadastrar() {
     else {
       aviso.value = mensagemErro(falha)
     }
+  }
+  finally {
+    enviando.value = false
+  }
+}
+
+async function salvarEdicao() {
+  if (!participanteSelecionado.value) return
+  erroCampo.value = ''
+  aviso.value = ''
+  enviando.value = true
+  try {
+    await $fetch(`/api/participantes/${participanteSelecionado.value.id}`, {
+      method: 'PATCH',
+      body: {
+        nome: edicao.nome,
+        dataNascimento: edicao.dataNascimento,
+        telefone: edicao.telefone || null,
+        observacoes: edicao.observacoes || null,
+      },
+    })
+    sucesso.value = `Cadastro de "${edicao.nome.trim()}" atualizado.`
+    cancelar()
+    await refresh()
+  }
+  catch (falha) {
+    if (campoDoErro(falha)) erroCampo.value = mensagemErro(falha)
+    else aviso.value = mensagemErro(falha)
+  }
+  finally {
+    enviando.value = false
+  }
+}
+
+async function inativar(p: ParticipanteResposta) {
+  const turmasAtuais = p.turmas?.map(t => t.atividade).join(', ')
+  const consequencia = turmasAtuais
+    ? ` As inscrições em turmas em andamento (${turmasAtuais}) serão canceladas com o motivo "desligamento da associação".`
+    : ''
+  if (!window.confirm(`Inativar ${p.nome}? O cadastro sai das buscas padrão e o histórico é mantido.${consequencia}`)) return
+  sucesso.value = ''
+  aviso.value = ''
+  enviando.value = true
+  try {
+    const resultado = await $fetch<InativacaoParticipanteResposta>(`/api/participantes/${p.id}/inativar`, { method: 'POST' })
+    const partes = [`${p.nome} foi inativado.`]
+    if (resultado.turmasCanceladas.length) {
+      partes.push(`Inscrições canceladas: ${resultado.turmasCanceladas.map(t => t.atividade).join(', ')}.`)
+    }
+    if (resultado.filasRetiradas) {
+      partes.push(`Retirado de ${resultado.filasRetiradas} lista(s) de espera.`)
+    }
+    sucesso.value = partes.join(' ')
+    await refresh()
+  }
+  catch (falha) {
+    aviso.value = mensagemErro(falha)
   }
   finally {
     enviando.value = false
@@ -167,13 +288,13 @@ const ehMenor = computed(() => {
     <CabecalhoPagina
       v-if="modo !== 'lista'"
       :voltar="'Participantes'"
-      :titulo="modo === 'novo' ? 'Cadastrar participante' : 'Vínculo familiar e responsável legal'"
+      :titulo="modo === 'novo' ? 'Cadastrar participante' : modo === 'editar' ? 'Atualizar participante' : 'Vínculo familiar e responsável legal'"
       @voltar="cancelar"
     />
     <CabecalhoPagina
       v-else
       titulo="Participantes atendidos"
-      descricao="Cadastro, vínculo e busca de participantes (RF16, RF18, RF19)"
+      descricao="Cadastro, atualização, vínculo e busca de participantes (RF16 a RF19)"
     >
       <template #acoes>
         <button
@@ -301,6 +422,79 @@ const ehMenor = computed(() => {
             :disabled="enviando || titularesComConsentimento.length === 0"
           >
             {{ enviando ? 'Salvando...' : 'Salvar participante' }}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div
+      v-else-if="modo === 'editar' && participanteSelecionado"
+      class="cartao"
+    >
+      <form
+        class="formulario"
+        @submit.prevent="salvarEdicao"
+      >
+        <div class="campo">
+          <label for="e-nome">Nome completo *</label>
+          <input
+            id="e-nome"
+            v-model="edicao.nome"
+            type="text"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="e-nasc">Data de nascimento *</label>
+          <input
+            id="e-nasc"
+            v-model="edicao.dataNascimento"
+            type="date"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="e-tel">Telefone (opcional)</label>
+          <input
+            id="e-tel"
+            v-model="edicao.telefone"
+            type="tel"
+            placeholder="(61) 99999-9999"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="e-obs">Observações (opcional)</label>
+          <textarea
+            id="e-obs"
+            v-model="edicao.observacoes"
+            rows="3"
+          />
+        </div>
+
+        <p
+          v-if="erroCampo"
+          class="campo__erro"
+        >
+          {{ erroCampo }}
+        </p>
+
+        <div class="formulario__acoes">
+          <button
+            type="button"
+            class="botao botao--secundario"
+            @click="cancelar"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="botao botao--primario"
+            :disabled="enviando"
+          >
+            {{ enviando ? 'Salvando...' : 'Salvar alterações' }}
           </button>
         </div>
       </form>
@@ -446,14 +640,14 @@ const ehMenor = computed(() => {
             id="b-situacao"
             v-model="filtroSituacao"
           >
-            <option value="">
-              Todas as situações
-            </option>
             <option value="ativo">
-              Ativo
+              Ativos
             </option>
             <option value="inativo">
-              Inativo
+              Inativos
+            </option>
+            <option value="">
+              Todas as situações
             </option>
           </select>
         </div>
@@ -492,7 +686,13 @@ const ehMenor = computed(() => {
             v-for="p in participantesFiltrados"
             :key="p.id"
           >
-            <td><strong>{{ p.nome }}</strong></td>
+            <td>
+              <strong>{{ p.nome }}</strong>
+              <span
+                v-if="p.situacao === 'inativo'"
+                class="etiqueta"
+              > Inativo</span>
+            </td>
             <td>{{ p.dataNascimento }} ({{ calcularIdade(p.dataNascimento) }} anos)</td>
             <td>
               <span v-if="p.familia">{{ p.familia.nomeResponsavel }}</span>
@@ -524,13 +724,38 @@ const ehMenor = computed(() => {
               >Nenhuma</span>
             </td>
             <td>
-              <button
-                type="button"
-                class="botao botao--pequeno botao--secundario"
-                @click="abrirVincular(p)"
+              <div
+                v-if="p.situacao === 'ativo'"
+                class="acoes-linha"
               >
-                Vincular família
-              </button>
+                <button
+                  type="button"
+                  class="botao botao--pequeno botao--secundario"
+                  @click="abrirEditar(p)"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="botao botao--pequeno botao--secundario"
+                  @click="abrirVincular(p)"
+                >
+                  Vincular família
+                </button>
+                <button
+                  v-if="ehCoord"
+                  type="button"
+                  class="botao botao--pequeno botao--perigo"
+                  :disabled="enviando"
+                  @click="inativar(p)"
+                >
+                  Inativar
+                </button>
+              </div>
+              <span
+                v-else
+                class="texto-apagado"
+              >Histórico mantido</span>
             </td>
           </tr>
         </tbody>
@@ -562,6 +787,11 @@ const ehMenor = computed(() => {
 .texto-apagado {
   color: var(--cor-mutada, #666);
   font-size: 0.9rem;
+}
+.acoes-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 .etiqueta--azul {
   background: var(--cor-primaria-fundo, #e8f0fe);

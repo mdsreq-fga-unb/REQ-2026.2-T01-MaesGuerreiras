@@ -73,7 +73,7 @@ Encerrar uma turma antes do fim do período exige motivo.
 
 ### RN12 {#rn12}
 
-Só participante ativo é inscrito, e só em turma com vaga. Sem vaga, a inscrição é recusada e o sistema informa que a turma está cheia (RF23); o encaminhamento à lista de espera é oferecido a partir do RF25.
+Só participante ativo é inscrito, e só em turma com vaga. Sem vaga, a inscrição é recusada e o sistema informa que a turma está cheia (RF23); o encaminhamento à lista de espera é oferecido a partir do RF25. Não é permitida a duplicidade de inscrição do mesmo participante na mesma turma: uma segunda tentativa é negada sem afetar a inscrição original.
 
 *Origem:* [RF23](index.md#rf23), [RF25](index.md#rf25)
 
@@ -91,31 +91,31 @@ A lista de espera segue a ordem de registro. Quando abre vaga ou as vagas aument
 
 ### RN15 {#rn15}
 
-A chamada só é aberta na data do encontro e lista apenas os inscritos na turma.
+A chamada só é aberta na data do encontro e lista apenas os inscritos na turma. Considera-se dentro do prazo ("mesmo dia") o período de até 24 horas após o término da atividade; em caso de queda ou instabilidade de conexão/sistema, o prazo pode ser estendido em mais 24 horas.
 
 *Origem:* [RF27](index.md#rf27)
 
 ### RN16 {#rn16}
 
-Falta com motivo informado vira falta justificada e não conta para o limite.
+Falta com motivo informado vira falta justificada e não conta para o limite. A justificativa pode ser registrada pelo Voluntário ou pela Coordenação em qualquer dia, não só no dia do encontro. Normalmente quem recebe o atestado e justifica é a educadora voluntária.
 
-*Origem:* [RF29](index.md#rf29)
+*Origem:* [RF29](index.md#rf29); validação 28/11
 
 ### RN17 {#rn17}
 
-A Educadora (Voluntário) só corrige a chamada que fez, até o fim do mesmo dia. Depois, só a Coordenação corrige, com motivo. O registro anterior é sempre preservado.
+A Educadora (Voluntário) só corrige a chamada que fez, dentro do prazo de "mesmo dia" — definido como até 24 horas após o término da atividade (podendo ser estendido por mais 24 horas em caso de queda ou instabilidade de conexão/sistema). Depois desse prazo, só a Coordenação corrige, com motivo. O registro anterior é sempre preservado.
 
-*Origem:* [RF30](index.md#rf30); validação 28/09
+*Origem:* [RF30](index.md#rf30); validação 28/09 e 28/11
 
 ### RN18 {#rn18}
 
-O participante é sinalizado ao atingir 3 faltas seguidas sem justificativa. O limite é definido pela Coordenação.
+O participante é sinalizado ao atingir 3 faltas seguidas sem justificativa. O limite é definido pela Coordenação. Caso alguma dessas faltas seja posteriormente justificada ([RF29](index.md#rf29)) ou corrigida ([RF30](index.md#rf30)), interrompendo a sequência de 3 faltas seguidas não justificadas, a sinalização é removida do painel.
 
-*Origem:* [RF32](index.md#rf32); validação 28/09
+*Origem:* [RF32](index.md#rf32); validação 28/09 e 28/11
 
 ### RN19 {#rn19}
 
-O consentimento é registrado separadamente para quatro finalidades (cadastro e atendimento, frequência, contato com a família, relatórios a apoiadores), cada uma com data. No mesmo fluxo, registra-se a autorização ou recusa de imagem, com meios e data. Dados reais só entram depois do consentimento.
+O consentimento é registrado separadamente para quatro finalidades (cadastro e atendimento, frequência, contato com a família, relatórios a apoiadores), cada uma com data, vinculado à identificação mínima do titular ou responsável legal no próprio ato do termo, sem exigir o cadastro completo prévio no [RF14](index.md#rf14) ou [RF16](index.md#rf16). No mesmo fluxo, registra-se a autorização ou recusa de imagem, com meios e data. Dados reais só entram depois do consentimento.
 
 *Origem:* [RF42](index.md#rf42); validação 28/09; seção 9
 
@@ -127,6 +127,6 @@ A primeira conta de Coordenação é criada pela equipe na implantação; as dem
 
 ### RN21 {#rn21}
 
-No cadastro de doador, são obrigatórios o nome e pelo menos um meio de contato (telefone ou e-mail). Para organizações, o nome da organização substitui o nome da pessoa. Doações anônimas podem ser registradas sem cadastro de doador, a confirmar com a coordenação.
+No cadastro de doador, são obrigatórios o nome e pelo menos um meio de contato (telefone ou e-mail). Para organizações, o nome da organização substitui o nome da pessoa. Doações anônimas são aceitas apenas para pequenas doações, sendo registradas sem cadastro de doador (identificadas como "Doador anônimo" no recebimento e somadas normalmente ao saldo por categoria); doações de maior porte continuam exigindo a identificação do doador.
 
-*Origem:* [RF08](index.md#rf08)
+*Origem:* [RF08](index.md#rf08), [RF09](index.md#rf09); decisão 28/11

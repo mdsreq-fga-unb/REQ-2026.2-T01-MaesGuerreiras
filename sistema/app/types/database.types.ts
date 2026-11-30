@@ -40,6 +40,48 @@ export type Database = {
         }
         Relationships: []
       }
+      atividades: {
+        Row: {
+          criado_em: string
+          criado_por: string
+          cancelada_em: string | null
+          cancelada_por: string | null
+          data: string
+          horario: string
+          id: string
+          local: string
+          publico: string
+          tipo: string
+          titulo: string
+        }
+        Insert: {
+          criado_em?: string
+          criado_por: string
+          cancelada_em?: string | null
+          cancelada_por?: string | null
+          data: string
+          horario: string
+          id?: string
+          local: string
+          publico: string
+          tipo: string
+          titulo: string
+        }
+        Update: {
+          criado_em?: string
+          criado_por?: string
+          cancelada_em?: string | null
+          cancelada_por?: string | null
+          data?: string
+          horario?: string
+          id?: string
+          local?: string
+          publico?: string
+          tipo?: string
+          titulo?: string
+        }
+        Relationships: []
+      }
       categorias_item: {
         Row: {
           criado_em: string
@@ -88,6 +130,36 @@ export type Database = {
           registrado_em?: string
           registrado_por?: string
           titular_id?: string
+        }
+        Relationships: []
+      }
+      conteudo_institucional: {
+        Row: {
+          atualizado_em: string
+          atualizado_por: string
+          contatos: Json
+          endereco: string
+          historico: string
+          id: string
+          missao: string
+        }
+        Insert: {
+          atualizado_em?: string
+          atualizado_por: string
+          contatos?: Json
+          endereco: string
+          historico: string
+          id?: string
+          missao: string
+        }
+        Update: {
+          atualizado_em?: string
+          atualizado_por?: string
+          contatos?: Json
+          endereco?: string
+          historico?: string
+          id?: string
+          missao?: string
         }
         Relationships: []
       }
@@ -235,6 +307,84 @@ export type Database = {
         }
         Relationships: []
       }
+      solicitacoes_exclusao: {
+        Row: {
+          atualizada_em: string
+          etapa: string
+          etapa_em: string
+          familia_id: string | null
+          id: string
+          justificativa_negativa: string | null
+          motivo: string | null
+          participante_id: string | null
+          recebida_em: string
+          registrada_em: string
+          registrada_por: string
+          titular_avisado_em: string | null
+          titular_nome: string
+        }
+        Insert: {
+          atualizada_em?: string
+          etapa?: string
+          etapa_em?: string
+          familia_id?: string | null
+          id?: string
+          justificativa_negativa?: string | null
+          motivo?: string | null
+          participante_id?: string | null
+          recebida_em: string
+          registrada_em?: string
+          registrada_por: string
+          titular_avisado_em?: string | null
+          titular_nome?: string
+        }
+        Update: {
+          atualizada_em?: string
+          etapa?: string
+          etapa_em?: string
+          familia_id?: string | null
+          id?: string
+          justificativa_negativa?: string | null
+          motivo?: string | null
+          participante_id?: string | null
+          recebida_em?: string
+          registrada_em?: string
+          registrada_por?: string
+          titular_avisado_em?: string | null
+          titular_nome?: string
+        }
+        Relationships: []
+      }
+      solicitacoes_exclusao_etapas: {
+        Row: {
+          data: string
+          etapa: string
+          id: string
+          justificativa: string | null
+          registrada_em: string
+          registrada_por: string
+          solicitacao_id: string
+        }
+        Insert: {
+          data: string
+          etapa: string
+          id?: string
+          justificativa?: string | null
+          registrada_em?: string
+          registrada_por: string
+          solicitacao_id: string
+        }
+        Update: {
+          data?: string
+          etapa?: string
+          id?: string
+          justificativa?: string | null
+          registrada_em?: string
+          registrada_por?: string
+          solicitacao_id?: string
+        }
+        Relationships: []
+      }
       titulares_consentimento: {
         Row: {
           criado_em: string
@@ -266,12 +416,15 @@ export type Database = {
       familias: {
         Row: {
           atualizado_em: string
+          chave_envio: string | null
           cidade: string
           complemento: string | null
           criado_em: string
           criado_por: string
           data_cadastro: string
           id: string
+          inativada_em: string | null
+          inativada_por: string | null
           logradouro: string
           nome_responsavel: string
           numero_moradores: number | null
@@ -282,12 +435,15 @@ export type Database = {
         }
         Insert: {
           atualizado_em?: string
+          chave_envio?: string | null
           cidade: string
           complemento?: string | null
           criado_em?: string
           criado_por: string
           data_cadastro?: string
           id?: string
+          inativada_em?: string | null
+          inativada_por?: string | null
           logradouro: string
           nome_responsavel: string
           numero_moradores?: number | null
@@ -298,12 +454,15 @@ export type Database = {
         }
         Update: {
           atualizado_em?: string
+          chave_envio?: string | null
           cidade?: string
           complemento?: string | null
           criado_em?: string
           criado_por?: string
           data_cadastro?: string
           id?: string
+          inativada_em?: string | null
+          inativada_por?: string | null
           logradouro?: string
           nome_responsavel?: string
           numero_moradores?: number | null
@@ -314,15 +473,48 @@ export type Database = {
         }
         Relationships: []
       }
+      familias_alteracoes: {
+        Row: {
+          alterado_em: string
+          autor_id: string
+          campo: string
+          familia_id: string
+          id: string
+          valor_anterior: string | null
+          valor_novo: string | null
+        }
+        Insert: {
+          alterado_em?: string
+          autor_id: string
+          campo: string
+          familia_id: string
+          id?: string
+          valor_anterior?: string | null
+          valor_novo?: string | null
+        }
+        Update: {
+          alterado_em?: string
+          autor_id?: string
+          campo?: string
+          familia_id?: string
+          id?: string
+          valor_anterior?: string | null
+          valor_novo?: string | null
+        }
+        Relationships: []
+      }
       participantes: {
         Row: {
           atualizado_em: string
+          chave_envio: string | null
           criado_em: string
           criado_por: string
           data_cadastro: string
           data_nascimento: string
           familia_id: string | null
           id: string
+          inativado_em: string | null
+          inativado_por: string | null
           motivo_ausencia_responsavel: string | null
           nome: string
           observacoes: string | null
@@ -333,12 +525,15 @@ export type Database = {
         }
         Insert: {
           atualizado_em?: string
+          chave_envio?: string | null
           criado_em?: string
           criado_por: string
           data_cadastro?: string
           data_nascimento: string
           familia_id?: string | null
           id?: string
+          inativado_em?: string | null
+          inativado_por?: string | null
           motivo_ausencia_responsavel?: string | null
           nome: string
           observacoes?: string | null
@@ -349,12 +544,15 @@ export type Database = {
         }
         Update: {
           atualizado_em?: string
+          chave_envio?: string | null
           criado_em?: string
           criado_por?: string
           data_cadastro?: string
           data_nascimento?: string
           familia_id?: string | null
           id?: string
+          inativado_em?: string | null
+          inativado_por?: string | null
           motivo_ausencia_responsavel?: string | null
           nome?: string
           observacoes?: string | null
@@ -362,6 +560,36 @@ export type Database = {
           situacao?: string
           telefone?: string | null
           titular_consentimento_id?: string | null
+        }
+        Relationships: []
+      }
+      participantes_alteracoes: {
+        Row: {
+          alterado_em: string
+          autor_id: string
+          campo: string
+          id: string
+          participante_id: string
+          valor_anterior: string | null
+          valor_novo: string | null
+        }
+        Insert: {
+          alterado_em?: string
+          autor_id: string
+          campo: string
+          id?: string
+          participante_id: string
+          valor_anterior?: string | null
+          valor_novo?: string | null
+        }
+        Update: {
+          alterado_em?: string
+          autor_id?: string
+          campo?: string
+          id?: string
+          participante_id?: string
+          valor_anterior?: string | null
+          valor_novo?: string | null
         }
         Relationships: []
       }
@@ -374,8 +602,12 @@ export type Database = {
           data_inicio: string
           data_termino: string
           dias_semana: string[]
+          encerrada_em: string | null
+          encerrada_por: string | null
+          encerramento_registrado_em: string | null
           horario: string
           id: string
+          motivo_encerramento: string | null
           vagas: number
         }
         Insert: {
@@ -386,8 +618,12 @@ export type Database = {
           data_inicio: string
           data_termino: string
           dias_semana?: string[]
+          encerrada_em?: string | null
+          encerrada_por?: string | null
+          encerramento_registrado_em?: string | null
           horario: string
           id?: string
+          motivo_encerramento?: string | null
           vagas: number
         }
         Update: {
@@ -398,40 +634,117 @@ export type Database = {
           data_inicio?: string
           data_termino?: string
           dias_semana?: string[]
+          encerrada_em?: string | null
+          encerrada_por?: string | null
+          encerramento_registrado_em?: string | null
           horario?: string
           id?: string
+          motivo_encerramento?: string | null
           vagas?: number
         }
         Relationships: []
       }
       inscricoes: {
         Row: {
+          cancelada_em: string | null
+          cancelada_por: string | null
           criado_em: string
           criado_por: string
           data_inscricao: string
           id: string
           motivo_cancelamento: string | null
+          motivo_detalhe: string | null
           participante_id: string
           situacao: string
           turma_id: string
         }
         Insert: {
+          cancelada_em?: string | null
+          cancelada_por?: string | null
           criado_em?: string
           criado_por: string
           data_inscricao?: string
           id?: string
           motivo_cancelamento?: string | null
+          motivo_detalhe?: string | null
           participante_id: string
           situacao?: string
           turma_id: string
         }
         Update: {
+          cancelada_em?: string | null
+          cancelada_por?: string | null
           criado_em?: string
           criado_por?: string
           data_inscricao?: string
           id?: string
           motivo_cancelamento?: string | null
+          motivo_detalhe?: string | null
           participante_id?: string
+          situacao?: string
+          turma_id?: string
+        }
+        Relationships: []
+      }
+      itens_necessarios: {
+        Row: {
+          categoria_id: string
+          id: string
+          publicado_em: string
+          publicado_por: string
+          quantidade: number | null
+          removido_em: string | null
+          removido_por: string | null
+        }
+        Insert: {
+          categoria_id: string
+          id?: string
+          publicado_em?: string
+          publicado_por: string
+          quantidade?: number | null
+          removido_em?: string | null
+          removido_por?: string | null
+        }
+        Update: {
+          categoria_id?: string
+          id?: string
+          publicado_em?: string
+          publicado_por?: string
+          quantidade?: number | null
+          removido_em?: string | null
+          removido_por?: string | null
+        }
+        Relationships: []
+      }
+      lista_espera: {
+        Row: {
+          encerrado_em: string | null
+          encerrado_por: string | null
+          id: string
+          ordem: number
+          participante_id: string
+          registrado_em: string
+          registrado_por: string
+          situacao: string
+          turma_id: string
+        }
+        Insert: {
+          encerrado_em?: string | null
+          encerrado_por?: string | null
+          id?: string
+          participante_id: string
+          registrado_em?: string
+          registrado_por: string
+          situacao?: string
+          turma_id: string
+        }
+        Update: {
+          encerrado_em?: string | null
+          encerrado_por?: string | null
+          id?: string
+          participante_id?: string
+          registrado_em?: string
+          registrado_por?: string
           situacao?: string
           turma_id?: string
         }

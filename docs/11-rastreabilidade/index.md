@@ -30,7 +30,7 @@ Problema (1.4)
 | Requisito → RNF | RF e RNF | Ficha do RF, campo *Condições* (os gerais valem para todos) | Que qualidade ele precisa ter? |
 | Requisito → regra | RF e RN | Ficha do RF, campo *Condições* | Que regra condiciona o comportamento? |
 | Requisito → critério | RF e CA | Dentro da ficha, campo *Critérios* | Como saber se está pronto e aceito? |
-| Requisito → requisito | Dependência | Ficha do RF, campo *Condições*: *Depende de* (escrito pela equipe) e *Necessário para* (gerado a partir dos *Depende de*) | O que precisa vir antes? O que é afetado se este mudar? |
+| Requisito → requisito | Dependência | Ficha do RF, campo *Condições*: *Depende de* (escrito pela equipe; dependências condicionais a um cenário alternativo são indicadas entre parênteses, como `RF10 → RF20` na R2) e *Necessário para* (gerado a partir dos *Depende de*) | O que precisa vir antes? O que é afetado se este mudar? |
 | Requisito → entrega | RF, MVP, release e sprint | Ficha do RF, campo *Entrega* | Quando entra? |
 | Decisão → requisito | Ata ou refinamento e RF | Linha do [Histórico](../14-historico/index.md) (código `MUD-…`, fonte) e nota na *Evolução* da ficha, com link para essa linha | Por que mudou? |
 | Critério → evidência | CA e teste ou validação | [DoD](../13-dor-dod/index.md) e [Evidências](../00-evidencias/index.md) | Como sabemos que foi cumprido? |
@@ -71,10 +71,10 @@ Da característica ao requisito, use o filtro do catálogo:
 | Que problema resolve? | Doações anotadas em cadernos e nem sempre registradas | Tabela 11.3 |
 | Que objetivo e característica? | OE2 · CP2 – Registro de doações de itens | Ficha do [RF09](../08-requisitos/index.md#rf09), *Origem* |
 | O que declara? | Permitir que Voluntário ou Coordenação registrem a entrada de itens doados | Ficha, *Declaração vigente* |
-| O que condiciona? | RNF01 (até três passos), RNF07 (proteção dos dados do doador), RNF19 (histórico de alterações), RN02 (unidade da categoria) | Ficha, *Condições* |
+| O que condiciona? | RNF01 (até três passos), RNF07 (proteção dos dados do doador), RNF19 (histórico de alterações), RN02 (unidade da categoria), RN21 (pequenas doações anônimas) | Ficha, *Condições* |
 | Como se avalia? | CA-RF09-01 a CA-RF09-06 | Ficha, *Critérios* |
 | Quando entra? | MVP, release R1, Sprint 6 | Ficha, *Entrega* |
-| Como se comprova? | **Evidência prevista** (o RF09 ainda está em andamento): teste automatizado no CI e teste com uma voluntária, sem ajuda | [DoD, exemplo 13.5](../13-dor-dod/index.md#135-exemplo-de-aplicacao-rf09-registrar-doacao-recebida) |
+| Como se comprova? | Teste automatizado no CI (`doacoes.test.ts`), medição de 1 passo (RNF01) e validação com Makio em homologação (02/11) | Ficha, *Evidência obtida* e [DoD, exemplo 13.5](../13-dor-dod/index.md#135-exemplo-de-aplicacao-rf09-registrar-doacao-recebida) |
 
 ## 11.5 Quando revisar os vínculos
 

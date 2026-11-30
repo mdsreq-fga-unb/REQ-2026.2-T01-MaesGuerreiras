@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { pode } from '../app/utils/permissoes'
 import {
+  dataHojeBrasilia,
+  diaSemanaDaData,
   validarAberturaChamada,
   validarCorrecaoFrequencia,
+  validarFaltaParaJustificar,
   validarJustificativaFalta,
   validarRegistroFrequencia,
 } from '../app/utils/frequencias'
@@ -15,20 +18,42 @@ describe('RF27 abertura de chamada', () => {
     expect(pode('abrir_chamada', 'coordenacao')).toBe(true)
   })
 
-  it('aceita abertura na data do encontro (CA-RF27-01 / RN15)', () => {
+  it('aceita abertura em dia cadastrado para a turma (CA-RF27-01 / RN15)', () => {
     expect(validarAberturaChamada({
       turmaId: 't-1',
       dataEncontro: hoje,
-    }, hoje)).toBeNull()
+    }, hoje, ['segunda', 'quarta'])).toBeNull()
   })
 
-  it('recusa abertura fora da data do encontro (CA-RF27-03 / RN15)', () => {
+  it('recusa abertura em dia não cadastrado para a turma (CA-RF27-03 / RN15)', () => {
+    const recusa = validarAberturaChamada({
+      turmaId: 't-1',
+      dataEncontro: hoje,
+    }, hoje, ['terca', 'quinta'])
+
+    expect(recusa?.campo).toBe('dataEncontro')
+    expect(recusa?.mensagem).toContain('dia de encontro')
+  })
+
+  it('recusa abertura fora da data atual (CA-RF27-03 / RN15)', () => {
     const recusa = validarAberturaChamada({
       turmaId: 't-1',
       dataEncontro: '2026-11-08',
-    }, hoje)
+    }, hoje, ['segunda', 'quarta'])
+
     expect(recusa?.campo).toBe('dataEncontro')
     expect(recusa?.mensagem).toContain('data do encontro')
+  })
+
+  it('identifica corretamente o dia da semana da data informada', () => {
+    expect(diaSemanaDaData('2026-11-09')).toBe('segunda')
+    expect(diaSemanaDaData('2026-11-11')).toBe('quarta')
+    expect(diaSemanaDaData('2026-11-14')).toBe('sabado')
+  })
+
+  it('calcula a data atual considerando o fuso de Brasília', () => {
+    // 02:00 UTC de 29/11 ainda corresponde a 28/11 em Brasília.
+    expect(dataHojeBrasilia(new Date('2026-11-29T02:00:00Z'))).toBe('2026-11-28')
   })
 })
 
@@ -79,6 +104,16 @@ describe('RF29 justificativa de falta', () => {
     expect(validarJustificativaFalta(null)?.campo).toBe('motivo')
     expect(validarJustificativaFalta({ motivo: '' })?.campo).toBe('motivo')
     expect(validarJustificativaFalta({ motivo: '   ' })?.campo).toBe('motivo')
+  })
+
+  it('aceita justificar uma falta ainda não justificada (RN16, #135)', () => {
+    expect(validarFaltaParaJustificar({ presente: false, justificada: false })).toBeNull()
+  })
+
+  it('recusa justificar presença ou falta já justificada, sem virar presença (CA-RF29-02)', () => {
+    expect(validarFaltaParaJustificar({ presente: true, justificada: false })?.campo).toBe('frequencia')
+    expect(validarFaltaParaJustificar({ presente: false, justificada: true })?.campo).toBe('frequencia')
+    expect(validarFaltaParaJustificar(null)?.campo).toBe('frequencia')
   })
 })
 

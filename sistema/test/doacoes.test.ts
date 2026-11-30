@@ -81,6 +81,40 @@ describe('RF08 doadores', () => {
     const existente = [{ nome: 'Ana', telefone: '', email: null }]
     expect(doadorDuplicado({ nome: 'Ana', telefone: '---', email: '' }, existente)).toBe(false)
   })
+
+  it('rejeita nome curto, telefone inválido e e-mail inválido', () => {
+    expect(validarDoador({
+      nome: 'A',
+      tipo: 'pessoa',
+      email: 'ana@exemplo.com',
+    })?.campo).toBe('nome')
+
+    expect(validarDoador({
+      nome: 'Ana',
+      tipo: 'pessoa',
+      telefone: '1',
+    })?.campo).toBe('telefone')
+
+    expect(validarDoador({
+      nome: 'Ana',
+      tipo: 'pessoa',
+      email: 'dada@s',
+    })?.campo).toBe('email')
+  })
+
+  it('aceita telefone com máscara ou e-mail válido', () => {
+    expect(validarDoador({
+      nome: 'Ana',
+      tipo: 'pessoa',
+      telefone: '(61) 99999-9999',
+    })).toBeNull()
+
+    expect(validarDoador({
+      nome: 'Ana',
+      tipo: 'pessoa',
+      email: 'ana@exemplo.com',
+    })).toBeNull()
+  })
 })
 
 describe('RF09 recebimento e RF12 saldo', () => {
@@ -155,6 +189,29 @@ describe('RF09 recebimento e RF12 saldo', () => {
     expect(recusa.erro?.mensagem).toContain('2')
     expect(recusa.movimentacoes).toEqual(atuais)
     expect(calcularSaldos([alimento], recusa.movimentacoes)[0].saldo).toBe(2)
+  })
+
+  it('aceita recebimento hoje ou no passado, mas rejeita data futura', () => {
+    const recebimento = {
+      categoriaId: 'cat-1',
+      quantidade: 2,
+      doadorId: 'doa-1',
+    }
+
+    expect(validarRecebimento({
+      ...recebimento,
+      data: '2026-11-29',
+    }, '2026-11-29')).toBeNull()
+
+    expect(validarRecebimento({
+      ...recebimento,
+      data: '2026-11-28',
+    }, '2026-11-29')).toBeNull()
+
+    expect(validarRecebimento({
+      ...recebimento,
+      data: '2026-11-30',
+    }, '2026-11-29')?.campo).toBe('data')
   })
 })
 

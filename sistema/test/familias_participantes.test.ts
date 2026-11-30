@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import {
   calcularIdade,
   ehSituacaoParticipante,
+  falhaDoCadastro,
+  filtroDeSituacao,
+  filtroDeSituacaoFamilia,
   validarFamilia,
   validarParticipante,
   validarVinculoFamiliar,
@@ -168,5 +171,69 @@ describe('RF18 vínculo familiar e responsável legal', () => {
       participanteId: 'p-2',
       familiaId: 'f-1',
     }, '2000-01-01', ref)).toBeNull()
+  })
+})
+
+describe('RF17 atualizar e inativar participante', () => {
+  it('a busca padrão traz só participantes ativos (CA-RF17-03 / RN06)', () => {
+    expect(filtroDeSituacao(undefined)).toBe('ativo')
+    expect(filtroDeSituacao('')).toBe('ativo')
+    expect(filtroDeSituacao('inativo')).toBe('inativo')
+    expect(filtroDeSituacao('todos')).toBe('todos')
+    expect(filtroDeSituacao('cancelado')).toBeNull()
+    expect(filtroDeSituacao(['ativo'])).toBeNull()
+  })
+
+  it('a alteração sem nome ou data de nascimento é recusada, e telefone e observações são opcionais (CA-RF17-02 / RN05)', () => {
+    expect(validarParticipante({ nome: ' ', dataNascimento: '2000-01-01' })?.campo).toBe('nome')
+    expect(validarParticipante({ nome: 'Ana Souza', dataNascimento: '' })?.campo).toBe('dataNascimento')
+    expect(validarParticipante({ nome: 'Ana Souza', dataNascimento: '2000-01-01', telefone: null, observacoes: null })).toBeNull()
+  })
+
+  it('só a Coordenação inativa; Voluntário e Coordenação atualizam (CA-RF17-05)', () => {
+    expect(pode('inativar_participante', 'coordenacao')).toBe(true)
+    expect(pode('inativar_participante', 'voluntario')).toBe(false)
+    expect(pode('atualizar_participante', 'voluntario')).toBe(true)
+    expect(pode('atualizar_participante', 'coordenacao')).toBe(true)
+    expect(pode('atualizar_participante', null)).toBe(false)
+    expect(pode('inativar_participante', null)).toBe(false)
+  })
+
+  it('traduz as recusas do banco para o usuário', () => {
+    expect(falhaDoCadastro({ message: 'só a coordenação inativa participantes' })?.status).toBe(403)
+    expect(falhaDoCadastro({ message: 'participante inativo não pode ser alterado' })?.campo).toBe('situacao')
+    expect(falhaDoCadastro({ message: 'outro erro' })).toBeNull()
+    expect(falhaDoCadastro(null)).toBeNull()
+  })
+})
+
+describe('RF15 atualizar e inativar família', () => {
+  const familia = { nomeResponsavel: 'Maria Souza', telefone: '61999990000', logradouro: 'Quadra 1', cidade: 'Itapoã' }
+
+  it('a busca padrão traz só famílias ativas (CA-RF15-03 / RN06)', () => {
+    expect(filtroDeSituacaoFamilia(undefined)).toBe('ativa')
+    expect(filtroDeSituacaoFamilia('inativa')).toBe('inativa')
+    expect(filtroDeSituacaoFamilia('todas')).toBe('todas')
+    expect(filtroDeSituacaoFamilia('ativo')).toBeNull()
+  })
+
+  it('a alteração sem responsável, telefone ou endereço é recusada; moradores e observações são opcionais (CA-RF15-02 / RN04)', () => {
+    expect(validarFamilia({ ...familia, nomeResponsavel: ' ' })?.campo).toBe('nomeResponsavel')
+    expect(validarFamilia({ ...familia, telefone: '' })?.campo).toBe('telefone')
+    expect(validarFamilia({ ...familia, logradouro: '' })?.campo).toBe('logradouro')
+    expect(validarFamilia({ ...familia, cidade: '' })?.campo).toBe('cidade')
+    expect(validarFamilia({ ...familia, numeroMoradores: null, observacoes: null })).toBeNull()
+  })
+
+  it('só a Coordenação inativa; Voluntário e Coordenação atualizam (CA-RF15-05)', () => {
+    expect(pode('inativar_familia', 'coordenacao')).toBe(true)
+    expect(pode('inativar_familia', 'voluntario')).toBe(false)
+    expect(pode('atualizar_familia', 'voluntario')).toBe(true)
+    expect(pode('atualizar_familia', null)).toBe(false)
+  })
+
+  it('traduz as recusas do banco para o usuário', () => {
+    expect(falhaDoCadastro({ message: 'só a coordenação inativa famílias' })?.status).toBe(403)
+    expect(falhaDoCadastro({ message: 'família inativa não recebe novos vínculos' })?.campo).toBe('familiaId')
   })
 })

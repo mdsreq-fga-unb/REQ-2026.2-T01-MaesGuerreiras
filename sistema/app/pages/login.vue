@@ -150,6 +150,13 @@ async function entrar() {
         <div class="alerta alerta--info">
           Esqueceu a senha? Peça para a coordenação definir uma senha temporária para você.
         </div>
+
+        <NuxtLink
+          to="/"
+          class="login__voltar"
+        >
+          ← Voltar para a página inicial
+        </NuxtLink>
       </form>
     </main>
   </div>
@@ -250,6 +257,17 @@ async function entrar() {
 .login__entrar {
   min-height: 46px;
   font-size: 16px;
+}
+
+.login__voltar {
+  align-self: center;
+  color: var(--roxo);
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+.login__voltar:hover {
+  color: var(--roxo-medio);
 }
 
 @media (max-width: 600px) {

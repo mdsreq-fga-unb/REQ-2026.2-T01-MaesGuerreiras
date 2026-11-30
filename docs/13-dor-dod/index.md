@@ -32,9 +32,11 @@ não só mencionada de passagem no RF.
 Nenhum RF entra em sprint sem perfil de acesso definido no
 campo *Agentes* da ficha do RF (veja por perfil no [filtro do catálogo](../08-requisitos/index.md#perfil-voluntario)). RF39 (Cadastrar usuário do
 sistema) é exclusivo da Coordenação; RF41 (Autenticar usuário) é Voluntário ou Coordenação. Se o
-RF ainda estiver com o agente em aberto, ele não está pronto.
+RF ainda estiver com o agente em aberto, ele não está pronto. O perfil é confirmado por Makio, que
+valida em nome da associação ([1.6](../01-visao-produto/index.md#16-mapa-de-stakeholders)); não há uma
+confirmação separada da coordenação.
 
-**Existe protótipo validado com o cliente ou com a coordenação, quando o
+**Existe protótipo validado com o cliente (Makio), quando o
 requisito tiver interface?**
 
 Requisitos de tela — como RF20 (Cadastrar turma de atividade) ou RF27 (Abrir chamada do
@@ -68,7 +70,7 @@ A estimativa de esforço, complexidade e lacuna de capacidade (campo *Priorizaç
 [9](../09-priorizacao/index.md)) precisa existir antes do planejamento da sprint,
 não ser feita de improviso na reunião de planejamento.
 
-**O comportamento do requisito foi confirmado por Makio (ou pela Daiane, por meio dele), com a decisão registrada em ata ou gravação?**
+**O comportamento do requisito foi confirmado por Makio, com a decisão registrada em ata ou gravação?**
 
 Mencionar o requisito em uma reunião não basta: nenhum requisito entra em sprint sem que o cliente
 tenha confirmado o comportamento esperado, com a decisão registrada nas
@@ -173,13 +175,13 @@ seção 13.3).
 | :---: | :--- |
 | ☐ | O requisito tem os dados mínimos (campos obrigatórios/opcionais) descritos? |
 | ☐ | As regras de negócio estão separadas do texto do RF, registradas em 8.2 e ligadas na ficha? |
-| ☐ | O perfil de acesso está definido no campo *Agentes* da ficha e confirmado pela Daiane, por meio de Makio? |
-| ☐ | Existe protótipo validado com o cliente ou com a coordenação (quando aplicável)? |
+| ☐ | O perfil de acesso está definido no campo *Agentes* da ficha e confirmado por Makio? |
+| ☐ | Existe protótipo validado com o cliente, Makio (quando aplicável)? |
 | ☐ | Os RNFs aplicáveis estão listados? |
 | ☐ | O critério de aceitação está escrito como condições de satisfação verificáveis? |
 | ☐ | As dependências com outros RFs estão mapeadas? |
 | ☐ | O esforço técnico foi estimado e cabe na sprint? |
-| ☐ | O comportamento do requisito foi confirmado por Makio (ou pela Daiane, por meio dele), com a decisão registrada? |
+| ☐ | O comportamento do requisito foi confirmado por Makio, com a decisão registrada? |
 | ☐ | Se envolve dado pessoal, o consentimento (RF42) está coberto antes de dados reais? |
 
 ### DoD
@@ -203,18 +205,20 @@ seção 13.3).
 O exemplo mostra, para uma história do MVP (Sprint 6), como cada item da DoD se liga aos critérios
 de aceitação (ficha do [RF09](../08-requisitos/index.md#rf09) no catálogo),
 à forma de verificação e à evidência registrada. Resultado da verificação de 16/11/2026: o RF09
-passou em todos os itens que se aplicam a ele no MVP.
+passou em todos os itens que se aplicam a ele no MVP. Em 27/11/2026, na reconciliação da DoD
+([13.8](#138-reconciliacao-da-dod-27112026)), o critério CA-RF09-06 ganhou teste próprio e o RNF01
+passou a registrar o cenário, a versão e a forma de contagem.
 
 | Item da DoD | Critério ou requisito | Como é verificado | Resultado | Evidência |
 | :--- | :--- | :--- | :--- | :--- |
 | Comportamento igual à ficha | RF09; CA-RF09-01 | Revisão do PR conferindo os campos categoria, quantidade, data e doador com o RF09 | Passou | PRs [#43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/pull/43) (back-end) e [#51](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/pull/51) (telas); validação do Makio em homologação ([ata de 02/11](../00-atas/index.md#ata-de-02112026)) |
 | Regras de negócio | RN02; CA-RF09-02 | Teste automatizado: a quantidade usa a unidade da categoria e soma ao saldo | Passou | Teste "soma entradas… e mantém a unidade da categoria" em [`doacoes.test.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/blob/main/sistema/test/doacoes.test.ts) |
-| Critérios, incluindo exceções | CA-RF09-04, CA-RF09-05, CA-RF09-06 | Testes automatizados: campo faltando, quantidade zero ou negativa, categoria fora da lista | Passou | CA-04 e CA-05: testes de campo ausente e quantidade inválida em [`doacoes.test.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/blob/main/sistema/test/doacoes.test.ts). CA-06: a categoria é escolhida na tela entre as cadastradas e o banco recusa categoria inexistente (chave estrangeira); falta um teste próprio |
+| Critérios, incluindo exceções | CA-RF09-04, CA-RF09-05, CA-RF09-06 | Testes automatizados: campo faltando, quantidade zero ou negativa, categoria fora da lista | Passou | CA-04 e CA-05: testes de campo ausente e quantidade inválida em [`doacoes.test.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/blob/main/sistema/test/doacoes.test.ts). CA-06: a categoria é escolhida na tela entre as cadastradas, e o teste "doação com categoria não cadastrada é recusada (CA-RF09-06)" em [`doacoes_rls.test.sql`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/blob/main/sistema/supabase/tests/doacoes_rls.test.sql) confere que o banco recusa uma categoria inexistente (acrescentado em 27/11; até então, a recusa só tinha sido conferida pela inspeção da chave estrangeira) |
 | Padrões de código | — | Lint sem erros no CI | Passou | `npm run lint` no workflow `sistema`, [execução de 16/11 no main](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/actions/runs/43969005599) |
 | Testes das regras críticas | RN02; CA-RF09-02, 04, 05 | Testes acima passando no CI | Passou | [`doacoes.test.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/blob/main/sistema/test/doacoes.test.ts) (Vitest) e [`doacoes_rls.test.sql`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/blob/main/sistema/supabase/tests/doacoes_rls.test.sql) (banco), na [execução de 16/11](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/actions/runs/43969005599) |
-| Regressão | — | Suíte inteira passando no CI | Passou | Todos os testes da aplicação e do banco na [execução de 16/11](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/actions/runs/43969005599) |
+| Regressão | — | Suíte inteira passando no CI | Passou | Todos os testes da aplicação e do banco no commit `a2fcea6` (merge do PR #82), na [execução de 16/11](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/actions/runs/43969005599) |
 | Implantado em homologação | — | Deploy publicado a partir do commit final | Passou | [Homologação na Vercel](https://maes-guerreiras-homologacao.vercel.app/login) |
-| RNFs aplicáveis | RNF01; CA-RF09-03 | Uma voluntária registra uma doação fictícia sem ajuda, com contagem de passos (no máximo três) | Passou | Makio confirmou, em 16/11/2026, que as voluntárias registraram as doações em no máximo três passos |
+| RNFs aplicáveis | RNF01; CA-RF09-03 | Contagem pela definição do RNF01 (cada tela navegada até o formulário é um passo; o preenchimento não conta) e uma voluntária que registra uma doação fictícia sem ajuda | Passou | **Contagem:** 1 passo (Início → atalho "Registrar doação recebida" ou item "Registrar entrada" do menu → formulário), conferida no código da versão em homologação (main @ 4417d39, de 16/11). **Sem ajuda:** relato de Makio em 16/11/2026 de que as voluntárias registraram doações fictícias em homologação sem ajuda. O relato não registra quem fez nem em quantas tentativas; a observação é repetida e registrada em ata na próxima validação ([10.8](../10-mvp/index.md#108-situacao-do-mvp-27112026)) |
 | RNFs aplicáveis | RNF19 | Uma alteração de teste em um registro de doação aparece com autor, data, hora, valor anterior e novo | Não se aplica no MVP | No MVP o registro de doação não pode ser alterado depois de salvo: autor e data ficam gravados no próprio registro. A correção com histórico foi decidida em 16/11/2026 e entra depois do MVP ([RNF19](../08-requisitos/rnf.md#rnf19), [MUD-052](../14-historico/index.md#mud-052)) |
 | RNFs aplicáveis | RNF03 | Não se aplica: gravação, não tela de consulta | Não se aplica | — |
 | Dados pessoais e LGPD | RNF07 | Doador pode ser pessoa física: acesso só para os perfis do campo *Agentes* das fichas; apenas dados sintéticos até o portão de uso real (seção [6.4](../01-visao-produto/index.md#64-portao-de-liberacao-para-uso-real)) | Passou | [`doacoes_rls.test.sql`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/blob/main/sistema/supabase/tests/doacoes_rls.test.sql): visitante e conta sem perfil não leem doadores; homologação só com dados sintéticos |
@@ -222,46 +226,35 @@ passou em todos os itens que se aplicam a ele no MVP.
 
 ## 13.6 Aplicação da DoR aos requisitos da Sprint 6
 
-Registro histórico iniciado em 28/10/2026, com o item D9 atualizado em 06/11/2026 e o D2 corrigido em 16/11/2026. As notas abaixo também registram os esclarecimentos documentais de 27/11/2026.
+Registro histórico iniciado em 28/10/2026, com o item D9 atualizado em 06/11/2026, o D2 corrigido em 16/11/2026 e o D3 atualizado em 28/11/2026. Os oito requisitos da Sprint 6 foram avaliados pelos critérios da DoR abaixo. Legenda: ✔ passou · ✖ não passou · — não se aplica · ? pendente de confirmação ou esclarecimento no registro histórico.
 
-Os oito requisitos da Sprint 6 foram avaliados pelos critérios da DoR. Legenda: ✔ passou · ✖ não passou · — não se aplica · ? pendente de confirmação ou esclarecimento no registro histórico.
+A tabela reúne verificações registradas em momentos distintos. Uma confirmação posterior não comprova que a condição estava atendida antes do início do desenvolvimento. Os esclarecimentos de 30/11/2026 distinguem essas datas, sem atribuir aprovação retroativa da DoR.
 
 | Requisito | D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 | D9 | D10 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [RF41](../08-requisitos/index.md#rf41) – Autenticar usuário | ✔ | — | ? | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
-| [RF39](../08-requisitos/index.md#rf39) – Cadastrar usuário | ? | ✔ | ? | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
-| [RF40](../08-requisitos/index.md#rf40) – Atribuir perfil | ✔ | — | ? | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
-| [RF42](../08-requisitos/index.md#rf42) – Registrar consentimentos | ✔ | ✔ | ? | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
-| [RF11](../08-requisitos/index.md#rf11) – Cadastrar categoria | ✔ | ✔ | ? | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
-| [RF08](../08-requisitos/index.md#rf08) – Cadastrar doador | ✔ | ✔ | ? | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
-| [RF09](../08-requisitos/index.md#rf09) – Registrar doação recebida | ✔ | ✔ | ? | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
-| [RF12](../08-requisitos/index.md#rf12) – Consultar saldo | — | ✔ | ? | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
+| [RF41](../08-requisitos/index.md#rf41) – Autenticar usuário | ✔ | — | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
+| [RF39](../08-requisitos/index.md#rf39) – Cadastrar usuário | ? | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
+| [RF40](../08-requisitos/index.md#rf40) – Atribuir perfil | ✔ | — | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
+| [RF42](../08-requisitos/index.md#rf42) – Registrar consentimentos | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
+| [RF11](../08-requisitos/index.md#rf11) – Cadastrar categoria | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
+| [RF08](../08-requisitos/index.md#rf08) – Cadastrar doador | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
+| [RF09](../08-requisitos/index.md#rf09) – Registrar doação recebida | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
+| [RF12](../08-requisitos/index.md#rf12) – Consultar saldo | — | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
 
-Itens, na ordem da seção 13.4: D1 dados mínimos · D2 regras de negócio em 8.2 · D3 perfil no campo Agentes da ficha, confirmado pela Daiane · D4 protótipo validado · D5 RNFs listados · D6 critérios de aceitação · D7 dependências · D8 esforço estimado · D9 comportamento confirmado pelo cliente · D10 consentimento antes de dados reais.
+Itens (na ordem da seção 13.4): D1 dados mínimos · D2 regras de negócio em 8.2 · D3 perfil no campo Agentes da ficha, confirmado por Makio · D4 protótipo validado · D5 RNFs listados · D6 critérios de aceitação · D7 dependências · D8 esforço estimado · D9 comportamento confirmado pelo cliente · D10 consentimento antes de dados reais.
 
-Esta tabela reúne verificações realizadas em momentos distintos, conforme as datas das notas abaixo. Uma confirmação posterior não comprova que a condição estava atendida antes do início do desenvolvimento. Os itens pendentes não representam aprovação integral pela DoR.
+**Justificativas dos "não se aplica":** RF41 e RF40 não têm regra de negócio própria (D2). O RF08 passou no D2 depois que a regra [RN21](../08-requisitos/regras.md#rn21) foi registrada em 31/10. O RF12 é uma consulta, sem campos de entrada (D1). Nenhum requisito da Sprint 6 trata dado de família ou criança, e os testes usam dados sintéticos (D10).
 
-### Justificativas dos itens não aplicáveis
+**Pendências desta sprint:**
 
-- **D1 — RF12:** consulta sem campos de cadastro.
-- **D2 — RF41 e RF40:** não possuem regra de negócio própria nas respectivas fichas.
-- **D10:** as verificações consideradas neste registro utilizaram dados sintéticos. Isso não autoriza o uso de dados reais, que continua condicionado ao consentimento e ao portão de liberação.
-
-O D2 do RF08 foi atualizado depois do registro da RN21, em 31/10/2026, conforme o histórico.
-
-### Esclarecimentos e pendências
-
-- **D1 — RF39:** a definição dos campos mínimos não estava explicitada na ficha no período registrado pela tabela. Em 27/11/2026, a declaração foi atualizada para informar nome completo, e-mail, senha inicial e perfil de acesso, campos exigidos pelo formulário e pela validação da implementação consultada no commit `9a2d000`. Essa atualização corrige a lacuna documental atual, mas não comprova que a condição estava atendida antes do início da Sprint 6. A confirmação institucional dos perfis continua sendo acompanhada separadamente no D3.
-
-- **D3 — confirmação dos perfis:** os requisitos da Sprint 6 foram implementados com os agentes propostos nas fichas, enquanto a confirmação institucional das permissões pela Daiane, por meio de Makio, permanecia pendente. Ainda é necessário esclarecer quem decidiu iniciar o desenvolvimento nessa condição, a justificativa e o acompanhamento dessa pendência. Até o retorno da coordenação, o D3 permanece pendente; a existência dos perfis no código não substitui essa confirmação. Eventuais mudanças serão registradas no histórico e refletidas nas fichas e na implementação.
-
-- **D4:** o protótipo das oito telas foi apresentado ao Makio em 26/10/2026 e aprovado com ajustes, conforme a [ata de 26/10](../00-atas/index.md#ata-de-26102026) e as [evidências da avaliação](../00-evidencias/index.md#avaliacao-do-prototipo-26102026). Os ajustes pedidos foram incorporados à versão 2 do protótipo.
-
-- **D9:** Makio testou as funcionalidades da Sprint 6 em homologação em 02/11/2026, conforme a [ata de 02/11](../00-atas/index.md#ata-de-02112026). Essa confirmação foi registrada posteriormente na documentação. A validação do comportamento e a verificação técnica pela DoD são acompanhadas separadamente.
+- **D4:** atendido em 26/10/2026: o protótipo das oito telas foi apresentado ao Makio e aprovado com ajustes ([ata de 26/10](../00-atas/index.md#ata-de-26102026), [vídeo, feedback e protótipo no Figma](../00-evidencias/index.md#avaliacao-do-prototipo-26102026)). Os ajustes pedidos entraram na versão 2 do protótipo.
+- **D3:** atendido. Em 26/10/2026, Makio aprovou no protótipo a restrição da gestão de usuários e categorias à Coordenação e pediu a tela do perfil Voluntário ([ata de 26/10](../00-atas/index.md#ata-de-26102026)); em 02/11/2026, testou em homologação os oito requisitos, inclusive o cadastro de usuários e a atribuição de perfil ([ata de 02/11](../00-atas/index.md#ata-de-02112026)). Os perfis do campo *Agentes* (e seu efeito no [RNF07](../08-requisitos/rnf.md#rnf07)) foram **confirmados pela coordenação (Daiane)**, conforme registrado na [seção 1.6](../01-visao-produto/index.md#16-mapa-de-stakeholders).
+- **D9:** atendido em 02/11/2026: Makio testou em homologação as funcionalidades dos oito requisitos e as validou sem ajustes novos ([ata de 02/11](../00-atas/index.md#ata-de-02112026)). Antes disso, só o consentimento (RF42) tinha decisão registrada. O aviso de doador duplicado (CA-RF08-05) foi validado no comportamento, mas tem defeito aberto (#47).
+- **D1 — RF39:** os campos mínimos não estavam explicitados na ficha no período registrado pela tabela. A declaração foi atualizada para informar nome completo, e-mail, senha inicial e perfil de acesso, campos exigidos pelo formulário e pela validação da implementação consultada no commit `9a2d000`. A correção resolve a lacuna documental atual, mas não comprova o atendimento do D1 antes do início da Sprint 6. O “?” da tabela preserva essa ausência de comprovação histórica.
 
 ### Preparação dos requisitos da Sprint 7
 
-**Registro retrospectivo em 27/11/2026:** a equipe iniciou a implementação com entendimento dos requisitos e dos comportamentos esperados. A aplicação formal da DoR não foi registrada naquele momento, e a data efetiva de entrada de cada requisito no desenvolvimento não foi identificada. Este registro esclarece a preparação realizada e a lacuna de documentação, sem atribuir uma data de aprovação formal. As confirmações institucionais ainda pendentes são acompanhadas separadamente.
+**Registro retrospectivo em 30/11/2026:** a equipe iniciou a implementação com entendimento dos requisitos e dos comportamentos esperados. A aplicação formal da DoR não foi registrada naquele momento, e a data efetiva de entrada de cada requisito no desenvolvimento não foi identificada. Este registro esclarece a preparação realizada e a lacuna de documentação, sem atribuir uma data de aprovação formal.
 
 ## 13.7 Como a situação é atualizada
 
@@ -306,3 +299,49 @@ apagada, recalcula a situação, registra a mudança numa linha nova do [Histór
   um link para a original, e o requisito volta para "em andamento" até a correção passar pela DoD.
 - Mover a issue de coluna no quadro do GitHub Projects não dispara a automação. Ela roda quando a issue
   é editada, fechada ou reaberta, e o requisito só conclui com a caixa `DoD RFxx` marcada.
+
+## 13.8 Reconciliação da DoD (27/11/2026)
+
+A revisão do professor (issue #101) pediu que as marcações de conclusão das Sprints 6 e 7 pudessem
+ser reproduzidas a partir dos critérios e das evidências. A equipe conferiu cada caixa `DoD RFxx`
+contra o que está registrado. Seis RFs da Sprint 7 voltaram para "em andamento", porque um RNF
+obrigatório para eles não tinha evidência.
+
+**RNFs que valem para vários RFs.** Uma caixa geral marcada não substitui a evidência de cada RF. A
+tabela liga cada resultado aos RFs e às condições do teste.
+
+| RNF | RFs | Condição do teste | Resultado | Evidência |
+| :--- | :--- | :--- | :--- | :--- |
+| [RNF07](../08-requisitos/rnf.md#rnf07) · controle de acesso | RF39, RF40 e RF41 · RF08, RF09, RF11, RF12 e RF42 · RF14, RF16, RF18, RF20, RF23, RF27, RF28 e RF30 | Testes de banco (pgTAP) com visitante, conta sem perfil, Voluntário e Coordenação, no Postgres do Supabase local no CI e na homologação, dentro de transação desfeita no fim | Passou: 42 de 42 | [`perfis_rls.test.sql`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/blob/main/sistema/supabase/tests/perfis_rls.test.sql) (8), [`doacoes_rls.test.sql`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/blob/main/sistema/supabase/tests/doacoes_rls.test.sql) (14) e [`sprint7_rls.test.sql`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/blob/main/sistema/supabase/tests/sprint7_rls.test.sql) (20); commit `7b6b1f9` (merge do PR #90), [CI de 24/11](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/actions/runs/45305751683); homologação em 27/11 |
+| [RNF15](../08-requisitos/rnf.md#rnf15) · login e sessão | RF41 | Manual em homologação, com contas dos dois perfis: sessão de 30 min, bloqueio de 15 min após 5 falhas, senha com 8 caracteres ou mais | Passou | [Verificação de 02/11 na issue #35](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/35) |
+| [RNF03](../08-requisitos/rnf.md#rnf03) · consulta em até 3 s | RF12 | Chrome, Fast 3G, cache desativado, autenticado, 20 medições de `GET /api/doacoes/saldos` | Passou: máximo de 2,05 s, 20 de 20 abaixo de 3 s | [Verificação de 02/11 na issue #35](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/35) |
+| RNF03 | RF19 e RF31 | Mesma condição do RF12, nas consultas de participantes e de frequência | **Não medido** | RF19 e RF31 voltaram para em andamento |
+| [RNF16](../08-requisitos/rnf.md#rnf16) · conexão instável | RF14, RF16, RF27 e RF28 | 5 minutos sem conexão durante o cadastro e a chamada, sem perda nem duplicação | **Não implementado** em 27/11. Implementado em 28/11 (rascunho e fila no aparelho, chave de envio contra duplicação; decisões no [RNF16](../08-requisitos/rnf.md#rnf16)), com testes automatizados da fila e da chave; a verificação com 5 minutos sem conexão ainda não foi feita | RF14, RF16, RF27 e RF28 seguem em andamento até a verificação; testes em `sistema/test/envio.test.ts` e `sistema/supabase/tests/rnf16_chave_envio.test.sql` |
+| [RNF01](../08-requisitos/rnf.md#rnf01) · até três passos | RF09 | Ver a linha do RNF01 em [13.5](#135-exemplo-de-aplicacao-rf09-registrar-doacao-recebida) | Passou na contagem (1 passo) | 13.5 |
+| RNF01 | RF27 e RF28 | Contagem até a conclusão da chamada | Não verificado | Já em andamento pelo RNF16 |
+
+**Checklist da issue #35.** A tarefa "Testar autenticação dos dois perfis… e RNF15" estava
+desmarcada, embora as caixas `DoD RF39`, `DoD RF40` e `DoD RF41` estivessem marcadas. O teste foi
+executado e passou em 02/11, como registra o comentário de verificação da própria issue. A tarefa foi
+marcada em 27/11, com um comentário que aponta essa evidência.
+
+**Situação dos RFs da Sprint 7 depois da reconciliação.**
+
+| Situação | RFs |
+| :--- | :--- |
+| Concluídos pela DoD | RF10, RF18, RF20 e RF23 |
+| Em andamento: defeito na validação de 28/11 | RF29 e RF30 |
+| Em andamento: falta o RNF16 | RF14, RF16, RF27 e RF28 |
+| Em andamento: falta medir o RNF03 | RF19 e RF31 |
+
+**Atualização de 28/11/2026.** O RF29 e o RF30, que tinham sido concluídos só pelos testes
+automatizados, foram validados com Makio ([ata de 28/11](../00-atas/index.md#ata-de-28112026)) e
+voltaram para "em andamento" pelos defeitos encontrados ([MUD-092](../14-historico/index.md#mud-092)).
+A evidência de cada RF das Sprints 6 e 7 (versão avaliada, testes, validação e defeitos) fica na
+própria ficha do [catálogo](../08-requisitos/index.md), na linha *Evidência obtida*, ao lado da
+evidência prevista ([MUD-093](../14-historico/index.md#mud-093)).
+
+Os RFs em andamento voltam a concluídos quando a evidência for registrada na issue #65 e a caixa for
+marcada de novo. A partir da Sprint 8, a issue de DoD da sprint traz, antes de qualquer caixa
+`DoD RFxx` ser marcada, um comentário com a tabela de resultados por RF e por item da DoD, como o da
+verificação de 02/11 na issue #35.

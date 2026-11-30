@@ -34,26 +34,76 @@ export type AlteracaoFrequenciaItem = {
   motivo?: string | null
 }
 
+export function dataHojeBrasilia(dataAtual: Date = new Date()): string {
+  const partes = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(dataAtual)
+
+  const ano = partes.find(p => p.type === 'year')?.value
+  const mes = partes.find(p => p.type === 'month')?.value
+  const dia = partes.find(p => p.type === 'day')?.value
+
+  return `${ano}-${mes}-${dia}`
+}
+
+export function diaSemanaDaData(dataIso: string): string {
+  const dia = new Date(`${dataIso}T12:00:00Z`).getUTCDay()
+  const dias = [
+    'domingo',
+    'segunda',
+    'terca',
+    'quarta',
+    'quinta',
+    'sexta',
+    'sabado',
+  ]
+
+  return dias[dia] ?? 'domingo'
+}
+
 export function validarAberturaChamada(
   entrada: ChamadaAberturaEntrada | null | undefined,
-  dataHojeIso: string = new Date().toISOString().slice(0, 10),
+  dataHojeIso: string = dataHojeBrasilia(),
+  diasSemana?: string[],
 ): FalhaValidacao | null {
   if (!entrada || typeof entrada !== 'object') {
     return { campo: 'turmaId', mensagem: 'Informe os dados da chamada.' }
   }
+
   if (!entrada.turmaId?.trim()) {
     return { campo: 'turmaId', mensagem: 'Informe a turma.' }
   }
+
   if (!dataIsoValida(entrada.dataEncontro)) {
-    return { campo: 'dataEncontro', mensagem: 'Informe a data do encontro no formato AAAA-MM-DD.' }
+    return {
+      campo: 'dataEncontro',
+      mensagem: 'Informe a data do encontro no formato AAAA-MM-DD.',
+    }
   }
-  // RN15: A chamada só é aberta na data do encontro
+
+  // RN15: a chamada só pode ser aberta na data atual de Brasília.
   if (entrada.dataEncontro !== dataHojeIso) {
     return {
       campo: 'dataEncontro',
       mensagem: 'A chamada só pode ser aberta na data do encontro (RN15).',
     }
   }
+
+  // RN15: a data também precisa corresponder a um dia cadastrado na turma.
+  if (diasSemana) {
+    const diaEncontro = diaSemanaDaData(entrada.dataEncontro)
+
+    if (!diasSemana.includes(diaEncontro)) {
+      return {
+        campo: 'dataEncontro',
+        mensagem: 'Hoje não é um dia de encontro cadastrado para esta turma (RN15).',
+      }
+    }
+  }
+
   return null
 }
 
@@ -96,6 +146,20 @@ export function validarJustificativaFalta(entrada: JustificativaEntrada | null |
       campo: 'motivo',
       mensagem: 'Informe o motivo da justificativa de falta (RN16).',
     }
+  }
+  return null
+}
+
+// RN16: só uma falta ainda não justificada pode ser justificada. A justificativa não é uma correção
+// (RN17): Voluntário ou Coordenação justificam em qualquer dia, sem ter registrado a chamada.
+export function validarFaltaParaJustificar(
+  frequencia: { presente: boolean, justificada: boolean } | null | undefined,
+): FalhaValidacao | null {
+  if (!frequencia || frequencia.presente) {
+    return { campo: 'frequencia', mensagem: 'Só é possível justificar uma falta (RN16).' }
+  }
+  if (frequencia.justificada) {
+    return { campo: 'frequencia', mensagem: 'Esta falta já está justificada.' }
   }
   return null
 }

@@ -129,3 +129,39 @@ export function consentimentoVigente<T extends { finalidade: Finalidade, registr
 export function imagemVigente<T extends { registradoEm: string }>(historico: T[]): T | undefined {
   return [...historico].sort((a, b) => a.registradoEm.localeCompare(b.registradoEm)).at(-1)
 }
+
+// RF45: situação de cada meio a partir da autorização de imagem vigente do titular.
+// Cada meio é lido sozinho (CA-RF45-02) e a falta de registro nunca vira permissão (CA-RF45-05).
+export type SituacaoMeio = 'autorizado' | 'nao_autorizado' | 'recusado' | 'revogado' | 'sem_registro'
+
+export type SituacaoImagemMeio = {
+  meio: MeioImagem
+  rotulo: string
+  situacao: SituacaoMeio
+  registradoEm: string | null
+}
+
+export const ROTULOS_SITUACAO_MEIO: Record<SituacaoMeio, string> = {
+  autorizado: 'Autorizado',
+  nao_autorizado: 'Não autorizado',
+  recusado: 'Recusado',
+  revogado: 'Revogado',
+  sem_registro: 'Sem registro',
+}
+
+export function situacaoImagemPorMeio(
+  imagem: { autorizado: boolean, meios: readonly string[], revogacao: boolean, registradoEm: string } | null | undefined,
+): SituacaoImagemMeio[] {
+  return MEIOS_IMAGEM.map((meio) => {
+    let situacao: SituacaoMeio
+    if (!imagem) situacao = 'sem_registro'
+    else if (imagem.revogacao) situacao = 'revogado'
+    else if (!imagem.autorizado) situacao = 'recusado'
+    else situacao = imagem.meios.includes(meio) ? 'autorizado' : 'nao_autorizado'
+    return { meio, rotulo: ROTULOS_MEIO[meio], situacao, registradoEm: imagem?.registradoEm ?? null }
+  })
+}
+
+export function podePublicarImagem(situacoes: SituacaoImagemMeio[], meio: MeioImagem): boolean {
+  return situacoes.some(item => item.meio === meio && item.situacao === 'autorizado')
+}

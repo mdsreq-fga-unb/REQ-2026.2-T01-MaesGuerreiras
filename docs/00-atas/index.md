@@ -3,6 +3,64 @@
 !!! note "Caráter histórico"
     As atas registram o estado das decisões **no momento em que foram tomadas**. Pendências e encaminhamentos descritos aqui podem ter sido resolvidos posteriormente. O estado vigente de cada requisito, regra ou decisão está no [Catálogo de requisitos](../08-requisitos/index.md) e no [Histórico de evolução](../14-historico/index.md), não nas atas.
 
+## Ata de 28/11/2026
+
+**Participantes:** Isabella e Makio (representante do cliente).
+
+**Pauta:**
+
+- Validação da justificativa de falta (RF29) e da correção da chamada (RF30), que ficaram fora das
+  tarefas de 15/11 ([issue #98](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/98)).
+
+### 1. Como foi feito
+
+Teste baseado em tarefas na homologação, com dados fictícios criados para isso: a turma **Teste RF30**
+e o **Participante Teste RF30**. Foram usadas três contas: Educadora A (Voluntário que registra a
+chamada), Educadora B (outro Voluntário) e Coordenação. Antes das tarefas 2 a 4, a Educadora A
+salvou o participante como Presente. A equipe enviou o roteiro por WhatsApp, Makio executou as
+tarefas e cada resultado foi registrado em captura de tela.
+
+### 2. Resultado
+
+| Tarefa | Critério | Resultado |
+| :--- | :--- | :--- |
+| 1. A educadora corrige a própria chamada (Presente → Ausente) | CA-RF30-01 | Concluída. |
+| 2. Outra educadora tenta corrigir | CA-RF30-02 (outro usuário) | Concluída: recusa "Voluntário só pode corrigir chamada realizada por ele próprio (RN17)" e nada mudou. |
+| 3. A Coordenação tenta corrigir sem motivo | CA-RF30-04 | Concluída: recusa "A Coordenação deve informar o motivo da correção" e o participante continuou Presente. |
+| 4. A Coordenação corrige com motivo | CA-RF30-03 (no mesmo dia) | Concluída: a janela fechou e a consulta de Frequência mostrou Ausente em 28/11. |
+| 5a. A Coordenação justifica a falta | CA-RF29-01 | **Não concluída:** "Não foi possível registrar a justificativa de falta", com os dois campos de motivo preenchidos e também só com o motivo da falta. |
+| 5b. A educadora que registrou a chamada justifica a falta | CA-RF29-01 e 02 | Concluída: "Falta justificada: Atestado médico" e 1 falta justificada na consulta de Frequência. |
+
+### 3. Apontamentos
+
+- A janela de correção não fecha quando há erro: o aviso fica atrás dela, escurecido, e só aparece
+  depois de clicar em Cancelar (tarefas 2 e 3).
+- Para o Voluntário, a janela de correção tem o título "Justificar falta".
+- Para a Coordenação, a janela de justificativa mostra também o campo "Motivo da correção", e não
+  fica claro se ele precisa ser preenchido.
+- O motivo da correção ("Marcado errado pela educadora", tarefa 4) não aparece em nenhuma tela, e a
+  falta continua "não justificada". Pela regra isso está certo, porque corrigir não é justificar.
+- A chamada da turma Teste RF30, que tem encontros às segundas e quartas, abriu em 28/11, um sábado.
+
+Makio enviou o resultado por WhatsApp e respondeu às perguntas da equipe sobre a rotina da associação:
+
+- **Quem justifica as faltas:** normalmente são as educadoras voluntárias que recebem o atestado e
+  justificam a falta, mas a Coordenação também pode justificar. A justificativa pode acontecer em
+  qualquer dia, não só no dia do encontro. A regra [RN16](../08-requisitos/regras.md#rn16) passa a dizer
+  isso ([MUD-092](../14-historico/index.md#mud-092)).
+- **Encontros fora dos dias da turma:** nenhuma turma da associação tem encontro fora dos dias
+  marcados. A abertura da chamada no sábado é, portanto, um defeito do RF27 (RN15).
+
+### 4. Próximos passos
+
+- Tarefa 6, em 29/11: a Educadora A e a Coordenação tentam corrigir a chamada de 28/11 (CA-RF30-02
+  fora do prazo e CA-RF30-03 em outra data).
+- A equipe confere no banco o histórico da correção da tarefa 4 (CA-RF30-05).
+- Defeitos registrados nas issues [#135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/135) (RF29), [#136](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/136) (RF30) e [#137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/137) (RF27).
+  O RF29 e o RF30 voltam para "em andamento" ([MUD-092](../14-historico/index.md#mud-092)).
+
+**Evidências:** [capturas das tarefas e da conversa](../00-evidencias/index.md#validacao-do-rf29-e-do-rf30-com-makio-28112026).
+
 ## Ata de 15/11/2026
 
 **Participantes:** Isabella, Luan, Luis, Ian, Pedro, Vitor e Makio (representante do cliente).

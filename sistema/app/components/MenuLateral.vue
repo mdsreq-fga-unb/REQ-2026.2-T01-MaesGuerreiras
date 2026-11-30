@@ -47,6 +47,7 @@ const secoes = computed<Secao[]>(() => {
     {
       titulo: 'Acompanhamento',
       itens: [
+        { rotulo: 'Indicadores', para: '/painel/indicadores', soCoord: true },
         { rotulo: 'Relatórios', para: '/painel/relatorios', soCoord: true },
         { rotulo: 'Histórico de alterações', para: '/painel/historico', soCoord: true },
       ],

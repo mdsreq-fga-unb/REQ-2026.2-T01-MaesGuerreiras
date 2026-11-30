@@ -370,6 +370,35 @@ export type RelatorioDoacoesRecebidas = {
   totais: Array<{ categoriaId: string, categoria: string, unidade: string, quantidade: number }>
 }
 
+export type RelatorioDoacoesDistribuidas = {
+  itens: Array<{
+    id: string
+    data: string
+    categoriaId: string
+    categoria: string
+    unidade: string
+    destinoTipo: 'familia' | 'turma'
+    destinoId: string
+    destino: string
+    quantidade: number
+  }>
+  totais: Array<{ categoriaId: string, categoria: string, unidade: string, quantidade: number }>
+}
+
+export type TipoHistorico = 'participante' | 'familia' | 'doador'
+
+export type AlteracaoHistorico = {
+  id: string
+  origem: 'cadastro' | 'frequencia'
+  campo: string
+  valorAnterior: string | null
+  valorNovo: string | null
+  motivo: string | null
+  contexto: string | null
+  autor: string
+  alteradoEm: string
+}
+
 export type RelatorioFrequenciaTurma = {
   turma: { id: string, atividade: string }
   encontros: Array<{ chamadaId: string, data: string }>

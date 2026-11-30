@@ -957,3 +957,39 @@ button.escolha {
   white-space: nowrap;
   border: 0;
 }
+
+.so-impressao {
+  display: none;
+}
+
+@media print {
+  .moldura__menu,
+  .aviso-envio,
+  .cabecalho,
+  .nao-imprimir {
+    display: none !important;
+  }
+  .so-impressao {
+    display: block !important;
+  }
+  body,
+  .moldura__conteudo,
+  .cartao {
+    background: #fff !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+  .tabela-rolagem {
+    overflow: visible !important;
+  }
+  .tabela {
+    font-size: 9pt;
+  }
+  .tabela thead {
+    display: table-header-group;
+  }
+  .tabela tr {
+    break-inside: avoid;
+  }
+}

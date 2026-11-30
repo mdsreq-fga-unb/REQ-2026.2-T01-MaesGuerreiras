@@ -29,6 +29,7 @@ export type Operacao
     | 'encerrar_turma'
     | 'gerar_relatorio'
     | 'consultar_sinalizados'
+    | 'consultar_historico'
     | 'publicar_itens_necessarios'
     | 'inscrever_participante'
     | 'cancelar_inscricao'
@@ -82,6 +83,7 @@ export function pode(operacao: Operacao, perfil: Perfil | null | undefined): boo
     case 'encerrar_turma':
     case 'gerar_relatorio':
     case 'consultar_sinalizados':
+    case 'consultar_historico':
     case 'publicar_itens_necessarios':
     case 'inativar_participante':
     case 'inativar_familia':

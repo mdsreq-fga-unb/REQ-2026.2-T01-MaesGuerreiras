@@ -377,6 +377,154 @@ equipe enviou o roteiro e Makio respondeu com os resultados e a rotina da associ
 
 </div>
 
+## Revalidação do RF27, do RF29 e do RF30 com Makio - 30/11/2026
+
+Capturas das tarefas feitas por Makio em homologação, com dados fictícios, depois das correções das
+issues #135, #136 e #137, e da conversa em que a equipe enviou o roteiro e Makio respondeu com os
+resultados e o aceite. Resumo na [ata de 30/11](../00-atas/index.md#ata-de-30112026).
+
+<p><small>Clique em uma imagem para ampliar.</small></p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/tarefa-1-dia-sem-encontro.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/tarefa-1-dia-sem-encontro.jpg"
+        alt="Tarefa 1: Chamada recusada em dia sem encontro (RN15)"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 1</strong><br>
+      Chamada recusada em dia sem encontro (RN15)
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/tarefa-2-coordenacao-justifica.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/tarefa-2-coordenacao-justifica.jpg"
+        alt="Tarefa 2: Coordenação justifica a falta de hoje"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 2</strong><br>
+      Coordenação justifica a falta de hoje
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/tarefa-2-frequencia.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/tarefa-2-frequencia.jpg"
+        alt="Tarefa 2: Frequência mostra as faltas justificadas"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 2</strong><br>
+      Frequência mostra as faltas justificadas
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/tarefa-3-erro-dentro-da-janela.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/tarefa-3-erro-dentro-da-janela.jpg"
+        alt="Tarefa 3: Recusa dentro da janela "Corrigir frequência""
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 3</strong><br>
+      Recusa dentro da janela "Corrigir frequência"
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/tarefa-4-historico.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/tarefa-4-historico.jpg"
+        alt="Tarefa 6: Histórico com autor, data, hora e valores"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>Tarefa 6</strong><br>
+      Histórico com autor, data, hora e valores
+    </figcaption>
+  </figure>
+
+</div>
+
+### Roteiro e resposta pelo WhatsApp
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/whatsapp-01.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/whatsapp-01.jpg"
+        alt="WhatsApp 1: Roteiro enviado pela equipe"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>WhatsApp 1</strong><br>
+      Roteiro enviado pela equipe
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/whatsapp-02.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/whatsapp-02.jpg"
+        alt="WhatsApp 2: Roteiro, tarefas 2 a 5"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>WhatsApp 2</strong><br>
+      Roteiro, tarefas 2 a 5
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/whatsapp-03.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/whatsapp-03.jpg"
+        alt="WhatsApp 3: Fim do roteiro e início da resposta"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>WhatsApp 3</strong><br>
+      Fim do roteiro e início da resposta
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/whatsapp-04.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/whatsapp-04.jpg"
+        alt="WhatsApp 4: Resposta: justificativa, correção e histórico"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>WhatsApp 4</strong><br>
+      Resposta: justificativa, correção e histórico
+    </figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 180px; min-width: 0; max-width: 260px; margin: 0;">
+    <a href="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/whatsapp-05.jpg" target="_blank" rel="noopener">
+      <img
+        src="../assets/evidencias/validacao-rf27-rf29-rf30-2026-11-30/whatsapp-05.jpg"
+        alt="WhatsApp 5: Observação sobre 29/11 e aceite"
+        style="display: block; width: 100%; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.15);">
+    </a>
+    <figcaption style="margin-top: 10px; text-align: center; font-size: 0.85em;">
+      <strong>WhatsApp 5</strong><br>
+      Observação sobre 29/11 e aceite
+    </figcaption>
+  </figure>
+
+</div>
+
 ## Retrospectiva da Sprint 6 - 10/11/2026
 
 Gravação da retrospectiva da Sprint 6, feita pela equipe.

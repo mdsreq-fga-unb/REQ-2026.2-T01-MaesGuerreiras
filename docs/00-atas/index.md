@@ -3,6 +3,57 @@
 !!! note "Caráter histórico"
     As atas registram o estado das decisões **no momento em que foram tomadas**. Pendências e encaminhamentos descritos aqui podem ter sido resolvidos posteriormente. O estado vigente de cada requisito, regra ou decisão está no [Catálogo de requisitos](../08-requisitos/index.md) e no [Histórico de evolução](../14-historico/index.md), não nas atas.
 
+## Ata de 30/11/2026
+
+**Participantes:** Isabella e Makio (representante do cliente).
+
+**Pauta:**
+
+- Revalidação das correções das issues [#135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/135) (RF29), [#136](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/136) (RF30) e
+  [#137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/137) (RF27), abertas na validação de 28/11.
+
+### 1. Como foi feito
+
+Teste baseado em tarefas na homologação, com os mesmos dados fictícios de 28/11 (turma **Teste RF30**,
+**Participante Teste RF30** e as contas Educadora A, Educadora B e Coordenação) e uma turma nova,
+**TESTE RF27**, com encontros só às terças e quintas. A equipe enviou o roteiro por WhatsApp e Makio
+executou as tarefas numa segunda-feira, dia de encontro da turma Teste RF30, mandando capturas de tela e um
+resumo. As tarefas 4 e 5 do roteiro (corrigir a chamada de 28/11) não foram executadas: a tela da chamada
+só abre a chamada do dia, então não existe caminho para corrigir outra data. No resumo de Makio, os itens
+1 a 4 correspondem às tarefas 1, 2, 3 e 6 do roteiro.
+
+### 2. Resultado
+
+| Tarefa | Critério | Resultado |
+| :--- | :--- | :--- |
+| 0. A Educadora A faz a chamada de hoje com o participante ausente | Preparação | Concluída. |
+| 1. A Coordenação tenta abrir a chamada da TESTE RF27 numa segunda | CA-RF27-01 (#137) | Concluída: recusa "Hoje não é um dia de encontro cadastrado para esta turma (RN15)". |
+| 2. A Coordenação justifica a falta de hoje | CA-RF29-01, 02 e 04 (#135) | Concluída: a janela pediu só o motivo da justificativa e salvou sem erro. A Frequência mostra 30/11 como falta justificada e zero faltas não justificadas. |
+| 3. A Educadora B tenta corrigir a chamada de hoje | CA-RF30-02, outro usuário (#136) | Concluída: a janela se chama "Corrigir frequência" e a recusa "Voluntário só pode corrigir chamada realizada por ele próprio (RN17)" aparece dentro dela. Depois de Cancelar, a janela fechou e nada mudou. |
+| 4 e 5. Corrigir a chamada de 28/11 (Educadora A fora do prazo; Coordenação em outra data) | CA-RF30-02, prazo, e CA-RF30-03, outra data | **Não executadas:** não há tela para corrigir outra data. |
+| 6. A Coordenação consulta o histórico de alterações do participante | CA-RF30-05, CA-RF44-02 e 04 | Concluída: aparecem a correção de 28/11 (Presente → Falta, "Marcado errado pela educadora") e as justificativas de 28/11 e 30/11, cada uma com data e hora, autor, valor anterior e valor novo. |
+
+### 3. Apontamentos
+
+- A Frequência mostra uma presença em 29/11/2026, um domingo, na turma Teste RF30, que só tem encontros
+  às segundas e quartas. Segundo Makio, é a chamada que ele abriu no domingo, antes da correção da #137.
+  Hoje o sistema não abre chamada em dia sem encontro, então não é um defeito novo.
+- A tela da chamada calcula a data de hoje em UTC: depois das 21h de Brasília, passa a considerar o dia
+  seguinte.
+- Makio também não consegue justificar ou corrigir a falta de um dia anterior: só a chamada de hoje abre.
+  A RN16 prevê justificativa em qualquer dia e o CA-RF30-03 prevê correção pela Coordenação em qualquer data.
+
+Aceite de Makio, com os motivos: "aceito a justificativa de falta e a correção da chamada como estão. A
+coordenação e a educadora conseguem justificar, a falta aparece separada das não justificadas, a educadora
+não mexe na chamada de outra pessoa e o histórico guarda quem alterou, quando e por quê."
+
+### 4. Próximos passos
+
+- Abrir uma issue para corrigir e justificar a frequência de um dia anterior (RN16, CA-RF30-02 fora do
+  prazo e CA-RF30-03) e calcular a data de hoje no horário de Brasília. Enquanto ela estiver aberta, o
+  RF29 e o RF30 ficam "em andamento".
+- Marcar a caixa "DoD RF27" na [issue #65](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/65).
+
 ## Ata de 28/11/2026
 
 **Participantes:** Isabella e Makio (representante do cliente).

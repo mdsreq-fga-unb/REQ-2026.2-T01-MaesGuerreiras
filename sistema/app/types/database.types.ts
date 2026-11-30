@@ -307,6 +307,84 @@ export type Database = {
         }
         Relationships: []
       }
+      solicitacoes_exclusao: {
+        Row: {
+          atualizada_em: string
+          etapa: string
+          etapa_em: string
+          familia_id: string | null
+          id: string
+          justificativa_negativa: string | null
+          motivo: string | null
+          participante_id: string | null
+          recebida_em: string
+          registrada_em: string
+          registrada_por: string
+          titular_avisado_em: string | null
+          titular_nome: string
+        }
+        Insert: {
+          atualizada_em?: string
+          etapa?: string
+          etapa_em?: string
+          familia_id?: string | null
+          id?: string
+          justificativa_negativa?: string | null
+          motivo?: string | null
+          participante_id?: string | null
+          recebida_em: string
+          registrada_em?: string
+          registrada_por: string
+          titular_avisado_em?: string | null
+          titular_nome?: string
+        }
+        Update: {
+          atualizada_em?: string
+          etapa?: string
+          etapa_em?: string
+          familia_id?: string | null
+          id?: string
+          justificativa_negativa?: string | null
+          motivo?: string | null
+          participante_id?: string | null
+          recebida_em?: string
+          registrada_em?: string
+          registrada_por?: string
+          titular_avisado_em?: string | null
+          titular_nome?: string
+        }
+        Relationships: []
+      }
+      solicitacoes_exclusao_etapas: {
+        Row: {
+          data: string
+          etapa: string
+          id: string
+          justificativa: string | null
+          registrada_em: string
+          registrada_por: string
+          solicitacao_id: string
+        }
+        Insert: {
+          data: string
+          etapa: string
+          id?: string
+          justificativa?: string | null
+          registrada_em?: string
+          registrada_por: string
+          solicitacao_id: string
+        }
+        Update: {
+          data?: string
+          etapa?: string
+          id?: string
+          justificativa?: string | null
+          registrada_em?: string
+          registrada_por?: string
+          solicitacao_id?: string
+        }
+        Relationships: []
+      }
       titulares_consentimento: {
         Row: {
           criado_em: string

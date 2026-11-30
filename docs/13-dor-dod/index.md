@@ -222,7 +222,9 @@ passou em todos os itens que se aplicam a ele no MVP.
 
 ## 13.6 Aplicação da DoR aos requisitos da Sprint 6
 
-Situação em 28/10/2026, com o item D9 atualizado em 06/11/2026 e o D2 corrigido em 16/11/2026. Os oito requisitos da Sprint 6 (filtro [Sprint 6](../08-requisitos/index.md#sprint-6) do catálogo) passaram pela DoR abaixo. Legenda: ✔ passou · ✖ não passou · — não se aplica · ? a confirmar pela equipe.
+Registro histórico iniciado em 28/10/2026, com o item D9 atualizado em 06/11/2026 e o D2 corrigido em 16/11/2026. As notas abaixo também registram os esclarecimentos documentais de 27/11/2026.
+
+Os oito requisitos da Sprint 6 foram avaliados pelos critérios da DoR. Legenda: ✔ passou · ✖ não passou · — não se aplica · ? pendente de confirmação ou esclarecimento no registro histórico.
 
 | Requisito | D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 | D9 | D10 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -235,18 +237,31 @@ Situação em 28/10/2026, com o item D9 atualizado em 06/11/2026 e o D2 corrigid
 | [RF09](../08-requisitos/index.md#rf09) – Registrar doação recebida | ✔ | ✔ | ? | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
 | [RF12](../08-requisitos/index.md#rf12) – Consultar saldo | — | ✔ | ? | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | — |
 
-Itens (na ordem da seção 13.4): D1 dados mínimos · D2 regras de negócio em 8.2 · D3 perfil no campo Agentes da ficha, confirmado pela Daiane · D4 protótipo validado · D5 RNFs listados · D6 critérios de aceitação · D7 dependências · D8 esforço estimado · D9 comportamento confirmado pelo cliente · D10 consentimento antes de dados reais.
+Itens, na ordem da seção 13.4: D1 dados mínimos · D2 regras de negócio em 8.2 · D3 perfil no campo Agentes da ficha, confirmado pela Daiane · D4 protótipo validado · D5 RNFs listados · D6 critérios de aceitação · D7 dependências · D8 esforço estimado · D9 comportamento confirmado pelo cliente · D10 consentimento antes de dados reais.
 
-**Justificativas dos "não se aplica":** RF41 e RF40 não têm regra de negócio própria (D2). O RF08 passou no D2 depois que a regra [RN21](../08-requisitos/regras.md#rn21) foi registrada em 31/10. O RF12 é uma consulta, sem campos de entrada (D1). Nenhum requisito da Sprint 6 trata dado de família ou criança, e os testes usam dados sintéticos (D10).
+Esta tabela reúne verificações realizadas em momentos distintos, conforme as datas das notas abaixo. Uma confirmação posterior não comprova que a condição estava atendida antes do início do desenvolvimento. Os itens pendentes não representam aprovação integral pela DoR.
 
-**Pendências desta sprint:**
+### Justificativas dos itens não aplicáveis
 
-- **D4:** atendido em 26/10/2026: o protótipo das oito telas foi apresentado ao Makio e aprovado com ajustes ([ata de 26/10](../00-atas/index.md#ata-de-26102026), [vídeo, feedback e protótipo no Figma](../00-evidencias/index.md#avaliacao-do-prototipo-26102026)). Os ajustes pedidos entraram na versão 2 do protótipo.
-- **D3:** os perfis do campo *Agentes* ainda são proposta, à espera da confirmação da Daiane, que Makio vai levar a ela. Até 16/11/2026 a confirmação não tinha sido registrada em ata. Os oito requisitos foram implementados e concluídos pela DoD sem ela, como risco aceito pela equipe: se a Daiane mudar algum perfil, a mudança entra pelo [histórico](../14-historico/index.md) e a ficha é atualizada.
-- **D9:** atendido em 02/11/2026: Makio testou em homologação as funcionalidades dos oito requisitos e as validou sem ajustes novos ([ata de 02/11](../00-atas/index.md#ata-de-02112026)). Antes disso, só o consentimento (RF42) tinha decisão registrada. O aviso de doador duplicado (CA-RF08-05) foi validado no comportamento, mas tem defeito aberto (#47).
-- **D1:** os campos do cadastro de usuário (RF39) ainda não estão definidos na declaração nem nos critérios.
+- **D1 — RF12:** consulta sem campos de cadastro.
+- **D2 — RF41 e RF40:** não possuem regra de negócio própria nas respectivas fichas.
+- **D10:** as verificações consideradas neste registro utilizaram dados sintéticos. Isso não autoriza o uso de dados reais, que continua condicionado ao consentimento e ao portão de liberação.
 
-**Pendências que impedem a entrada dos requisitos da Sprint 7:** os critérios de aceitação foram escritos em 05/11 ([MUD-033](../14-historico/index.md#mud-033)), mas ainda precisam da confirmação do cliente (D9); falta protótipo validado; RF19 e RF20 têm texto pendente desde a ata de 28/09; e o consentimento (RF42) precisa estar pronto antes do cadastro de famílias e participantes (RF14, RF16).
+O D2 do RF08 foi atualizado depois do registro da RN21, em 31/10/2026, conforme o histórico.
+
+### Esclarecimentos e pendências
+
+- **D1 — RF39:** a definição dos campos mínimos não estava explicitada na ficha no período registrado pela tabela. Em 27/11/2026, a declaração foi atualizada para informar nome completo, e-mail, senha inicial e perfil de acesso, campos exigidos pelo formulário e pela validação da implementação consultada no commit `9a2d000`. Essa atualização corrige a lacuna documental atual, mas não comprova que a condição estava atendida antes do início da Sprint 6. A confirmação institucional dos perfis continua sendo acompanhada separadamente no D3.
+
+- **D3 — confirmação dos perfis:** os requisitos da Sprint 6 foram implementados com os agentes propostos nas fichas, enquanto a confirmação institucional das permissões pela Daiane, por meio de Makio, permanecia pendente. Ainda é necessário esclarecer quem decidiu iniciar o desenvolvimento nessa condição, a justificativa e o acompanhamento dessa pendência. Até o retorno da coordenação, o D3 permanece pendente; a existência dos perfis no código não substitui essa confirmação. Eventuais mudanças serão registradas no histórico e refletidas nas fichas e na implementação.
+
+- **D4:** o protótipo das oito telas foi apresentado ao Makio em 26/10/2026 e aprovado com ajustes, conforme a [ata de 26/10](../00-atas/index.md#ata-de-26102026) e as [evidências da avaliação](../00-evidencias/index.md#avaliacao-do-prototipo-26102026). Os ajustes pedidos foram incorporados à versão 2 do protótipo.
+
+- **D9:** Makio testou as funcionalidades da Sprint 6 em homologação em 02/11/2026, conforme a [ata de 02/11](../00-atas/index.md#ata-de-02112026). Essa confirmação foi registrada posteriormente na documentação. A validação do comportamento e a verificação técnica pela DoD são acompanhadas separadamente.
+
+### Preparação dos requisitos da Sprint 7
+
+**Registro retrospectivo em 27/11/2026:** a equipe iniciou a implementação com entendimento dos requisitos e dos comportamentos esperados. A aplicação formal da DoR não foi registrada naquele momento, e a data efetiva de entrada de cada requisito no desenvolvimento não foi identificada. Este registro esclarece a preparação realizada e a lacuna de documentação, sem atribuir uma data de aprovação formal. As confirmações institucionais ainda pendentes são acompanhadas separadamente.
 
 ## 13.7 Como a situação é atualizada
 

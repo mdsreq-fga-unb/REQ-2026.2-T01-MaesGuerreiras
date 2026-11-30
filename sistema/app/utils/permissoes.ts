@@ -30,6 +30,7 @@ export type Operacao
     | 'gerar_relatorio'
     | 'consultar_sinalizados'
     | 'consultar_historico'
+    | 'consultar_painel'
     | 'acompanhar_solicitacao_exclusao'
     | 'publicar_itens_necessarios'
     | 'inscrever_participante'
@@ -85,6 +86,7 @@ export function pode(operacao: Operacao, perfil: Perfil | null | undefined): boo
     case 'gerar_relatorio':
     case 'consultar_sinalizados':
     case 'consultar_historico':
+    case 'consultar_painel':
     case 'acompanhar_solicitacao_exclusao':
     case 'publicar_itens_necessarios':
     case 'inativar_participante':

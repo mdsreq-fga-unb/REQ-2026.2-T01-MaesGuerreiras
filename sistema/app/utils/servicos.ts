@@ -45,6 +45,8 @@ export const CONTRATOS_SERVICO: ContratoServico[] = [
   { metodo: 'GET', caminho: '/api/relatorios/frequencia-turma', operacao: 'gerar_relatorio' },
   { metodo: 'GET', caminho: '/api/relatorios/doacoes-distribuidas', operacao: 'gerar_relatorio' },
   { metodo: 'GET', caminho: '/api/relatorios/sinalizados', operacao: 'consultar_sinalizados' },
+  { metodo: 'GET', caminho: '/api/relatorios/familias-atendidas', operacao: 'gerar_relatorio' },
+  { metodo: 'GET', caminho: '/api/relatorios/painel', operacao: 'consultar_painel' },
   { metodo: 'GET', caminho: '/api/historico/:tipo/:id', operacao: 'consultar_historico' },
   { metodo: 'GET', caminho: '/api/solicitacoes-exclusao', operacao: 'acompanhar_solicitacao_exclusao' },
   { metodo: 'POST', caminho: '/api/solicitacoes-exclusao', operacao: 'acompanhar_solicitacao_exclusao' },

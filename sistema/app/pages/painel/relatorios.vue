@@ -6,6 +6,7 @@ import type {
   ParticipanteSinalizado,
   RelatorioDoacoesDistribuidas,
   RelatorioDoacoesRecebidas,
+  RelatorioFamiliasAtendidas,
   RelatorioFrequenciaTurma,
   TurmaResposta,
 } from '~/types/contratos'
@@ -14,6 +15,7 @@ import {
   descreverPeriodo,
   tabelaDoacoesDistribuidas,
   tabelaDoacoesRecebidas,
+  tabelaFamiliasAtendidas,
   tabelaFrequencia,
   tabelaSinalizados,
   type FiltroAplicado,
@@ -26,10 +28,11 @@ definePageMeta({
   middleware: 'coordenacao',
 })
 
-type Aba = 'doacoes' | 'distribuidas' | 'frequencia' | 'sinalizados'
+type Aba = 'doacoes' | 'distribuidas' | 'familias' | 'frequencia' | 'sinalizados'
 const ABAS: Array<{ id: Aba, rotulo: string }> = [
   { id: 'doacoes', rotulo: 'Doações recebidas' },
   { id: 'distribuidas', rotulo: 'Doações distribuídas' },
+  { id: 'familias', rotulo: 'Famílias atendidas' },
   { id: 'frequencia', rotulo: 'Frequência por turma' },
   { id: 'sinalizados', rotulo: 'Participantes sinalizados' },
 ]
@@ -106,6 +109,33 @@ async function gerarDistribuidas() {
   }
 }
 
+const filtroFamilias = reactive({ inicio: '', fim: '' })
+const relatorioFamilias = ref<Gerado<RelatorioFamiliasAtendidas> | null>(null)
+const erroFamilias = ref('')
+const gerandoFamilias = ref(false)
+
+async function gerarFamilias() {
+  erroFamilias.value = ''
+  gerandoFamilias.value = true
+  try {
+    const dados = await $fetch<RelatorioFamiliasAtendidas>('/api/relatorios/familias-atendidas', {
+      query: Object.fromEntries(Object.entries(filtroFamilias).filter(([, valor]) => valor)),
+    })
+    const filtros: FiltroAplicado[] = [
+      { rotulo: 'Período', valor: descreverPeriodo(filtroFamilias.inicio, filtroFamilias.fim) },
+      { rotulo: 'Família atendida', valor: dados.criterio },
+    ]
+    relatorioFamilias.value = { dados, filtros, geradoEm: new Date().toISOString() }
+  }
+  catch (falha) {
+    relatorioFamilias.value = null
+    erroFamilias.value = mensagemErro(falha)
+  }
+  finally {
+    gerandoFamilias.value = false
+  }
+}
+
 const filtroFrequencia = reactive({ turmaId: '', recorte: 'periodo' as 'periodo' | 'encontro', inicio: '', fim: '', encontro: '' })
 const relatorioFrequencia = ref<Gerado<RelatorioFrequenciaTurma> | null>(null)
 const erroFrequencia = ref('')
@@ -148,7 +178,7 @@ function unidade(valor: string) {
   <div>
     <CabecalhoPagina
       titulo="Relatórios"
-      descricao="Doações recebidas e distribuídas, frequência por turma e participantes sinalizados, com exportação em CSV e PDF (RF32 a RF35, RF38)"
+      descricao="Doações recebidas e distribuídas, famílias atendidas, frequência por turma e participantes sinalizados, com exportação em CSV e PDF (RF32 a RF36, RF38)"
     />
 
     <div
@@ -434,6 +464,92 @@ function unidade(valor: string) {
                 <td>{{ i.categoria }}</td>
                 <td>{{ i.destinoTipo === 'familia' ? 'Família' : 'Turma' }}: {{ i.destino }}</td>
                 <td>{{ formatarNumero(i.quantidade) }} {{ unidade(i.unidade) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </template>
+      </template>
+    </div>
+
+    <div
+      v-else-if="aba === 'familias'"
+      class="cartao"
+    >
+      <form
+        class="filtros nao-imprimir"
+        @submit.prevent="gerarFamilias"
+      >
+        <div class="campo">
+          <label for="a-inicio">De</label>
+          <input
+            id="a-inicio"
+            v-model="filtroFamilias.inicio"
+            type="date"
+          >
+        </div>
+        <div class="campo">
+          <label for="a-fim">Até</label>
+          <input
+            id="a-fim"
+            v-model="filtroFamilias.fim"
+            type="date"
+          >
+        </div>
+        <button
+          type="submit"
+          class="botao botao--primario"
+          :disabled="gerandoFamilias"
+        >
+          {{ gerandoFamilias ? 'Gerando...' : 'Gerar relatório' }}
+        </button>
+      </form>
+
+      <p
+        v-if="erroFamilias"
+        class="aviso aviso--erro"
+      >
+        {{ erroFamilias }}
+      </p>
+      <template v-else-if="relatorioFamilias">
+        <p class="campo__dica">
+          Conta como atendida a família que {{ relatorioFamilias.dados.criterio }}. O cadastro sozinho não conta, e famílias inativadas continuam nos períodos em que foram atendidas.
+        </p>
+        <div
+          v-if="!relatorioFamilias.dados.familias.length"
+          class="vazio"
+        >
+          Nenhuma família atendida no período escolhido.
+        </div>
+        <template v-else>
+          <ExportarRelatorio
+            :tabela="tabelaFamiliasAtendidas(relatorioFamilias.dados, relatorioFamilias.filtros)"
+            :gerado-em="relatorioFamilias.geradoEm"
+          />
+          <h3 class="secao-titulo">
+            Famílias atendidas ({{ relatorioFamilias.dados.familias.length }})
+          </h3>
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th>Responsável</th>
+                <th>Telefone</th>
+                <th>Doações recebidas</th>
+                <th>Presenças</th>
+                <th>Primeiro atendimento</th>
+                <th>Último atendimento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="f in relatorioFamilias.dados.familias"
+                :key="f.familiaId"
+              >
+                <td>{{ f.nome }}{{ f.situacao === 'inativa' ? ' (inativa)' : '' }}</td>
+                <td>{{ f.telefone || '—' }}</td>
+                <td>{{ f.doacoes }}</td>
+                <td>{{ f.presencas }}</td>
+                <td>{{ formatarData(f.primeiroAtendimento) }}</td>
+                <td>{{ formatarData(f.ultimoAtendimento) }}</td>
               </tr>
             </tbody>
           </table>

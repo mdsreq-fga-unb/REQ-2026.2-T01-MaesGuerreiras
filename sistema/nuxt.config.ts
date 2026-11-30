@@ -37,7 +37,7 @@ export default defineNuxtConfig({
     redirectOptions: {
       login: '/login',
       callback: '/confirmar',
-      exclude: ['/'],
+      exclude: ['/', '/agenda'],
     },
   },
 })

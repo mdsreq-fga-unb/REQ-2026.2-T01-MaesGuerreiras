@@ -435,3 +435,18 @@ export type ItemNecessarioResposta = {
   quantidade: number | null
   publicadoEm: string
 }
+
+export type SolicitacaoExclusaoResposta = {
+  id: string
+  tipoTitular: 'familia' | 'participante' | null
+  cadastroId: string | null
+  titularNome: string
+  motivo: string | null
+  recebidaEm: string
+  prazoResposta: string
+  etapa: 'recebida' | 'em_analise' | 'atendida' | 'negada'
+  etapaEm: string
+  justificativaNegativa: string | null
+  titularAvisadoEm: string | null
+  etapas: Array<{ etapa: 'recebida' | 'em_analise' | 'atendida' | 'negada', data: string, justificativa: string | null }>
+}

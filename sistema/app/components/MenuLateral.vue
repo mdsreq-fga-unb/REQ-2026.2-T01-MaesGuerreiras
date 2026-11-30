@@ -62,6 +62,7 @@ const secoes = computed<Secao[]>(() => {
       itens: [
         { rotulo: 'Consentimentos', para: '/painel/consentimentos', soCoord: false },
         { rotulo: 'Autorização de imagem', para: '/painel/autorizacao-imagem', soCoord: false },
+        { rotulo: 'Solicitações de exclusão', para: '/painel/solicitacoes-exclusao', soCoord: true },
         { rotulo: 'Usuários e perfis', para: '/painel/usuarios', soCoord: true },
       ],
     },

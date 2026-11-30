@@ -7,6 +7,17 @@
 
 <p align="center"><sub>Ambiente de testes, só com dados fictícios até a liberação para uso real.</sub></p>
 
+<div align="center">
+
+| Perfil | E-mail | Senha |
+|---|---|---|
+| Coordenação | `coordenacao@exemplo.local` | `Squad5##` |
+| Voluntário | `voluntario@exemplo.local` | `voluntarios##` |
+
+<sub>Contas de teste da homologação. Não use essas senhas no ambiente de produção.</sub>
+
+</div>
+
 <p align="center">
   Requisitos de Software · 2026.2 · Turma 01 · FCTE/UnB<br>
   Cliente: Associação Mães Guerreiras (Cidade Estrutural, DF)

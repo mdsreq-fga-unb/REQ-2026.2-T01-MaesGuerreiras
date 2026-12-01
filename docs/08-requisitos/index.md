@@ -902,6 +902,17 @@ protótipo validado e de critérios para a Sprint 7; os dois pontos foram tratad
 | **E**mergente | Mudanças registradas no [Histórico de evolução](../14-historico/index.md), de MUD-001 a MUD-047. | Nenhum. |
 | **P**riorizado | Ordem única no catálogo; `scripts/catalogo.py verificar` aponta posições repetidas. | Nenhum. |
 
+### Revisão do DEEP (01/12/2026)
+
+A verificação de 13/11, acima, fica como registro da época. Ela falava em critérios "antes da sprint em que entram" para os outros 25 RFs e em velocidade ainda sem base. Em 01/12:
+
+| Característica | Situação | Achado |
+| :--- | :--- | :--- |
+| **D**etalhado adequadamente | Os 43 RFs planejados têm critérios de aceitação: os da Sprint 8 e do Fechamento foram escritos em 26/11 ([MUD-057](../14-historico/index.md#mud-057)). As pendências de definição dos RFs da Sprint 8 receberam decisão provisória (MUD-100 a MUD-113), a confirmar com a coordenação. | RF03, RF04 e RF05 ainda têm *Pendente de definição* na ficha. |
+| **E**stimado | Esforço de 1 a 4 em cada RF. Velocidade medida na Sprint 7: cerca de 19 pontos implementados e 9 concluídos pela DoD por semana ([6.3](../01-visao-produto/index.md#63-velocidade-necessaria)). | Nenhum. |
+| **E**mergente | Mudanças registradas no [Histórico de evolução](../14-historico/index.md), de MUD-001 em diante. | Nenhum. |
+| **P**riorizado | Ordem única no catálogo; RF06 e RF07 (valor 1) fora do plano do semestre. | Nenhum. |
+
 ## Verificação INVEST das histórias da Sprint 7 (13/11/2026) {#invest}
 
 O INVEST verifica cada história de usuário. Foi aplicado como checklist às 12 histórias da

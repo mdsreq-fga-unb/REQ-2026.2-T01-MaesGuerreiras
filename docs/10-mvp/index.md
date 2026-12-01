@@ -179,6 +179,13 @@ estar liberado para dados reais.
 | Validação com usuários | Quem vai usar confirmou que o RF resolve a tarefa? | Validado por Makio em homologação: os RFs da Sprint 6 em 02/11 e as tarefas da Sprint 7 em 15/11. **Sem validação:** RF29 (justificar falta) e RF30 (corrigir frequência), que não entraram nas tarefas de 15/11 e têm só testes automatizados, que são verificação; e o registro de doação pela coordenadora sem ajuda (seção [2.7](../01-visao-produto/index.md#27-beneficios-esperados)) | [Ata de 02/11](../00-atas/index.md#ata-de-02112026) · [ata de 15/11](../00-atas/index.md#ata-de-15112026) |
 | Liberação para uso real | O sistema pode receber dados reais da associação? | **Não.** O portão está fechado: faltam o backup testado, a validação dos procedimentos provisórios e a autorização da coordenação | [Portão de liberação](../01-visao-produto/index.md#64-portao-de-liberacao-para-uso-real) |
 
+**Atualização posterior ao quadro (28/11 a 01/12/2026).** O quadro acima registra a situação de 27/11 e foi mantido como estava. Depois dele:
+
+- **Validação do RF29 e do RF30:** Makio validou os dois em homologação em 28/11, com tarefas e dados fictícios; a justificativa pela Coordenação falhou e a janela de correção tinha defeitos (issues #135 e #136). Em 30/11, depois das correções, ele revalidou o RF27, o RF29 e o RF30 e deu o aceite ([ata de 28/11](../00-atas/index.md#ata-de-28112026), [ata de 30/11](../00-atas/index.md#ata-de-30112026)).
+- **Limites desses testes:** as tarefas de corrigir a chamada de um dia anterior (CA-RF30-02 fora do prazo e CA-RF30-03 em outra data) não foram executadas, porque a tela só abre a chamada do dia. Esses cenários continuam cobertos só pelos testes automatizados.
+- **Conclusão funcional:** em 01/12, a equipe remarcou as caixas de DoD dos seis RFs reabertos em 27/11 (RF14, RF16, RF19, RF27, RF28 e RF31) na issue #65, e o catálogo passou a registrar os 19 RFs do MVP como concluídos.
+- **Liberação para uso real:** sem mudança. O portão continua fechado.
+
 **Por que 20 e por que 19.** Em 16/11, o cronograma registrou 20 RFs concluídos e o MVP tem 19. A
 diferença é o [RF12](../08-requisitos/index.md#rf12) (consultar saldo): ele é complemento (Fatia 2),
 mas teve tanto o cálculo de saldo quanto a tela completa de consulta antecipados e entregues

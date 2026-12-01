@@ -678,13 +678,13 @@ de aceitação.
 
 *Como ler:* cada caixa arredondada é uma situação em que a chamada (em cima) ou o registro de um
 participante (embaixo) pode estar. Cada seta é uma ação, e o texto entre colchetes é a condição para
-ela acontecer. As regras vêm de [RN15](../08-requisitos/regras.md#rn15) (abertura só na data do
-encontro), [RN16](../08-requisitos/regras.md#rn16) (falta justificada) e
-[RN17](../08-requisitos/regras.md#rn17) (quem corrige e até quando). A sinalização por faltas
+ela acontecer. As regras vêm de [RN15](../08-requisitos/regras.md#rn15) (abertura dentro do prazo do
+encontro: até 24 horas após o término da atividade, mais 24 horas em caso de falha de conexão), [RN16](../08-requisitos/regras.md#rn16) (falta justificada) e
+[RN17](../08-requisitos/regras.md#rn17) (quem corrige e até quando, no mesmo prazo de 24 horas). A sinalização por faltas
 seguidas ([RN18](../08-requisitos/regras.md#rn18)) fica fora do MVP.
 
-*Situação:* proposta da equipe em 15/11/2026, a conferir com as fichas na retrospectiva da Sprint 7
-e a mostrar ao Makio.
+*Situação:* proposta da equipe em 15/11/2026, revista em 01/12/2026 para seguir a redação vigente da
+RN15 e da RN17 (prazo de 24 horas após o término, em vez de "data do encontro" e "fim do dia").
 
 #### Ligação com as fichas
 
@@ -743,8 +743,8 @@ atividades de Engenharia de Requisitos descritas na seção [5](#5-engenharia-de
 | Sprint 5 | 06/10 a 19/10 | Doações com acesso seguro (Entrega Parcial 3) | RF39 a RF42, RF08 a RF12 | Critérios de aceitação de RF08 a RF12 e RF39 a RF42; replanejamento em 17/10. Nenhuma história implementada | Não realizada (produto) | |
 | Sprint 6 | 20/10 a 02/11 | **Compromisso:** a coordenadora registra doações com acesso seguro | T01 e os [itens da Sprint 6](../08-requisitos/index.md#sprint-6) | T01: esqueleto do sistema (PR #31), Supabase e homologação na Vercel. Back-end de acesso, consentimentos e doações (PR #43) e telas conforme o protótipo (PR #51), em homologação; protótipo validado com o Makio em 26/10 e funcionalidades da Sprint 6 validadas por ele em homologação em 02/11. Verificação da DoD em 02/11: **nenhum dos 8 RFs concluído**. Faltam testes automatizados por regra e CI ligado ao commit, a correção da #47 e o registro de doação pela coordenadora sem ajuda. Os 8 RFs seguiram para a Sprint 7 e passaram na DoD em 16/11 | Não realizada (DoD) | [Back-end](../00-evidencias/index.md#sprint-6-back-end-de-acesso-consentimentos-e-doacoes-issue-33) · [Protótipo, 26/10](../00-evidencias/index.md#avaliacao-do-prototipo-26102026) · [Validação da Sprint 6](../00-evidencias/index.md#validacao-da-sprint-6-com-makio-02112026) · DoD na issue #35 |
 | Sprint 7 | 03/11 a 16/11 | **Compromisso:** fechar o MVP (R1, a doação chega à família, e R2, a educadora faz a chamada) | [12 itens da Sprint 7](../08-requisitos/index.md#sprint-7), todos do MVP, e os 8 RFs da Sprint 6 que não passaram na DoD | Back-end (PR #68) e telas (PR #82) de famílias, participantes, turmas, destinação e frequência, em homologação com dados fictícios. Validação com o Makio em 15/11, em teste de usabilidade baseado em tarefas, sem ajustes pedidos; RF29 e RF30 não entraram nas tarefas. Verificação da DoD em 16/11, reconciliada em 27/11 ([13.8](../13-dor-dod/index.md#138-reconciliacao-da-dod-27112026)): **6 dos 12 RFs da Sprint 7 concluídos** (RF10, RF18, RF20, RF23, RF29 e RF30) e os 8 da Sprint 6. RF14, RF16, RF27 e RF28 voltaram para em andamento porque o RNF16 não foi implementado; RF19 e RF31, porque falta a medição do RNF03. O MVP não está completo: R1 depende do RF14, e R2, do RF27 e do RF28 ([10.8](../10-mvp/index.md#108-situacao-do-mvp-27112026)) | Não realizada (MVP incompleto) | [Validação da Sprint 7, 15/11](../00-evidencias/index.md#validacao-da-sprint-7-com-makio-15112026) · DoD nas issues #65 e #35 · [Reconciliação, 27/11](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/65#issuecomment-7220914844) |
-| Sprint 8 | 17/11 a 30/11 | **Compromisso replanejado em 27/11** ([6.3](#63-velocidade-necessaria)): fechar as pendências do MVP e começar os complementos de R3. Sprint reduzida pelas apresentações (24/11 a 26/11) | Planejado em 17/11: [17 itens da Sprint 8](../08-requisitos/index.md#sprint-8), primeiro os de valor 3, depois os de valor 2; T02. Replanejado em 27/11: RNF16 e RNF03 nos 6 RFs do MVP em andamento; depois RF24, RF25 e RF26 | Até 27/11: critérios de aceitação da Sprint 8 e do Fechamento (PR #107); uma issue por RF (#108 a #131); correção do saldo zerado nas telas de entrada e destinação, achado em 25/11 (PR #90, ainda não publicado em homologação, que roda a versão de 16/11); revisão da automação da situação (PR #113). **Nenhum RF da Sprint 8 implementado.** Em 28/11: RNF16 implementado nos cadastros e na chamada, a verificar com 5 minutos sem conexão (RF14, RF16, RF27 e RF28 seguem em andamento). RF13, RF15, RF17, RF21, RF22, RF24, RF25, RF26, RF32, RF33, RF34, RF35, RF36, RF37, RF38, RF43 e RF44 implementados, a verificar em homologação e validar com a coordenação. Impedimentos: apresentações da Unidade 3 e as pendências de DoD do MVP encontradas na reconciliação de 27/11 | Em andamento | Issues #108 a #131 · [PR #107](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/pull/107) · [PR #90](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/pull/90) |
-| Fechamento | 01/12 a 10/12 | Homologar e transferir o sistema ([6.5](#65-fechamento-minimo-e-adicional)) | Mínimo: homologação, T03, T04. Adicional, só se a Sprint 8 fechar o compromisso replanejado: RF15 e RF17 (planejado em 17/11: [6 itens de valor 2](../08-requisitos/index.md#sprint-fechamento)) | — | Prevista | |
+| Sprint 8 | 17/11 a 30/11 | **Compromisso replanejado em 27/11** ([6.3](#63-velocidade-necessaria)): fechar as pendências do MVP e começar os complementos de R3. Sprint reduzida pelas apresentações (24/11 a 26/11) | Planejado em 17/11: [17 itens da Sprint 8](../08-requisitos/index.md#sprint-8), primeiro os de valor 3, depois os de valor 2; T02. Replanejado em 27/11: RNF16 e RNF03 nos 6 RFs do MVP em andamento; depois RF24, RF25 e RF26 | **O replanejamento de 27/11 foi superado.** Até 27/11: critérios de aceitação da Sprint 8 e do Fechamento (PR #107), uma issue por RF (#108 a #131), correção do saldo zerado (PR #90) e revisão da automação da situação (PR #113); nenhum RF da Sprint 8 implementado. Depois de 27/11: RNF16 implementado nos cadastros e na chamada (28/11), e os 23 RFs que faltavam implementados e publicados em homologação (RF01 a RF05, RF13, RF15, RF17, RF21, RF22, RF24 a RF26, RF32 a RF38 e RF43 a RF45), com decisão provisória no lugar das pendências de definição (MUD-100 a MUD-113). Validação com Makio em 28/11 e 30/11 (RF27, RF29 e RF30) e validação final em 30/11. Em 01/12, a equipe marcou as caixas de DoD nas issues, e o catálogo registra **43 de 43 RFs concluídos** | Concluída | Issues #108 a #131 e #65 · [PR #107](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/pull/107) · [atas de 28/11](../00-atas/index.md#ata-de-28112026) e [30/11](../00-atas/index.md#ata-de-30112026) |
+| Fechamento | 01/12 a 10/12 | Homologar e transferir o sistema ([6.5](#65-fechamento-minimo-e-adicional)) | Mínimo: homologação, T03, T04. Adicional: nenhum item pendente, porque os previstos como adicional (RF01 a RF05 e RF44 no plano de 17/11; RF15 e RF17 no replanejamento de 27/11) foram implementados na Sprint 8 | — | Prevista | |
 
 ### 6.3 Velocidade necessária
 
@@ -755,6 +755,7 @@ atividades de Engenharia de Requisitos descritas na seção [5](#5-engenharia-de
 | Sprint 8 (planejado em 17/11) | 17 | 37 de 43 | |
 | Sprint 8 (replanejado em 27/11) | 6 do MVP + 3 (RF24 a RF26) | 23 de 43 | |
 | Fechamento (adicional) | até 2 (RF15 e RF17) | 25 de 43 | |
+| Sprint 8 (realizado até 30/11) | 23 implementados, além dos 20 das Sprints 6 e 7 | 43 de 43 | **43 de 43** (caixas de DoD marcadas em 01/12) |
 
 Dos 45 RFs, 43 estão planejados. RF06 e RF07 receberam valor 1 (*Won't have now*) da cliente e
 [não estão planejados](../08-requisitos/index.md#sprint-nao-planejado) neste semestre.
@@ -784,6 +785,10 @@ pela DoD por semana de desenvolvimento**, e não de 20 RFs por sprint.
 Os demais RFs da Sprint 8 (RF13, RF32 a RF34, RF36, RF38, RF43, RF45, RF21, RF22, RF35 e RF37) e os 6
 do Fechamento (RF01 a RF05 e RF44) deixam de ter previsão neste semestre. A proposta é confirmada com
 Makio na revisão da Sprint 8 (30/11) e comunicada ao professor na mesma revisão.
+
+**Realizado até 30/11.** O replanejamento acima registra o plano de 27/11. A Sprint 8 entregou mais do que ele
+previa: os itens 1 a 3 e também os RFs que tinham ficado sem previsão foram implementados e publicados em
+homologação ([6.2](#62-sprints-previsto-realizado)).
 
 Se o realizado de uma sprint ficar abaixo do previsto, os itens do fim da ordem do catálogo (valor 2:
 relatórios de frequência, painel, histórico de alterações e portal) são comunicados ao professor e ao
@@ -822,15 +827,16 @@ Até o portão ser liberado, os testes usam apenas dados sintéticos.
 **Data de corte de código: 04/12/2026.** Depois dela, nenhuma funcionalidade nova entra; o tempo
 restante é só da transição.
 
-| Compromisso mínimo (protegido) | Adicional (só se a Sprint 8 fechar o previsto) |
-| :--- | :--- |
-| Homologação de todos os RFs concluídos, com a coordenação | RF44 – Histórico de alterações |
-| T03 – Treinamento e manual de uso | RF01 a RF05 – Portal institucional e agenda (trilha CP1) |
-| T04 – Titularidade das contas (Supabase, deploy, domínio) e backup final conferido | |
-| Aceite formal da transição | |
+| Compromisso mínimo (protegido) |
+| :--- |
+| Homologação de todos os RFs concluídos, com a coordenação |
+| T03 – Treinamento e manual de uso |
+| T04 – Titularidade das contas (Supabase, deploy, domínio) e backup final conferido |
+| Aceite formal da transição |
 
-Se a revisão da Sprint 8 (30/11) mostrar que o adicional não cabe até 04/12, isso é comunicado ao
-professor e ao cliente nessa revisão.
+**Adicional: nenhum item pendente.** O adicional mudou entre os planos: RF01 a RF05 e RF44 no plano de 17/11, e
+RF15 e RF17 no replanejamento de 27/11. Todos foram implementados na Sprint 8, então o Fechamento fica só com o
+compromisso mínimo.
 
 ### 6.6 Marcos da disciplina (restrição externa)
 
@@ -932,7 +938,8 @@ A equipe de desenvolvimento é composta por:
 | Sprint | Planejamento | Revisão | Retrospectiva |
 | :--- | :--- | :--- | :--- |
 | Sprint 6 (20/10 a 02/11) | Sem ata. O planejado está nas issues #32 a #36 (abertas em 27/10) | [Protótipo, 26/10](../00-atas/index.md#ata-de-26102026) · [validação em homologação, 02/11](../00-atas/index.md#ata-de-02112026) | 10/11/2026, ata *a registrar* · [gravação](../00-evidencias/index.md#retrospectiva-da-sprint-6-10112026) |
-| Sprint 7 (03/11 a 16/11) | Sem ata. O planejado está nas issues #62 a #66 (abertas em 09/11); entrega do MVP fixada em 16/11/2026 | Prevista até 16/11, com Makio | Prevista para o fim da sprint |
+| Sprint 7 (03/11 a 16/11) | Sem ata. O planejado está nas issues #62 a #66 (abertas em 09/11); entrega do MVP fixada em 16/11/2026 | [Validação em homologação, 15/11](../00-atas/index.md#ata-de-15112026) · [gravação](../00-evidencias/index.md#validacao-da-sprint-7-com-makio-15112026) | Sem registro próprio |
+| Sprint 8 (17/11 a 30/11) | Sem ata. O planejado está nas issues #108 a #131; replanejamento de 27/11 em [6.3](#63-velocidade-necessaria) | [Validação do RF29 e do RF30, 28/11](../00-atas/index.md#ata-de-28112026) · [revalidação do RF27, do RF29 e do RF30, 30/11](../00-atas/index.md#ata-de-30112026) · validação final com Makio em 30/11, com gravação na página de [Evidências](../00-evidencias/index.md) | Sem registro próprio |
 
 Até a Sprint 5, planejamento, revisão e retrospectiva não tiveram registro próprio; as decisões da
 época estão nas [atas](../00-atas/index.md) de 22/09 e 28/09.

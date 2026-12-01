@@ -61,7 +61,7 @@ mais o RF12, que não é do MVP pela matriz (complemento), mas foi entregue junt
 | Release | Concluídos | O que falta para a persona concluir a jornada |
 | :--- | :---: | :--- |
 | R1 – A doação chega à família | 9 de 10 | RF14 (cadastrar família): falta o RNF16, conexão instável. Sem ele, a destinação usa famílias já cadastradas |
-| R2 – A educadora faz a chamada | 5 de 10 | RF16 e RF19 (participantes), RF27 e RF28 (chamada) e RF31 (frequência): faltam o RNF16 ou a medição do RNF03 ([13.8](../13-dor-dod/index.md#138-reconciliacao-da-dod-27112026)). RF29 e RF30 aguardam nova validação com Makio depois das correções das issues [#135]({L}/issues/135) e [#136]({L}/issues/136) |
+| R2 – A educadora faz a chamada | 5 de 10 | RF16 e RF19 (participantes), RF27 e RF28 (chamada) e RF31 (frequência): faltam o RNF16 ou a medição do RNF03 ([13.8](../13-dor-dod/index.md#138-reconciliacao-da-dod-27112026)). RF29 e RF30 aguardam nova validação com Makio depois das correções das issues [#135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/135) e [#136](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/136) |
 
 As duas jornadas do MVP funcionam em homologação, com dados fictícios, mas ainda não estão completas pela
 DoD. A situação de cada requisito muda pela automação ([13.7](../13-dor-dod/index.md#137-como-a-situacao-e-atualizada)).

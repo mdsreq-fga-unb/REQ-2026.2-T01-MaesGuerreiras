@@ -318,7 +318,7 @@ tabela liga cada resultado aos RFs e às condições do teste.
 | RNF03 | RF19 e RF31 | Mesma condição do RF12, nas consultas de participantes e de frequência | **Não medido** | RF19 e RF31 voltaram para em andamento |
 | [RNF16](../08-requisitos/rnf.md#rnf16) · conexão instável | RF14, RF16, RF27 e RF28 | 5 minutos sem conexão durante o cadastro e a chamada, sem perda nem duplicação | **Não implementado** em 27/11. Implementado em 28/11 (rascunho e fila no aparelho, chave de envio contra duplicação; decisões no [RNF16](../08-requisitos/rnf.md#rnf16)), com testes automatizados da fila e da chave; a verificação com 5 minutos sem conexão ainda não foi feita | RF14, RF16, RF27 e RF28 seguem em andamento até a verificação; testes em `sistema/test/envio.test.ts` e `sistema/supabase/tests/rnf16_chave_envio.test.sql` |
 | [RNF01](../08-requisitos/rnf.md#rnf01) · até três passos | RF09 | Ver a linha do RNF01 em [13.5](#135-exemplo-de-aplicacao-rf09-registrar-doacao-recebida) | Passou na contagem (1 passo) | 13.5 |
-| RNF01 | RF27 e RF28 | Contagem até a conclusão da chamada | Não verificado | Já em andamento pelo RNF16 |
+| RNF01 | RF27 e RF28 | Contagem de passos da tela inicial da área restrita até a tela de chamada (acesso à funcionalidade, não a conclusão da chamada) | Não verificado em 27/11 | Já em andamento pelo RNF16 |
 
 **Checklist da issue #35.** A tarefa "Testar autenticação dos dois perfis… e RNF15" estava
 desmarcada, embora as caixas `DoD RF39`, `DoD RF40` e `DoD RF41` estivessem marcadas. O teste foi
@@ -340,6 +340,12 @@ voltaram para "em andamento" pelos defeitos encontrados ([MUD-092](../14-histori
 A evidência de cada RF das Sprints 6 e 7 (versão avaliada, testes, validação e defeitos) fica na
 própria ficha do [catálogo](../08-requisitos/index.md), na linha *Evidência obtida*, ao lado da
 evidência prevista ([MUD-093](../14-historico/index.md#mud-093)).
+
+**Atualização de 30/11 e 01/12/2026.** Depois das correções das issues #135, #136 e #137, Makio revalidou o
+RF27, o RF29 e o RF30 em 30/11 e deu o aceite ([ata de 30/11](../00-atas/index.md#ata-de-30112026)). As tarefas
+de corrigir a chamada de um dia anterior não foram executadas, porque a tela só abre a chamada do dia; esses
+cenários ficam cobertos pelos testes automatizados. Em 01/12, a equipe remarcou na issue #65 as caixas de
+DoD dos seis RFs reabertos em 27/11.
 
 Os RFs em andamento voltam a concluídos quando a evidência for registrada na issue #65 e a caixa for
 marcada de novo. A partir da Sprint 8, a issue de DoD da sprint traz, antes de qualquer caixa

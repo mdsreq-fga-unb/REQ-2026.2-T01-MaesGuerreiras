@@ -18,7 +18,7 @@ condições, critérios, prioridade, entrega, situação e evolução. As outras
     requisito. RNFs e regras de negócio têm registros próprios
     ([8.1](rnf.md) e [8.2](regras.md)); a ligação com cada RF é mantida só na ficha do RF.
 
-> **Situação em 01/12/2026.** RFs concluídos pela DoD: **29 de 43**. Atualizado a partir das issues ([como funciona](../13-dor-dod/index.md#137-como-a-situacao-e-atualizada)).
+> **Situação em 01/12/2026.** RFs concluídos pela DoD: **30 de 43**. Atualizado a partir das issues ([como funciona](../13-dor-dod/index.md#137-como-a-situacao-e-atualizada)).
 
 O MVP é composto por **19 RFs**. A contagem acima considera todos os **43 requisitos planejados**, incluindo complementos e entregas posteriores ao MVP. O RF12, por exemplo, ficou fora do recorte do MVP, mas teve o cálculo e a tela antecipados na Sprint 6. Na verificação de 16/11/2026, os 19 RFs do MVP e o RF12 totalizavam 20 concluídos. A contagem atual pode variar quando requisitos voltam para verificação ou recebem novas pendências; o motivo fica registrado na evolução de cada ficha e no histórico.
 
@@ -116,8 +116,8 @@ Disponibilização das informações institucionais e das atividades da associa�
 
 </details>
 
-<details class="ficha" id="rf05" data-cp="cp1" data-release="trilha-cp1" data-sprint="fechamento" data-mvp="nao" data-situacao="em-andamento" data-valor="2" data-esforco="3" data-ordem="44" data-perfis="visitante" markdown="1">
-<summary><span class="ficha__ordem" title="Posição na ordem do backlog">44º</span> <span class="ficha__id">RF05</span> <span class="ficha__nome">Consultar agenda de atividades</span> <span class="ficha__chips"><span class="chip chip--mvp-nao">MVP: Não</span> <span class="chip">Trilha CP1</span> <span class="chip">Fechamento</span> <span class="chip chip--sit-em-andamento">Em andamento</span></span></summary>
+<details class="ficha" id="rf05" data-cp="cp1" data-release="trilha-cp1" data-sprint="fechamento" data-mvp="nao" data-situacao="concluida" data-valor="2" data-esforco="3" data-ordem="44" data-perfis="visitante" markdown="1">
+<summary><span class="ficha__ordem" title="Posição na ordem do backlog">44º</span> <span class="ficha__id">RF05</span> <span class="ficha__nome">Consultar agenda de atividades</span> <span class="ficha__chips"><span class="chip chip--mvp-nao">MVP: Não</span> <span class="chip">Trilha CP1</span> <span class="chip">Fechamento</span> <span class="chip chip--sit-concluida">Concluída</span></span></summary>
 
 | Parte do registro | Informação |
 | :--- | :--- |
@@ -129,8 +129,8 @@ Disponibilização das informações institucionais e das atividades da associa�
 | Critérios de aceitação | **CA-RF05-01:** O Visitante consegue consultar as atividades divulgadas sem autenticação, identificando data, horário, local e público a que se destinam.<br> **CA-RF05-02:** Ao filtrar por período, a consulta apresenta somente as atividades cujas datas correspondem ao período informado.<br>**CA-RF05-03:** Ao filtrar por tipo de atividade, a consulta apresenta somente as atividades do tipo selecionado. Quando os dois filtros são usados juntos, os resultados atendem às duas condições.<br>**CA-RF05-04:** Quando não existem atividades correspondentes aos filtros, o sistema informa a ausência de resultados e mantém os filtros utilizados.<br>**CA-RF05-05:** A consulta apresenta os resultados em até 3 segundos em pelo menos 95% das requisições, em conexão móvel 3G/4G, conforme o RNF03.<br>Evidência prevista: Consulta pública, filtros isolados e combinados, resultado vazio, conferência das informações atualizadas pelo RF04 e medição do RNF03.<br>**Pendente de definição:** O filtro de tipo depende de esse dado estar definido no cadastro de atividades do RF03. |
 | Priorização | Valor **2** (fonte: avaliação da cliente por requisito, planilha de priorização v2) · Esforço **3** · Risco: — · Posição **44** na ordem<br>**Valor (cliente):** Could have, critério: impacto para os usuários. «É a parte visível do RF03. A comunidade da Estrutural já acompanha avisos pelo WhatsApp, que chega sem a pessoa precisar abrir um site; a adesão a uma página nova é incerta.»<br>**Esforço (equipe):** esforço 3 · complexidade 2 · lacuna 3 → consolidado 2,7<br>**Leitura da matriz:** Entrega futura (valor 2 · esforço 3). Depois do MVP. |
 | Entrega | MVP: **não**, conforme a nova matriz (planilha v2) · Release **Trilha CP1** · **Fechamento** · Iceberg: Base |
-| Situação | Em andamento |
-| Evolução | 31/10/2026 · Releases e sprints alinhadas à nova matriz (opção 1): sprint 8 → Fechamento. ([MUD-018](../14-historico/index.md#mud-018))<br>26/11/2026 · Incluídos critérios de aceitação para os 23 RFs previstos para a Sprint 8 e o fechamento, com evidências previstas e pendências de definição identificadas. ([MUD-057](../14-historico/index.md#mud-057))<br>26/11/2026 · Situação: Não iniciada → Em andamento (issue #112). ([MUD-062](../14-historico/index.md#mud-062)) |
+| Situação | Concluída |
+| Evolução | 31/10/2026 · Releases e sprints alinhadas à nova matriz (opção 1): sprint 8 → Fechamento. ([MUD-018](../14-historico/index.md#mud-018))<br>26/11/2026 · Incluídos critérios de aceitação para os 23 RFs previstos para a Sprint 8 e o fechamento, com evidências previstas e pendências de definição identificadas. ([MUD-057](../14-historico/index.md#mud-057))<br>26/11/2026 · Situação: Não iniciada → Em andamento (issue #112). ([MUD-062](../14-historico/index.md#mud-062))<br>01/12/2026 · Situação: Em andamento → Concluída (issue #112). ([MUD-125](../14-historico/index.md#mud-125)) |
 
 </details>
 

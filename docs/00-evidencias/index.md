@@ -525,6 +525,12 @@ resultados e o aceite. Resumo na [ata de 30/11](../00-atas/index.md#ata-de-30112
 
 </div>
 
+## Validação final com Makio - 30/11/2026
+
+Gravação da reunião de validação final do sistema com Makio, em homologação e com dados fictícios, ao fim da Sprint 8.
+
+<iframe width="100%" height="480" src="https://www.youtube.com/embed/U71Y-xmTan8" title="Validação final com Makio, 30/11/2026" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
 ## Retrospectiva da Sprint 6 - 10/11/2026
 
 Gravação da retrospectiva da Sprint 6, feita pela equipe.
@@ -536,6 +542,12 @@ Gravação da retrospectiva da Sprint 6, feita pela equipe.
 Gravação da apresentação do projeto referente à Unidade 3 da disciplina.
 
 <iframe width="100%" height="480" src="https://www.youtube.com/embed/7XBCg7caKd0" title="Apresentação da Unidade 3, 16/11/2026" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+## Apresentação final da Unidade 4
+
+Gravação da apresentação final do projeto referente à Unidade 4 da disciplina.
+
+<iframe width="100%" height="480" src="https://www.youtube.com/embed/FjapZGeY2pY" title="Apresentação final da Unidade 4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ## Rastreabilidade das verificações automatizadas por versão
 

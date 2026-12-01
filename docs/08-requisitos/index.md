@@ -18,7 +18,7 @@ condições, critérios, prioridade, entrega, situação e evolução. As outras
     requisito. RNFs e regras de negócio têm registros próprios
     ([8.1](rnf.md) e [8.2](regras.md)); a ligação com cada RF é mantida só na ficha do RF.
 
-> **Situação em 01/12/2026.** RFs concluídos pela DoD: **17 de 43**. Atualizado a partir das issues ([como funciona](../13-dor-dod/index.md#137-como-a-situacao-e-atualizada)).
+> **Situação em 01/12/2026.** RFs concluídos pela DoD: **18 de 43**. Atualizado a partir das issues ([como funciona](../13-dor-dod/index.md#137-como-a-situacao-e-atualizada)).
 
 O MVP é composto por **19 RFs**. A contagem acima considera todos os **43 requisitos planejados**, incluindo complementos e entregas posteriores ao MVP. O RF12, por exemplo, ficou fora do recorte do MVP, mas teve o cálculo e a tela antecipados na Sprint 6. Na verificação de 16/11/2026, os 19 RFs do MVP e o RF12 totalizavam 20 concluídos. A contagem atual pode variar quando requisitos voltam para verificação ou recebem novas pendências; o motivo fica registrado na evolução de cada ficha e no histórico.
 
@@ -419,8 +419,8 @@ Gestão das inscrições e dos atendimentos nas atividades. **Valor de negócio 
 
 </details>
 
-<details class="ficha" id="rf21" data-cp="cp4" data-release="r3" data-sprint="8" data-mvp="nao" data-situacao="em-andamento" data-valor="2" data-esforco="3" data-ordem="35" data-perfis="coordenacao" markdown="1">
-<summary><span class="ficha__ordem" title="Posição na ordem do backlog">35º</span> <span class="ficha__id">RF21</span> <span class="ficha__nome">Atualizar turma de atividade</span> <span class="ficha__chips"><span class="chip chip--mvp-nao">MVP: Não</span> <span class="chip">R3</span> <span class="chip">Sprint 8</span> <span class="chip chip--sit-em-andamento">Em andamento</span></span></summary>
+<details class="ficha" id="rf21" data-cp="cp4" data-release="r3" data-sprint="8" data-mvp="nao" data-situacao="concluida" data-valor="2" data-esforco="3" data-ordem="35" data-perfis="coordenacao" markdown="1">
+<summary><span class="ficha__ordem" title="Posição na ordem do backlog">35º</span> <span class="ficha__id">RF21</span> <span class="ficha__nome">Atualizar turma de atividade</span> <span class="ficha__chips"><span class="chip chip--mvp-nao">MVP: Não</span> <span class="chip">R3</span> <span class="chip">Sprint 8</span> <span class="chip chip--sit-concluida">Concluída</span></span></summary>
 
 | Parte do registro | Informação |
 | :--- | :--- |
@@ -433,8 +433,8 @@ Gestão das inscrições e dos atendimentos nas atividades. **Valor de negócio 
 ```
 | Priorização | Valor **2** (fonte: avaliação da cliente por requisito, planilha de priorização v2) · Esforço **3** · Risco: Baixo · Posição **35** na ordem<br>**Valor (cliente):** Could have, critério: urgência. «As turmas têm período definido. Mudar dia ou vagas no meio do período é exceção, e dá para contornar encerrando e criando outra.»<br>**Esforço (equipe):** esforço 3 · complexidade 3 · lacuna 2 → consolidado 2,7. Esforço maior, pois precisa checar inscritos e lista de espera antes de salvar.<br>**Leitura da matriz:** Entrega futura (valor 2 · esforço 3). Depois do MVP. |
 | Entrega | MVP: **não**, conforme a nova matriz (planilha v2) · Release **R3** · Sprint **8** · Iceberg: Meio |
-| Situação | Em andamento |
-| Evolução | 29/10/2026 · Nova matriz, com o valor dado pela cliente por requisito (planilha v2): valor 4 → 2; MVP: complemento → não. ([MUD-015](../14-historico/index.md#mud-015))<br>31/10/2026 · Releases e sprints alinhadas à nova matriz (opção 1): release R2 → R3; sprint 7 → 8. ([MUD-018](../14-historico/index.md#mud-018))<br>26/11/2026 · Incluídos critérios de aceitação para os 23 RFs previstos para a Sprint 8 e o fechamento, com evidências previstas e pendências de definição identificadas. ([MUD-057](../14-historico/index.md#mud-057))<br>26/11/2026 · Situação: Não iniciada → Em andamento (issue #117). ([MUD-068](../14-historico/index.md#mud-068))<br>28/11/2026 · RF21 implementado, ainda sem verificação em homologação nem validação com a coordenação. ([MUD-102](../14-historico/index.md#mud-102))<br>30/11/2026 · A ficha ganha a linha Evidência obtida, com o que já foi verificado e o que falta para a DoD. ([MUD-118](../14-historico/index.md#mud-118)) |
+| Situação | Concluída |
+| Evolução | 29/10/2026 · Nova matriz, com o valor dado pela cliente por requisito (planilha v2): valor 4 → 2; MVP: complemento → não. ([MUD-015](../14-historico/index.md#mud-015))<br>31/10/2026 · Releases e sprints alinhadas à nova matriz (opção 1): release R2 → R3; sprint 7 → 8. ([MUD-018](../14-historico/index.md#mud-018))<br>26/11/2026 · Incluídos critérios de aceitação para os 23 RFs previstos para a Sprint 8 e o fechamento, com evidências previstas e pendências de definição identificadas. ([MUD-057](../14-historico/index.md#mud-057))<br>26/11/2026 · Situação: Não iniciada → Em andamento (issue #117). ([MUD-068](../14-historico/index.md#mud-068))<br>28/11/2026 · RF21 implementado, ainda sem verificação em homologação nem validação com a coordenação. ([MUD-102](../14-historico/index.md#mud-102))<br>30/11/2026 · A ficha ganha a linha Evidência obtida, com o que já foi verificado e o que falta para a DoD. ([MUD-118](../14-historico/index.md#mud-118))<br>01/12/2026 · Situação: Em andamento → Concluída (issue #117). ([MUD-120](../14-historico/index.md#mud-120)) |
 
 </details>
 

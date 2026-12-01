@@ -53,7 +53,7 @@ Disponibilização das informações institucionais e das atividades da associa�
 | História de usuário | Como **coordenadora**, quero publicar o histórico, a missão, o endereço e os contatos da associação, para que a comunidade e os apoiadores encontrem essas informações em um só lugar. |
 | Origem | [CP1 · Portal institucional e agenda de atividades](../01-visao-produto/index.md#23-caracteristicas-de-produto) · objetivos OE1, OE5 · atividade [C1 Conhecer a associação](../12-mapa/index.md#jornada-c) |
 | Agentes | Coordenação: publica |
-| Condições | **RNFs:** nenhum específico, mais os [RNFs gerais](rnf.md#rnfs-gerais)<br>**Regras:** nenhuma específica<br>**Depende de:** [T01](#t01)<br>**Necessário para:** [RF02](#rf02), [RF03](#rf03), [RF06](#rf06), [RF13](#rf13) |
+| Condições | **RNFs:** nenhum específico, mais os [RNFs gerais](rnf.md#rnfs-gerais)<br>**Regras:** nenhuma específica<br>**Depende de:** ambiente técnico configurado, conforme as [tecnologias do projeto](../01-visao-produto/index.md#24-tecnologias-a-serem-utilizadas)<br>**Necessário para:** [RF02](#rf02), [RF03](#rf03), [RF06](#rf06), [RF13](#rf13) |
 | Critérios de aceitação | **CA-RF01-01:** A Coordenação consegue publicar o histórico, a missão, o endereço e as formas de contato da associação.<br>**CA-RF01-02:** As informações publicadas ficam disponíveis na área pública, sem exigir autenticação.<br>**CA-RF01-03:** O conteúdo apresentado na área pública corresponde ao que foi salvo pela Coordenação.<br>**CA-RF01-04:** Voluntário e Visitante não conseguem publicar conteúdo institucional, inclusive por acesso direto à operação.<br>Evidência prevista: Publicação de informações fictícias pela Coordenação, conferência pública sem autenticação e tentativas de publicação pelos perfis sem permissão.<br>*Evidência obtida:* versão [`f866eac`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/commit/f866eac), CI verde ([execução](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/actions/runs/46278270155)), caixa `DoD` ainda não marcada · **Verificação:** verificação em homologação por Pedro (29/11 e 30/11), com contas de teste e dados fictícios; sem teste automatizado próprio de publicação · **Validação:** aguarda a validação de Makio; regra dos quatro campos obrigatórios e protótipo ainda não confirmados · **Defeitos e pendências:** nenhum defeito registrado; falta teste automatizado do RF01. |
 | Priorização | Valor **2** (fonte: avaliação da cliente por requisito, planilha de priorização v2) · Esforço **2** · Risco: — · Posição **40** na ordem<br>**Valor (cliente):** Could have, critério: contribuição para os objetivos do projeto. «História, missão e endereço mudam raramente e já estão no Instagram. Uma página própria dá credibilidade a apoiadores e editais, mas não reduz nenhuma das dores levantadas (doação sem registro, dados isolados, chamada em papel).»<br>**Esforço (equipe):** esforço 2 · complexidade 2 · lacuna 2 → consolidado 2,0<br>**Leitura da matriz:** Entrega futura (valor 2 · esforço 2). Depois do MVP. |
 | Entrega | MVP: **não**, conforme a nova matriz (planilha v2) · Release **Trilha CP1** · **Fechamento** · Iceberg: Base |
@@ -808,7 +808,7 @@ Controle de acesso e proteção dos dados tratados pela solução. **Valor de ne
 | História de usuário | Como **voluntária de atendimento**, quero entrar na área restrita com meu usuário e senha, para usar as funções do meu perfil com segurança. |
 | Origem | [CP7 · Perfis de acesso e proteção de dados](../01-visao-produto/index.md#23-caracteristicas-de-produto) · objetivos OE6 · atividade [A1 Dar acesso à equipe](../12-mapa/index.md#jornada-a) |
 | Agentes | Voluntário: autentica · Coordenação: autentica |
-| Condições | **RNFs:** [RNF07](rnf.md#rnf07), [RNF15](rnf.md#rnf15), mais os [RNFs gerais](rnf.md#rnfs-gerais)<br>**Regras:** nenhuma específica<br>**Depende de:** [T01](#t01)<br>**Necessário para:** [RF08](#rf08), [RF39](#rf39), [RF42](#rf42) |
+| Condições | **RNFs:** [RNF07](rnf.md#rnf07), [RNF15](rnf.md#rnf15), mais os [RNFs gerais](rnf.md#rnfs-gerais)<br>**Regras:** nenhuma específica<br>**Depende de:** ambiente técnico configurado, conforme as [tecnologias do projeto](../01-visao-produto/index.md#24-tecnologias-a-serem-utilizadas)<br>**Necessário para:** [RF08](#rf08), [RF39](#rf39), [RF42](#rf42) |
 | Critérios de aceitação | **CA-RF41-01**: Voluntário e Coordenação entram com credenciais válidas; credenciais incorretas não dão acesso.<br>**CA-RF41-02**: Funções restritas exigem autenticação, e as credenciais trafegam cifradas (RNF07).<br>**CA-RF41-03**: A sessão termina após 30 minutos sem atividade (RNF15).<br>**CA-RF41-04**: Após cinco tentativas incorretas seguidas, novas tentativas ficam bloqueadas por 15 minutos (RNF15).<br>*Evidência prevista:* testes de credenciais, acesso sem login, bloqueio, expiração e cifragem. Validação: entrada e acesso às funções do perfil com Makio.<br>*Evidência obtida:* versão [`fb792c1`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/commit/fb792c1), CI verde ([execução](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/actions/runs/42723988006)), caixa `DoD` na [issue #35](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/35) (10/11) · **Verificação:** [`acesso.test.ts`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/blob/main/sistema/test/acesso.test.ts) › RF41 autenticação e RNF15; RNF15 verificado manualmente em homologação em 02/11; RNF07: testes de banco do controle de acesso, 42 de 42 ([13.8](../13-dor-dod/index.md#138-reconciliacao-da-dod-27112026)) · **Validação:** Makio testou em homologação, sem ajustes novos ([ata de 02/11](../00-atas/index.md#ata-de-02112026)) · **Defeitos e pendências:** nenhum registrado. A tarefa de autenticação da checklist da issue #35 foi marcada em 27/11 ([13.8](../13-dor-dod/index.md#138-reconciliacao-da-dod-27112026)). |
 | Priorização | Valor **4** (fonte: avaliação da cliente por requisito, planilha de priorização v2) · Esforço **2** · Risco: Alto: segurança (RNF15) · Posição **2** na ordem<br>**Valor (cliente):** Must have, critério: dependência para viabilizar outras funcionalidades. «Todo RF da área restrita depende dele. Sem login, os perfis do RF40 não têm efeito. A seção 8.5 já reconhece isso para justificar a entrada no MVP; o certo é refletir isso no próprio valor.»<br>**Esforço (equipe):** esforço 3 · complexidade 3 · lacuna 1 → consolidado 2,3. Envolve sessão, expiração e bloqueio por tentativas (RNF15). Tem várias dependências, mas a equipe domina login e sessão.<br>**Leitura da matriz:** Forte candidato ao MVP (valor 4 · esforço 2). Entra no MVP. Faz parte do fluxo mínimo de doação, cadastro, inscrição, chamada, acesso e consentimento. |
 | Entrega | MVP: **sim**, definido pela nova matriz (valor dado pela cliente na planilha v2) · Release **R1** · Sprint **6** · Iceberg: Topo |
@@ -849,7 +849,7 @@ Controle de acesso e proteção dos dados tratados pela solução. **Valor de ne
 | Priorização | Valor **3** (fonte: avaliação da cliente por requisito, planilha de priorização v2) · Esforço **2** · Risco: Médio: LGPD · Posição **33** na ordem<br>**Valor (cliente):** Should have, critério: obrigatoriedade legal, normativa ou institucional. «O direito à eliminação é da LGPD (art. 18), e o prazo de 15 dias já foi validado. Mas pedidos devem ser raros, e no início podem ser atendidos por um procedimento fora do sistema. Precisa estar definido antes de usar dados reais.»<br>**Esforço (equipe):** esforço 3 · complexidade 2 · lacuna 2 → consolidado 2,3. O RF só registra e acompanha as etapas (recebida, em análise, atendida ou negada) com datas e justificativa. O prazo de 15 dias já foi validado.<br>**Leitura da matriz:** Candidato ao MVP (valor 3 · esforço 2). Entre os primeiros da Fatia 2, conforme a capacidade das sprints. |
 | Entrega | MVP: **complemento** (Fatia 2), conforme a nova matriz (planilha v2) · Release **R4** · Sprint **8** · Iceberg: Base |
 | Situação | Concluída |
-| Evolução | 29/10/2026 · Nova matriz, com o valor dado pela cliente por requisito (planilha v2): esforço 3 → 2; MVP: não → complemento. ([MUD-015](../14-historico/index.md#mud-015))<br>31/10/2026 · Releases e sprints alinhadas à nova matriz (opção 1): sprint Fechamento → 8. ([MUD-018](../14-historico/index.md#mud-018))<br>26/11/2026 · Incluídos critérios de aceitação para os 23 RFs previstos para a Sprint 8 e o fechamento, com evidências previstas e pendências de definição identificadas. ([MUD-057](../14-historico/index.md#mud-057))<br>26/11/2026 · Situação: Não iniciada → Em andamento (issue #129). ([MUD-080](../14-historico/index.md#mud-080))<br>30/11/2026 · RF43 implementado na tela Solicitações de exclusão, só para a Coordenação, ainda sem verificação em homologação nem validação com a coordenação. ([MUD-110](../14-historico/index.md#mud-110))<br>Pendente · Prioridade do bloco de LGPD avançada aguarda a coordenação.<br>01/12/2026 · Situação: Em andamento → Concluída (issue #129). ([MUD-121](../14-historico/index.md#mud-121)) |
+| Evolução | 29/10/2026 · Nova matriz, com o valor dado pela cliente por requisito (planilha v2): esforço 3 → 2; MVP: não → complemento. ([MUD-015](../14-historico/index.md#mud-015))<br>31/10/2026 · Releases e sprints alinhadas à nova matriz (opção 1): sprint Fechamento → 8. ([MUD-018](../14-historico/index.md#mud-018))<br>26/11/2026 · Incluídos critérios de aceitação para os 23 RFs previstos para a Sprint 8 e o fechamento, com evidências previstas e pendências de definição identificadas. ([MUD-057](../14-historico/index.md#mud-057))<br>26/11/2026 · Situação: Não iniciada → Em andamento (issue #129). ([MUD-080](../14-historico/index.md#mud-080))<br>30/11/2026 · RF43 implementado na tela Solicitações de exclusão, só para a Coordenação, ainda sem verificação em homologação nem validação com a coordenação. ([MUD-110](../14-historico/index.md#mud-110))<br>01/12/2026 · Situação: Em andamento → Concluída (issue #129). ([MUD-121](../14-historico/index.md#mud-121))<br>Pendente · Prioridade do bloco de LGPD avançada aguarda a coordenação. |
 
 </details>
 
@@ -885,59 +885,9 @@ Controle de acesso e proteção dos dados tratados pela solução. **Valor de ne
 | Priorização | Valor **3** (fonte: avaliação da cliente por requisito, planilha de priorização v2) · Esforço **2** · Risco: Baixo · Posição **34** na ordem<br>**Valor (cliente):** Should have, critério: obrigatoriedade legal, normativa ou institucional. «A associação publica fotos das oficinas no Instagram com frequência. Antes de cada post com crianças, alguém precisa conferir a autorização. Vira 4 assim que houver participantes cadastrados com fotos sendo publicadas.»<br>**Esforço (equipe):** esforço 2 · complexidade 2 · lacuna 2 → consolidado 2,0. Consulta por titular e por meio, com regra de revogação. Depende do RF42.<br>**Leitura da matriz:** Candidato ao MVP (valor 3 · esforço 2). Entre os primeiros da Fatia 2, conforme a capacidade das sprints. |
 | Entrega | MVP: **complemento** (Fatia 2), conforme a nova matriz (planilha v2) · Release **R4** · Sprint **8** · Iceberg: Base |
 | Situação | Concluída |
-| Evolução | 29/10/2026 · Nova matriz, com o valor dado pela cliente por requisito (planilha v2): esforço 3 → 2; MVP: não → complemento. ([MUD-015](../14-historico/index.md#mud-015))<br>31/10/2026 · Releases e sprints alinhadas à nova matriz (opção 1): sprint Fechamento → 8. ([MUD-018](../14-historico/index.md#mud-018))<br>26/11/2026 · Incluídos critérios de aceitação para os 23 RFs previstos para a Sprint 8 e o fechamento, com evidências previstas e pendências de definição identificadas. ([MUD-057](../14-historico/index.md#mud-057))<br>26/11/2026 · Situação: Não iniciada → Em andamento (issue #131). ([MUD-082](../14-historico/index.md#mud-082))<br>Pendente · Prioridade do bloco de LGPD avançada aguarda a coordenação.<br>01/12/2026 · Situação: Em andamento → Concluída (issue #131). ([MUD-121](../14-historico/index.md#mud-121)) |
+| Evolução | 29/10/2026 · Nova matriz, com o valor dado pela cliente por requisito (planilha v2): esforço 3 → 2; MVP: não → complemento. ([MUD-015](../14-historico/index.md#mud-015))<br>31/10/2026 · Releases e sprints alinhadas à nova matriz (opção 1): sprint Fechamento → 8. ([MUD-018](../14-historico/index.md#mud-018))<br>26/11/2026 · Incluídos critérios de aceitação para os 23 RFs previstos para a Sprint 8 e o fechamento, com evidências previstas e pendências de definição identificadas. ([MUD-057](../14-historico/index.md#mud-057))<br>26/11/2026 · Situação: Não iniciada → Em andamento (issue #131). ([MUD-082](../14-historico/index.md#mud-082))<br>01/12/2026 · Situação: Em andamento → Concluída (issue #131). ([MUD-121](../14-historico/index.md#mud-121))<br>Pendente · Prioridade do bloco de LGPD avançada aguarda a coordenação. |
 
 </details>
-
-
-## Itens técnicos e de lançamento {#itens-tecnicos}
-
-O backlog é a única fonte do trabalho: além dos RFs, entram itens técnicos e de lançamento. Defeitos encontrados nas revisões entram aqui com o prefixo D (D01, D02…), no topo da ordem.
-
-<details class="ficha ficha--tec" id="t01" data-cp="tec" data-mvp="tec" data-ordem="1" data-release="r1" data-sprint="6" data-situacao="em-andamento" markdown="1">
-<summary><span class="ficha__ordem" title="Posição na ordem do backlog">1º</span> <span class="ficha__id">T01</span> <span class="ficha__nome">Ambiente de desenvolvimento: Nuxt.js, Supabase, deploy e CI</span> <span class="ficha__chips"><span class="chip">Sprint 6</span></span></summary>
-
-| Parte do registro | Informação |
-| :--- | :--- |
-| Por que é necessário | Sem ele nenhuma história passa na DoD (precisa estar publicada e testada). |
-| Entrega | Sprint 6 |
-| Situação | Concluído |
-
-</details>
-
-<details class="ficha ficha--tec" id="t02" data-cp="tec" data-mvp="tec" data-sprint="8" data-situacao="nao-iniciada" markdown="1">
-<summary><span class="ficha__id">T02</span> <span class="ficha__nome">Plano de transição</span> <span class="ficha__chips"><span class="chip">Sprint 8</span></span></summary>
-
-| Parte do registro | Informação |
-| :--- | :--- |
-| Por que é necessário | A associação precisa assumir o sistema ao fim da disciplina. |
-| Entrega | Sprint 8 |
-| Situação | Não iniciado |
-
-</details>
-
-<details class="ficha ficha--tec" id="t03" data-cp="tec" data-mvp="tec" data-sprint="fechamento" data-situacao="nao-iniciada" markdown="1">
-<summary><span class="ficha__id">T03</span> <span class="ficha__nome">Treinamento e manual de uso</span> <span class="ficha__chips"><span class="chip">Sprint Fechamento</span></span></summary>
-
-| Parte do registro | Informação |
-| :--- | :--- |
-| Por que é necessário | A coordenação e as voluntárias precisam usar o sistema sem a equipe. |
-| Entrega | Sprint Fechamento |
-| Situação | Não iniciado |
-
-</details>
-
-<details class="ficha ficha--tec" id="t04" data-cp="tec" data-mvp="tec" data-sprint="fechamento" data-situacao="nao-iniciada" markdown="1">
-<summary><span class="ficha__id">T04</span> <span class="ficha__nome">Titularidade das contas e backup</span> <span class="ficha__chips"><span class="chip">Sprint Fechamento</span></span></summary>
-
-| Parte do registro | Informação |
-| :--- | :--- |
-| Por que é necessário | As contas (Supabase, deploy, domínio) precisam ficar em nome da associação. |
-| Entrega | Sprint Fechamento |
-| Situação | Não iniciado |
-
-</details>
-
 
 ## Verificação DEEP do catálogo (13/11/2026) {#deep}
 

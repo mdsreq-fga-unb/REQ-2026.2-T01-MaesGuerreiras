@@ -116,50 +116,69 @@ bloco abaixo deve ser preenchido pela equipe logo após a Retrospectiva da unida
   tela do protótipo cita os critérios de aceitação que atende e é conferida contra eles antes da
   validação com o Makio.
 
+**5. Validação do cliente confundida com requisito pronto**
+
+- **Desafio:** Na validação de 02/11, Makio aprovou em homologação as oito funcionalidades da Sprint 6,
+  mas nenhum dos 8 RFs estava concluído pela DoD naquela data: faltavam testes e evidências. Na
+  retrospectiva da Sprint 6 (10/11), a equipe percebeu que tratava "validado pelo Makio" como "pronto".
+
+- **Ação de melhoria:** A validação com o cliente e a DoD passaram a ser registradas separadamente, e as
+  issues já nascem com as caixas `DoD RFxx` (seção 13.7). Na Sprint 7, a ata de 15/11 registra que a
+  validação não substitui a DoD, e só 6 dos 12 RFs foram concluídos em 16/11. O Começar, Parar e
+  Continuar de cada pessoa está nas [evidências da retrospectiva](../00-evidencias/index.md#retrospectiva-da-sprint-6-10112026).
 
 ## Unidade 4
 
-## Unidade 4 — Retrospectiva da Sprint 6 (10/11/2026)
+**1. Issue fechada antes da validação**
 
-A retrospectiva foi organizada em **Começar, Parar e Continuar**. O ponto de partida foi a diferença entre a validação funcional feita por Makio em 02/11 e a verificação da Definição de Pronto: embora as oito funcionalidades da Sprint 6 tenham sido validadas em homologação, **0 de 8 RFs estavam concluídos pela DoD naquela data**. A validação com o cliente, portanto, não foi tratada como sinônimo de conclusão.
+- **Desafio:** As issues de defeito [#135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/135) e [#136](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-MaesGuerreiras/issues/136) foram fechadas pelo PR antes de a
+  correção chegar à homologação, e a automação marcou o RF29 e o RF30 como concluídos sem que o
+  cliente revalidasse ([MUD-097](../14-historico/index.md#mud-097), [MUD-098](../14-historico/index.md#mud-098)).
 
-### Começar
+- **Ação de melhoria:** O PR de um requisito ou defeito usa "Refs #N", e não "Closes #N". A issue só é
+  fechada depois da revalidação com Makio, como na [ata de 30/11](../00-atas/index.md#ata-de-30112026).
 
-- **Isabella — contratos entre front-end e back-end:** combinar durante o planejamento os contratos das rotas, incluindo o que cada API recebe e devolve, para que as telas possam avançar sem esperar a integração.
-- **Ian — preparação antecipada e automação:** abrir as issues das sprints com mais antecedência e incluir desde o início as caixas da DoD para que a automação possa atuar.
-- **Luis — aplicar a DoR antes de puxar histórias:** conferir se o protótipo está validado e se as permissões estão confirmadas.
-- **Luan — acompanhamento do trabalho:** definir metas diárias ou semanais para evitar acúmulo e aproveitar mais os componentes do Nuxt.
-- **Vitor — integração frequente:** fazer commits com frequência.
-- **Pedro — integração contínua desde o início:** abrir o PR das telas junto com o back-end, já conectado ao CI e ao `db:test`.
+**2. Correção no código que não chegava ao cliente**
 
-### Parar
+- **Desafio:** Em 25/11, Makio viu o saldo zerado com todos os testes passando, porque a homologação
+  estava num deploy antigo. A correção da justificativa de falta (#135) também dependia de uma
+  migração de banco aplicada na homologação.
 
-- **Isabella:** esperar o back-end ficar pronto para começar a integrar as telas.
-- **Ian:** deixar o refinamento das histórias de usuário para a véspera da sprint seguinte.
-- **Luis:** tratar “validado pelo Makio” como “pronto”, sem conferir os testes e as evidências exigidos pela DoD.
-- **Luan:** deixar sprints abertas e terminar as sprints em cima da hora.
-- **Vitor:** acumular mudanças locais sem fazer commit e abrir PR.
-- **Pedro:** deixar decisões registradas em issues em aberto e sem responsável.
+- **Ação de melhoria:** A DoD passou a incluir "deploy da homologação conferido", e a migração do banco
+  tem um responsável na equipe. Antes de mandar um roteiro ao cliente, a equipe confere se a correção
+  já está na homologação.
 
-### Continuar
+**3. Roteiro com tarefas que a tela não permitia**
 
-- **Isabella e Pedro:** validar o protótipo com o cliente antes de programar.
-- **Ian:** registrar cada mudança no histórico.
-- **Luis:** manter as reuniões com Makio gravadas.
-- **Luan:** validar o andamento com Makio e organizar as issues por participante.
-- **Vitor:** seguir o protótipo do Figma.
+- **Desafio:** Na revalidação de 30/11, as tarefas 4 e 5 do roteiro pediam a correção da chamada de
+  outro dia, mas a tela só abria a chamada de hoje. Dois critérios do RF30 não puderam ser testados.
 
-### Relação com os resultados da Sprint 7
+- **Ação de melhoria:** O roteiro de validação é montado a partir das telas reais, com o caminho de cada
+  tarefa conferido antes de ir para o cliente. O que não dá para testar vira issue, e foi assim que a
+  justificativa e a correção de dia anterior entraram ([MUD-133](../14-historico/index.md#mud-133)).
 
-| Encaminhamento da retrospectiva | Evidência ou resultado posterior registrado | Leitura |
-|---|---|---|
-| Não confundir validação do cliente com DoD | Em 15/11, Makio concluiu as tarefas do roteiro da Sprint 7 em celular sem instrução; a ata registra expressamente que isso não substitui a DoD. Em 16/11, 6 dos 12 RFs da Sprint 7 estavam concluídos pela DoD; os demais voltaram para “em andamento” por falta de evidências de RNF03/RNF16. | **Princípio mantido.** A validação e a conclusão pela DoD foram registradas separadamente. |
-| Preparar issues e caixas da DoD desde o início; integrar telas com CI e `db:test` | O processo passou a usar linhas `Requisitos:` e caixas `DoD RFxx` nos modelos de issue, conforme a seção 13.7. Os workflows `sistema` associados aos commits `a2fcea6` (16/11) e `7b6b1f9` (24/11) terminaram com sucesso. | **Há evidência de automação e CI por versão.** Isso não demonstra, por si só, que todos os RFs ou RNFs passaram pela DoD. |
-| Combinar contratos de API e iniciar a integração sem esperar todo o back-end | A documentação disponível registra PRs e verificações de integração, mas não apresenta um registro explícito dos contratos de rota acordados no planejamento nem uma comparação que prove que as telas passaram a ser integradas em paralelo. | **Sem comprovação suficiente.** Não afirmar que a ação foi concluída. |
-| Aplicar a DoR antes de iniciar histórias | A DoR da Sprint 6 passou a considerar o protótipo validado em 26/10; a validação foi registrada na ata e incorporada ao item D4. | **Evidência parcial de aplicação**, especialmente quanto ao protótipo; a retrospectiva também citou a confirmação de permissões. |
-| Definir metas diárias/semanais, fazer commits frequentes e atribuir responsáveis | O quadro do GitHub Projects passou a registrar responsável por issue, e os registros de PR/CI mostram integração por commits. Não há, nas evidências consultadas, uma série de metas diárias/semanais que permita avaliar seu cumprimento. | **Responsáveis e integração rastreáveis; metas periódicas sem comprovação específica.** |
-| Refinar histórias antes da sprint e encerrar sprints no prazo | O catálogo e o backlog foram organizados, mas as evidências consultadas não permitem concluir que o refinamento ocorreu sempre antes da sprint ou que todas as sprints foram encerradas sem atraso. | **Sem comprovação suficiente.** |
-| Continuar prototipação validada, reuniões gravadas e histórico de mudanças | A validação do protótipo ocorreu antes da implementação; as reuniões com Makio e a retrospectiva têm gravações; as mudanças seguem registradas no histórico. Na validação de 15/11, Makio concluiu as tarefas previstas sem orientação e não pediu ajustes naquele encontro. | **Práticas mantidas e documentadas.** |
+**4. Pull requests paralelos disputando o mesmo código de mudança**
 
-**Síntese:** a Sprint 7 mostra avanço na separação entre validação com o cliente, integração contínua e verificação da DoD. Também há evidências de issues com critérios automatizáveis, responsáveis e histórico. Entretanto, os registros disponíveis não comprovam todos os combinados — especialmente contratos de API, metas diárias/semanais e refinamento antecipado — e não autorizam declarar que todos os RFs foram concluídos. As referências são a [ata de 02/11](../00-atas/index.md#ata-de-02112026), a [ata de 15/11](../00-atas/index.md#ata-de-15112026), a [Definição de Pronto](../13-dor-dod/index.md) e as [evidências de CI](../00-evidencias/index.md#rastreabilidade-das-verificacoes-automatizadas-por-versao).
+- **Desafio:** No fechamento, três PRs abertos ao mesmo tempo usaram o mesmo número no histórico
+  (MUD-116 e MUD-117), e cada merge gerou conflito com o seguinte.
 
+- **Ação de melhoria:** Antes do commit, a equipe confere o último código no main. O PR que entra
+  depois renumera o seu e roda `python scripts/catalogo.py verificar`, que acusa código pulado ou
+  repetido.
+
+**5. Dúvida sobre quem valida pela associação**
+
+- **Desafio:** Parte dos registros dizia que a coordenação precisava validar alguns requisitos, mas quem
+  acompanha o projeto toda semana e testa o sistema é o Makio.
+
+- **Ação de melhoria:** Makio valida em nome da associação e repassa à coordenação. Só a autorização
+  para usar dados reais fica com a coordenação, pedida por meio dele ([MUD-089](../14-historico/index.md#mud-089)).
+
+**6. Aceite do cliente sem os motivos**
+
+- **Desafio:** Uma resposta como "gostei" mostra que o cliente aprovou, mas não diz a partir de quais
+  critérios, nem permite saber depois por que o requisito foi aceito.
+
+- **Ação de melhoria:** O roteiro termina pedindo o aceite com o motivo ligado aos critérios, e o aceite
+  entra na ata e na *Evidência obtida* da ficha, como na revalidação do RF29 e do RF30
+  ([ata de 30/11](../00-atas/index.md#ata-de-30112026)).

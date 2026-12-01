@@ -3,6 +3,7 @@ import type { FrequenciaHistoricoItemResposta, ParticipanteResposta, TurmaRespos
 
 const { data: participantes } = await useFetch<ParticipanteResposta[]>('/api/participantes', { query: { situacao: 'todos' } })
 const { data: turmas } = await useFetch<TurmaResposta[]>('/api/turmas')
+const { data: sessao } = await useFetch<{ perfil: string }>('/api/acesso/sessao')
 
 const participanteId = ref('')
 const turmaId = ref('')
@@ -13,10 +14,28 @@ const historico = ref<FrequenciaHistoricoItemResposta[]>([])
 const consultado = ref(false)
 const carregando = ref(false)
 const erro = ref('')
+const sucesso = ref('')
+
+// Justificar (RF29) ou corrigir (RF30) um encontro de qualquer data, a partir do histórico.
+const emEdicao = ref<{ item: FrequenciaHistoricoItemResposta, modo: 'justificar' | 'corrigir' } | null>(null)
+
+const nomeParticipante = computed(() => participantes.value?.find(p => p.id === participanteId.value)?.nome ?? '')
+
+function abrirJanela(item: FrequenciaHistoricoItemResposta, modo: 'justificar' | 'corrigir') {
+  sucesso.value = ''
+  emEdicao.value = { item, modo }
+}
+
+async function aoSalvar(mensagem: string) {
+  emEdicao.value = null
+  await buscarHistorico()
+  sucesso.value = mensagem
+}
 
 async function buscarHistorico() {
   if (!participanteId.value) return
   erro.value = ''
+  sucesso.value = ''
   carregando.value = true
   consultado.value = true
 
@@ -49,7 +68,7 @@ const totalFaltasNaoJustificadas = computed(() => historico.value.filter(h => !h
   <div>
     <CabecalhoPagina
       titulo="Consulta de frequência do participante"
-      descricao="Histórico de presenças, faltas e justificativas por turma e período (RF31, RNF03)"
+      descricao="Histórico de presenças, faltas e justificativas por turma e período, com justificativa e correção de qualquer encontro (RF29, RF30, RF31, RNF03)"
     />
 
     <div class="cartao">
@@ -131,6 +150,14 @@ const totalFaltasNaoJustificadas = computed(() => historico.value.filter(h => !h
       class="cartao"
     >
       <div
+        v-if="sucesso"
+        class="aviso aviso--sucesso"
+        role="status"
+      >
+        {{ sucesso }}
+      </div>
+
+      <div
         v-if="erro"
         class="aviso aviso--erro"
       >
@@ -168,6 +195,7 @@ const totalFaltasNaoJustificadas = computed(() => historico.value.filter(h => !h
               <th>Situação vigente</th>
               <th>Justificativa</th>
               <th>Motivo da correção</th>
+              <th>Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -209,15 +237,50 @@ const totalFaltasNaoJustificadas = computed(() => historico.value.filter(h => !h
                   —
                 </span>
               </td>
+              <td>
+                <div class="acoes-linha">
+                  <button
+                    v-if="!h.presente && !h.justificada"
+                    type="button"
+                    class="botao botao--pequeno botao--secundario"
+                    @click="abrirJanela(h, 'justificar')"
+                  >
+                    Justificar falta
+                  </button>
+                  <button
+                    type="button"
+                    class="botao botao--pequeno botao--secundario"
+                    @click="abrirJanela(h, 'corrigir')"
+                  >
+                    Corrigir
+                  </button>
+                </div>
+              </td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
+
+    <JanelaFrequencia
+      v-if="emEdicao"
+      :frequencia-id="emEdicao.item.frequenciaId"
+      :nome="nomeParticipante"
+      :data-encontro="emEdicao.item.dataEncontro"
+      :modo="emEdicao.modo"
+      :presente-atual="emEdicao.item.presente"
+      :eh-coordenacao="sessao?.perfil === 'coordenacao'"
+      @fechar="emEdicao = null"
+      @salvo="aoSalvar"
+    />
   </div>
 </template>
 
 <style scoped>
+.acoes-linha {
+  display: flex;
+  gap: 0.25rem;
+}
 .filtros-frequencia {
   display: flex;
   flex-wrap: wrap;

@@ -547,6 +547,8 @@ Gravação da apresentação do projeto referente à Unidade 3 da disciplina.
 
 Gravação da apresentação final do projeto referente à Unidade 4 da disciplina.
 
+[Abrir os slides da apresentação final](https://unbbr-my.sharepoint.com/:p:/r/personal/232014342_aluno_unb_br/Documents/Maes_Guerreiras_Apresentacao_Final.pptx?d=w96a8b5ef6fe94f29a770750588660913&csf=1&web=1&e=81tyJv) (PowerPoint no OneDrive da UnB).
+
 <iframe width="100%" height="480" src="https://www.youtube.com/embed/FjapZGeY2pY" title="Apresentação final da Unidade 4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ## Rastreabilidade das verificações automatizadas por versão

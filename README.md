@@ -4,6 +4,7 @@
 
 <h3 align="center">📄 <a href="https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-MaesGuerreiras/">Documentação do produto e do projeto</a></h3>
 <h3 align="center">🧪 <a href="https://maes-guerreiras-homologacao.vercel.app/login">Sistema em homologação</a></h3>
+<h3 align="center">🎞️ <a href="https://unbbr-my.sharepoint.com/:p:/r/personal/232014342_aluno_unb_br/Documents/Maes_Guerreiras_Apresentacao_Final.pptx?d=w96a8b5ef6fe94f29a770750588660913&amp;csf=1&amp;web=1&amp;e=81tyJv">Slides da apresentação final</a></h3>
 
 <p align="center"><sub>Ambiente de testes, só com dados fictícios até a liberação para uso real.</sub></p>
 

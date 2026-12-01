@@ -901,7 +901,7 @@ O backlog é a única fonte do trabalho: além dos RFs, entram itens técnicos e
 | :--- | :--- |
 | Por que é necessário | Sem ele nenhuma história passa na DoD (precisa estar publicada e testada). |
 | Entrega | Sprint 6 |
-| Situação | Em andamento (a confirmar) |
+| Situação | Concluído |
 
 </details>
 

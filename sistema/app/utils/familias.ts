@@ -1,3 +1,5 @@
+import { dataHojeBrasilia } from './datas'
+
 export type FalhaValidacao = {
   campo: string
   mensagem: string
@@ -121,7 +123,7 @@ export function validarParticipante(entrada: ParticipanteEntrada | null | undefi
   if (!dataIsoValida(entrada.dataNascimento)) {
     return { campo: 'dataNascimento', mensagem: 'Informe uma data de nascimento válida no formato AAAA-MM-DD.' }
   }
-  const hoje = new Date().toISOString().slice(0, 10)
+  const hoje = dataHojeBrasilia()
   if (entrada.dataNascimento! > hoje) {
     return { campo: 'dataNascimento', mensagem: 'A data de nascimento não pode estar no futuro.' }
   }

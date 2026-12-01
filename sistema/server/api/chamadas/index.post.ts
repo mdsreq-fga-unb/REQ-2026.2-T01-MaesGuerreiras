@@ -1,6 +1,6 @@
 import type { AbrirChamadaCorpo, ChamadaResposta } from '~/types/contratos'
 import type { Database } from '~/types/database.types'
-import { validarAberturaChamada } from '~/utils/frequencias'
+import { dataHojeBrasilia, validarAberturaChamada } from '~/utils/frequencias'
 
 type ChamadaLinha = Database['public']['Tables']['chamadas']['Row']
 type FrequenciaLinha = Database['public']['Tables']['frequencias']['Row']
@@ -18,12 +18,7 @@ export default defineEventHandler(async (event): Promise<ChamadaResposta> => {
 
   const cliente = await dbUsuario(event)
 
-  const hojeIso = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Sao_Paulo',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(new Date())
+  const hojeIso = dataHojeBrasilia()
 
   const falhaInicial = validarAberturaChamada(corpo, hojeIso)
   if (falhaInicial) {
@@ -32,7 +27,7 @@ export default defineEventHandler(async (event): Promise<ChamadaResposta> => {
 
   const { data: turma, error: erroTurma } = await cliente
     .from('turmas')
-    .select('id, atividade, dias_semana, encerrada_em')
+    .select('id, atividade, dias_semana, data_inicio, data_termino, encerrada_em')
     .eq('id', corpo.turmaId)
     .single()
 
@@ -44,7 +39,7 @@ export default defineEventHandler(async (event): Promise<ChamadaResposta> => {
     throw falhaValidacao('turmaId', 'A turma está encerrada e não abre novas chamadas.')
   }
 
-  const falhaDia = validarAberturaChamada(corpo, hojeIso, turma.dias_semana)
+  const falhaDia = validarAberturaChamada(corpo, hojeIso, turma.dias_semana, { inicio: turma.data_inicio, termino: turma.data_termino })
   if (falhaDia) {
     throw falhaValidacao(falhaDia.campo, falhaDia.mensagem)
   }
@@ -73,6 +68,9 @@ export default defineEventHandler(async (event): Promise<ChamadaResposta> => {
       .single()
 
     if (erroNova || !nova) {
+      if (erroNova?.message?.includes('período da turma')) {
+        throw falhaValidacao('dataEncontro', 'A turma não tem encontro nesta data: ela ainda não começou ou já terminou.')
+      }
       if (erroNova?.message?.includes('data do encontro')) {
         throw falhaValidacao('dataEncontro', 'A chamada só pode ser aberta na data do encontro (RN15).')
       }

@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import type { ChamadaResposta, TurmaResposta } from '~/types/contratos'
 import { novaChaveDeEnvio } from '~/utils/envio'
+import { dataHojeBrasilia } from '~/utils/datas'
 import { campoDoErro, mensagemErro } from '~/utils/http'
 
 const { data: turmas } = await useFetch<TurmaResposta[]>('/api/turmas')
 const { data: sessao } = await useFetch<{ perfil: string, usuario: { id: string } }>('/api/acesso/sessao')
 
 const turmaId = ref('')
-const dataHoje = new Date().toISOString().slice(0, 10)
+const dataHoje = dataHojeBrasilia()
 const chamadaAtiva = ref<ChamadaResposta | null>(null)
 
 type InscritoChamada = ChamadaResposta['inscritos'][number]

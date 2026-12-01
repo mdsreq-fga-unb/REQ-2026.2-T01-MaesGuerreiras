@@ -1,5 +1,8 @@
+import { dataHojeBrasilia } from './datas'
 import { dataIsoValida, type FalhaValidacao } from './familias'
 import { ehCoordenacao, type Perfil } from './perfis'
+
+export { dataHojeBrasilia }
 
 export type RegistroFrequenciaItem = {
   participanteId: string
@@ -34,21 +37,6 @@ export type AlteracaoFrequenciaItem = {
   motivo?: string | null
 }
 
-export function dataHojeBrasilia(dataAtual: Date = new Date()): string {
-  const partes = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Sao_Paulo',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(dataAtual)
-
-  const ano = partes.find(p => p.type === 'year')?.value
-  const mes = partes.find(p => p.type === 'month')?.value
-  const dia = partes.find(p => p.type === 'day')?.value
-
-  return `${ano}-${mes}-${dia}`
-}
-
 export function diaSemanaDaData(dataIso: string): string {
   const dia = new Date(`${dataIso}T12:00:00Z`).getUTCDay()
   const dias = [
@@ -68,6 +56,7 @@ export function validarAberturaChamada(
   entrada: ChamadaAberturaEntrada | null | undefined,
   dataHojeIso: string = dataHojeBrasilia(),
   diasSemana?: string[],
+  periodo?: { inicio: string, termino: string },
 ): FalhaValidacao | null {
   if (!entrada || typeof entrada !== 'object') {
     return { campo: 'turmaId', mensagem: 'Informe os dados da chamada.' }
@@ -89,6 +78,13 @@ export function validarAberturaChamada(
     return {
       campo: 'dataEncontro',
       mensagem: 'A chamada só pode ser aberta na data do encontro (RN15).',
+    }
+  }
+
+  if (periodo && (entrada.dataEncontro < periodo.inicio || entrada.dataEncontro > periodo.termino)) {
+    return {
+      campo: 'dataEncontro',
+      mensagem: 'A turma não tem encontro nesta data: ela ainda não começou ou já terminou.',
     }
   }
 
@@ -176,7 +172,7 @@ export function validarCorrecaoFrequencia(
   },
   dataEncontroChamada: string,
   entrada: CorrecaoFrequenciaEntrada,
-  dataHojeIso: string = new Date().toISOString().slice(0, 10),
+  dataHojeIso: string = dataHojeBrasilia(),
 ): { falha: FalhaValidacao | null, alteracoes: AlteracaoFrequenciaItem[] } {
   // RN17: Voluntário só corrige a chamada que ele próprio fez, até o fim do mesmo dia
   if (!ehCoordenacao(perfil)) {
@@ -190,7 +186,7 @@ export function validarCorrecaoFrequencia(
       }
     }
 
-    const dataRegistro = frequenciaAtual.registradoEm.slice(0, 10)
+    const dataRegistro = dataHojeBrasilia(new Date(frequenciaAtual.registradoEm))
     if (dataRegistro !== dataHojeIso && dataEncontroChamada !== dataHojeIso) {
       return {
         falha: {

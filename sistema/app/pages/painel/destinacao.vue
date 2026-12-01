@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CategoriaResposta, FamiliaResposta, SaldoResposta, TurmaResposta } from '~/types/contratos'
+import { dataHojeBrasilia } from '~/utils/datas'
 import { campoDoErro, mensagemErro } from '~/utils/http'
 
 const { data: categorias } = await useFetch<CategoriaResposta[]>('/api/categorias')
@@ -9,7 +10,7 @@ const { data: turmas } = await useFetch<TurmaResposta[]>('/api/turmas')
 
 const categoriaId = ref('')
 const quantidade = ref<number | undefined>(undefined)
-const data = ref(new Date().toISOString().slice(0, 10))
+const data = ref(dataHojeBrasilia())
 const tipoDestinatario = ref<'familia' | 'turma'>('familia')
 const familiaId = ref('')
 const turmaId = ref('')
